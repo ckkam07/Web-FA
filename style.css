@@ -8,7 +8,7 @@
 /* Website basic style */
 body {
     font-family: Arial, sans-serif;
-    background-color: #303740;
+    background-color: black;
     color: white;
 }
 
@@ -73,6 +73,7 @@ body {
     display: flex;
     align-items: center;
     gap: 55px;
+    
 }
 
 /* Normal navigation */
@@ -86,6 +87,7 @@ body {
     text-transform: uppercase;
     white-space: nowrap;
     transition: color 0.3s ease;
+    
 }
 
 /* Active page - normal colour */
@@ -169,4 +171,81 @@ body {
     to {
         transform: rotate(360deg);
     }
+}
+
+h1, h2, h3, h4, h5, h6{
+    margin-left: 55px;
+}
+
+.top_bottom_spacing{
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+
+
+
+
+
+/*banner for home page*/
+.banner {
+  /* 1. Add your image path and a dark tint so white text is easy to read */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png") ;
+  opacity: 0.8;
+
+  /* 2. Set banner size */
+  height: 450px;
+  width: 100%;
+
+  /* 3. Scale and center the image properly */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 4. Center the text inside the banner */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+
+  /* Glowing red shadow below the banner */
+  box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
+  
+  /* Keeps the glow visible above the section below it */
+  position: relative;
+  z-index: 1;
+}
+
+.banner-content h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner-content p {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.banner-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #ffffff;
+  color: #222222;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.banner-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.section-box{
+    background-color: transparent;
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px ;
+    color: #ffffff;
 }
