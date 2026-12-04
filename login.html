@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Account | SCAR - Premium Reconditioned Cars</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="home.html" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<!-- 全宽暗黑展厅 Hero 横幅 -->
+<div class="account-hero">
+    <div class="account-hero-glow"></div>
+
+    <!-- 紧贴横幅右侧边缘的真车舞台 -->
+    <div class="account-car-stage" aria-hidden="true">
+        <img
+            src="mathew-antony-OMKAtAdhjkA-unsplash.jpg"
+            alt="SCAR Performance Car"
+            class="account-car-photo"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/mathew-antony-OMKAtAdhjkA-unsplash.jpg';}"
+        >
+        <div class="account-car-floor-glow"></div>
+    </div>
+
+    <div class="account-hero-inner">
+        <div class="account-hero-copy">
+            <div class="account-breadcrumb">
+                <a href="home.html">Home</a>
+                <span>&rsaquo;</span>
+                <span class="current">Member Account</span>
+            </div>
+            <h1 class="account-hero-title">Welcome to <span class="brand-s">S</span><span class="brand-car">CAR</span></h1>
+            <p class="account-hero-subtitle">Your journey starts here.</p>
+        </div>
+    </div>
+</div>
+
+<!-- 注册 / 登录 / 重置密码双栏卡片 -->
+<div class="account-wrapper" id="login">
+    <div class="account-grid">
+
+        <!-- 左侧：Create Account -->
+        <div class="account-card">
+            <div class="account-card-header">
+                <h2 class="account-card-title"><span class="slash">/</span> Create Account</h2>
+                <p class="account-card-desc">Personal Information</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="account-form-group">
+                    <input type="text" class="account-input icon-user" placeholder="Full Name" required>
+                </div>
+                <div class="account-form-group">
+                    <input type="email" class="account-input icon-mail" placeholder="Email Address" required>
+                </div>
+                <div class="account-form-group">
+                    <input type="tel" class="account-input icon-phone" placeholder="Contact Number" required>
+                </div>
+                <div class="account-form-group">
+                    <input type="password" class="account-input icon-lock" placeholder="Password" required>
+                </div>
+                <button type="submit" class="account-btn account-btn-primary">Create Account</button>
+            </form>
+        </div>
+
+        <!-- 右侧上下双卡片 -->
+        <div class="account-right-stack">
+
+            <!-- 右上：Login -->
+            <div class="account-card">
+                <div class="account-card-header">
+                    <h2 class="account-card-title"><span class="slash">/</span> Login</h2>
+                    <p class="account-card-desc">Welcome back</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="account-form-group">
+                        <input type="email" class="account-input icon-mail" placeholder="Email Address" required>
+                    </div>
+                    <div class="account-form-group">
+                        <input type="password" class="account-input icon-lock" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="account-btn account-btn-white">Login</button>
+                </form>
+            </div>
+
+            <!-- 右下：Reset Password -->
+            <div class="account-card">
+                <div class="account-card-header">
+                    <h2 class="account-card-title"><span class="slash">/</span> Reset Password</h2>
+                    <p class="account-card-desc">Forgot your password?</p>
+                </div>
+
+                <form id="resetForm">
+                    <div class="account-form-group">
+                        <input type="email" class="account-input icon-mail" placeholder="Email Address" required>
+                    </div>
+                    <button type="submit" class="account-reset-link">
+                        Reset Password <span class="arrow">&rarr;</span>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="account-toast" id="accountToast"></div>
+
+<!-- GSAP v3.15 核心库 -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+
+<script>
+    window.addEventListener("DOMContentLoaded", () => {
+        if (typeof gsap !== "undefined") {
+            const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+            tl.fromTo(".account-hero-glow",
+                { opacity: 0, scale: 0.75 },
+                { opacity: 1, scale: 1, duration: 1.1 }
+            )
+            .fromTo(".account-car-stage",
+                { opacity: 0, x: 90, scale: 0.8 },
+                { opacity: 1, x: 0, scale: 1, duration: 1.1 },
+                "-=0.85"
+            )
+            .fromTo(".account-car-photo",
+                { filter: "brightness(0.4) contrast(1.4)" },
+                { filter: "brightness(1.85) contrast(1.4)", duration: 0.12, repeat: 3, yoyo: true },
+                "-=0.45"
+            )
+            .to(".account-car-photo", {
+                filter: "brightness(1.16) contrast(1.4)",
+                duration: 0.35
+            })
+            .fromTo(".account-car-floor-glow",
+                { opacity: 0, scaleX: 0.2 },
+                { opacity: 1, scaleX: 1, duration: 0.7 },
+                "-=0.55"
+            )
+            .fromTo(".account-hero-copy",
+                { y: 18, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.65 },
+                "-=0.7"
+            )
+            .fromTo(".account-card",
+                { y: 24, opacity: 0 },
+                { y: 0, opacity: 1, duration: 0.55, stagger: 0.14 },
+                "-=0.45"
+            );
+        }
+    });
+
+    const toast = document.getElementById("accountToast");
+    let toastTimer;
+
+    function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showToast("Account created! Welcome to SCAR Member Portal.");
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showToast("Login successful! Redirecting to your account...");
+    });
+
+    document.getElementById("resetForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showToast("Password reset link has been sent to your email.");
+    });
+</script>
+
+</body>
+</html>
