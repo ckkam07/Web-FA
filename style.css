@@ -1,0 +1,172 @@
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Website basic style */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #303740;
+    color: white;
+}
+
+/* Navigation Bar */
+.site-header {
+    background-color: #20252B;
+    padding: 10px 4%;
+    border-bottom: 2px solid white;
+}
+
+.header-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    min-height: 75px;
+}
+
+/* SCAR Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+/* Big S */
+.logo-s {
+    color: #ED343B;
+    font-size: 66px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+}
+
+/* CAR Text */
+.logo-car {
+    color: #E8B45B;
+    font-size: 37px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* Small Tagline */
+.logo-tagline {
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-left: 1px solid #777;
+    padding-left: 12px;
+    margin-left: 10px;
+}
+/* Navigation Links */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+/* Normal navigation */
+.navbar a {
+    color: #9696A7;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+/* Active page - normal colour */
+.navbar a.active {
+    color: #9696A7;
+}
+
+/* Mouse hover - yellow */
+.navbar a:hover,
+.navbar a.active:hover {
+    color: #E8B45B;
+}
+
+/* Login Button */
+.login-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F5F5F5;
+    color: #252A30;
+
+    border: 1px solid #BFC5CC;
+    border-radius: 6px;
+
+    padding: 12px 22px;
+
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+
+    white-space: nowrap;
+}
+
+/* Animated White Border */
+.login-btn::before {
+    content: "";
+
+    position: absolute;
+    z-index: -2;
+    inset: -150%;
+
+    background: conic-gradient(
+        transparent 0deg 300deg,
+        black 320deg,
+        #BFC5CC 340deg,
+        transparent 360deg
+    );
+
+    animation: rotateBorder 3s linear infinite;
+}
+
+/* Inner Button Background */
+.login-btn::after {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 2px;
+    border-radius: 4px;
+
+    background-color: #F5F5F5;
+}
+
+/* Hover Effect */
+.login-btn:hover::after {
+    background-color: #E1E4E8;
+}
+
+/* Border Animation */
+@keyframes rotateBorder {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
