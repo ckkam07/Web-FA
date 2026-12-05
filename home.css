@@ -201,3 +201,54 @@ h1, h2, h3, h4, h5, h6{
 		grid-template-columns: 1fr;
 	}
 }
+
+
+.footer-content{
+	width: 95%;
+	margin: auto;
+	margin-top: 15px;
+	display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 250px;
+    flex-wrap: wrap;
+    align-content: flex-start;
+}
+
+.rspace{
+	margin-right: 40px;
+	b{
+		color: #ffffff;
+		font-size: x-large;
+		text-decoration: underline;
+	}
+}
+
+.ul-in-footer {
+	list-style: none;
+	padding-left: 0; /* Removes the default left indentation where the dots used to sit */
+	margin: 0;
+	
+	
+}
+
+
+ul{
+	li{
+		a{
+			color: rgba(255, 0, 0, 0.559);
+			text-decoration: none;
+		}
+	}
+}
+
+.red-box {
+  background-color: transparent;
+  border: 2px solid #ff0000;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  color: #ffffff;
+  height: 200px;
+  width: 300px;
+}

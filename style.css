@@ -173,3 +173,15 @@ body {
     }
 }
 
+footer {
+    font-family: Arial, sans-serif;
+    background-color: black;
+    color: rgb(152, 150, 150);
+}
+
+.site-footer {
+    background-color: #20252B;
+    padding: 10px 4%;
+    border-bottom: 2px solid white;
+    
+}
