@@ -13,6 +13,13 @@
 
 <body>
 
+<!-- 全屏背景视频（自动播放、静音、循环） -->
+<video autoplay muted loop playsinline class="bg-video">
+    <source src="Car-Video3.mp4" type="video/mp4">
+</video>
+<!-- 视频暗色遮罩层（保证前方卡片清晰高级） -->
+<div class="video-overlay"></div>
+
 <header class="site-header">
     <div class="header-container">
         <a href="#home" class="logo">
@@ -42,13 +49,6 @@
 
 <!-- 车辆列表展示区域 -->
 <main id="cars" class="cars-wrapper">
-    <!-- 顶部对比状态栏（勾选 COMPARE 后出现） -->
-    <div id="compare-bar" class="compare-bar hidden">
-        <span>已选择 <strong id="compare-count">0</strong> 辆车进行对比</span>
-        <button id="clear-compare" type="button">清空选择</button>
-    </div>
-
-    <!-- 8辆车卡片列表 -->
     <div id="car-list" class="car-list"></div>
 </main>
 

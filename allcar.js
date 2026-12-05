@@ -5,7 +5,7 @@ const carsData = [
         photoCount: 5,
         condition: "Recon",
         title: "2025 Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
     },
     {
         id: 2,
@@ -13,7 +13,7 @@ const carsData = [
         photoCount: 5,
         condition: "Recon",
         title: "2022 BMW M4 3.0 Competition - BMW PREMIUM SELECTION",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car DealerAWARDED PLATINUM BANK DEALER..."
     },
     {
         id: 3,
@@ -21,7 +21,7 @@ const carsData = [
         photoCount: 5,
         condition: "Recon",
         title: "2025 Cadillac 2.0 CT5 - RARE UNIT, BOSE",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car DealerAWARDED PLATINUM BANK DEALER..."
     },
     {
         id: 4,
@@ -29,7 +29,7 @@ const carsData = [
         photoCount: 6,
         condition: "Recon",
         title: "2022 Lexus IS350 2.0 F Sport- 5 YEARS WARRANTY, LOW MILEAGE",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
     },
     {
         id: 5,
@@ -37,7 +37,7 @@ const carsData = [
         photoCount: 6,
         condition: "Recon",
         title: "2023 Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car DealerAWARDED PLATINUM BANK DEALER ..."
     },
     {
         id: 6,
@@ -45,7 +45,7 @@ const carsData = [
         photoCount: 19,
         condition: "Recon",
         title: "2025 Audi RS Q8 4.0- CERAMIC BRAKE - B&O SOUND",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car DealerAWARDED PLATINUM BANK DEALER..."
     },
     {
         id: 7,
@@ -53,7 +53,7 @@ const carsData = [
         photoCount: 5,
         condition: "Recon",
         title: "2023 Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: " SCAR PREMIUM SDN BHD - Your Trusted Car DealerAWARDED PLATINUM BANK DEALER"
     },
     {
         id: 8,
@@ -61,7 +61,7 @@ const carsData = [
         photoCount: 5,
         condition: "Recon",
         title: "2025 Mercedes-Benz S 450 3.0 L AMG Line - REAR EXECUTIVE SEAT",
-        dealerText: "🔥🔥🔥 SCAR PREMIUM SDN BHD - Your Trusted Car Dealer 🔥🔥🔥⭐⭐⭐⭐ AWARDED PLATINUM BANK DEALER ⭐⭐⭐ ..."
+        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car DealerAWARDED PLATINUM BANK DEALER..."
     }
 ];
 
