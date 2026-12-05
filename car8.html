@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCAR | Premium Reconditioned Cars</title>
+
+    <link rel="stylesheet" href="car8.css">
+    <script src="car8.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="#home" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <nav class="navbar">
+            <a href="home.html" class="active">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        
+        <a href="#login" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <p class="breadcrumb">Home &rsaquo; Cars &rsaquo; Porsche &rsaquo; <span>Porsche 911 GT3</span></p>
+
+    <div class="car-layout">
+        
+        <div class="left-col">
+            <div class="main-img-box">
+                <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+                <img id="mainImg" src="911f.png" alt="Porsche 911 GT3">
+                <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+
+            <div class="thumbs">
+                <img src="911f.png" class="thumb active" onclick="setSlide(0)" alt="Front">
+                <img src="911s.png" class="thumb" onclick="setSlide(1)" alt="Side">
+                <img src="911b.png" class="thumb" onclick="setSlide(2)" alt="Back">
+                <img src="9111.png" class="thumb" onclick="setSlide(3)" alt="Dashboard">
+                <img src="9112.png" class="thumb" onclick="setSlide(5)" alt="center console">
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Vehicle Condition</h3>
+                <div class="condition-row">
+                    <div>Well Maintained</div>
+                    <div>Service Record</div>
+                    <div>Good Tyres</div>
+                    <div>Battery Good</div>
+                    <div>No Major Damage</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Vehicle Video</h3>
+                <video controls playsinline poster="911VB.jpeg" width="100%" style="border-radius: 8px; background: black; display: block;">
+                    <source src="911V.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+                    <button class="tab" onclick="openTab(event, 'features')">Features</button>
+                    <button class="tab" onclick="openTab(event, 'inspection')">Inspection</button>
+                </div>
+                <div id="overview" class="tab-text active">
+                   The Porsche 911 GT3 delivers pure motorsport precision for the road. Powered by a high-revving 4.0L naturally aspirated flat-six engine with swan-neck rear aerodynamics for razor-sharp handling.
+                </div>
+                <div id="features" class="tab-text">
+                    20/21-inch Center-Lock Forged Alloy Wheels, Swan-Neck Rear Wing, Carbon Fibre Full Bucket Seats, PASM Sport Suspension, Front Axle Lift System, Chrono Package, Bose Surround Sound System.
+                </div>
+                <div id="inspection" class="tab-text">
+                   Passed SCAR 180-Point Reconditioned Vehicle Inspection with verified mileage, clean DME over-rev report, and full service record.
+                </div>
+            </div>
+        </div>
+
+
+        <div class="right-col">
+            <h1 class="car-title">Porsche 911 GT3</h1>
+            <div class="badges">
+                <span class="badge-red">Ready Stock</span>
+                <span class="badge-gray">Reconditioned</span>
+            </div>
+
+            <div class="price">RM 1,150,000</div>
+
+            <div class="quick-info">
+                <div><span>Year</span><strong>2025</strong></div>
+                <div><span>Mileage</span><strong>8,400 km</strong></div>
+                <div><span>Transmission</span><strong> 7-speed PDK</strong></div>
+                <div><span>Fuel Type</span><strong>Petrol</strong></div>
+            </div>
+
+           <div class="btn-group">
+                <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Toyota%20Land%20Cruiser%20300%20ZX" target="_blank" class="btn-whatsapp">
+                    <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
+                </a>
+                <a href="tel:+60122785972" class="btn-call">
+                    <strong>Call Us</strong><br><small>Talk to our sales team</small>
+                </a>
+            </div>
+            <!--add phone number-->
+            <div class="card">
+                <h3><span class="red-bar"></span>Key Specifications</h3>
+                <table class="spec-table">
+                   <tr><td>Engine</td><td>4.0L Naturally Aspirated Flat-6</td></tr>
+                    <tr><td>Maximum Power</td><td>510 hp</td></tr>
+                    <tr><td>Torque</td><td>450 Nm</td></tr>
+                    <tr><td>Drivetrain</td><td>RWD</td></tr>
+                    <tr><td>Colour</td><td>Guards Red</td></tr>
+                    <tr><td>Seats</td><td>2</td></tr>
+                    <tr><td>Body Type</td><td>Coupe</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
