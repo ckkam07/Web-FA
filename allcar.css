@@ -1,0 +1,398 @@
+/* Remove default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Website basic style - 完全保留截图背景色 */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #303740;
+    color: white;
+}
+
+/* Navigation Bar - 完全保留截图样式 */
+.site-header {
+    background-color: #20252B;
+    padding: 10px 4%;
+    border-bottom: 2px solid white;
+}
+
+.header-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    min-height: 75px;
+}
+
+/* SCAR Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+/* Big S */
+.logo-s {
+    color: #ED343B;
+    font-size: 66px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    font-family: Arial, sans-serif;
+}
+
+/* CAR Text */
+.logo-car {
+    color: #E8B45B;
+    font-size: 37px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+/* Small Tagline */
+.logo-tagline {
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1.4;
+    white-space: nowrap;
+    border-left: 1px solid #777;
+    padding-left: 12px;
+    margin-left: 10px;
+}
+
+/* Navigation Links */
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 55px;
+}
+
+/* Normal navigation */
+.navbar a {
+    color: #9696A7;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color 0.3s ease;
+}
+
+/* Active page */
+.navbar a.active {
+    color: #9696A7;
+}
+
+/* Mouse hover - yellow */
+.navbar a:hover,
+.navbar a.active:hover {
+    color: #E8B45B;
+}
+
+/* Login Button */
+.login-btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #F5F5F5;
+    color: #252A30;
+    border: 1px solid #BFC5CC;
+    border-radius: 6px;
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Animated White Border */
+.login-btn::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: -150%;
+    background: conic-gradient(
+        transparent 0deg 300deg,
+        black 320deg,
+        #BFC5CC 340deg,
+        transparent 360deg
+    );
+    animation: rotateBorder 3s linear infinite;
+}
+
+/* Inner Button Background */
+.login-btn::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 2px;
+    border-radius: 4px;
+    background-color: #F5F5F5;
+}
+
+/* Hover Effect */
+.login-btn:hover::after {
+    background-color: #E1E4E8;
+}
+
+/* Border Animation */
+@keyframes rotateBorder {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ================= 车辆卡片区域 (pic9 风格) ================= */
+
+.cars-wrapper {
+    max-width: 820px;
+    margin: 36px auto 60px;
+    padding: 0 20px;
+}
+
+/* 顶部对比提示栏 */
+.compare-bar {
+    background-color: #20252B;
+    border: 1px solid #E8B45B;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.compare-bar.hidden {
+    display: none;
+}
+
+.compare-bar strong {
+    color: #E8B45B;
+}
+
+.compare-bar button {
+    background: #ED343B;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* 卡片列表容器 */
+.car-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* 单张白色车辆卡片 (还原 pic9) */
+.car-card {
+    background: #ffffff;
+    border: 1px solid #e0e4e8;
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    gap: 18px;
+    color: #333;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 左侧图片区 */
+.card-left {
+    width: 265px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 178px;
+    background-color: #f0f2f5;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 左下角相机与数量 */
+.photo-count {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* 右下角 Used / Recon 标签 */
+.condition-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: rgba(25, 25, 25, 0.88);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-top-left-radius: 4px;
+}
+
+/* 底部 COMPARE & SAVE 按钮 */
+.card-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #546e7a;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    color: #0091ea;
+}
+
+.action-btn input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #0091ea;
+}
+
+.save-btn.saved {
+    color: #ED343B;
+}
+
+.save-btn.saved svg {
+    fill: #ED343B;
+    stroke: #ED343B;
+}
+
+/* 右侧信息区 */
+.card-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.car-title {
+    color: #0091ea;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-decoration: none;
+    margin-bottom: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.car-title:hover {
+    text-decoration: underline;
+}
+
+.dealer-desc {
+    font-size: 13px;
+    color: #78909c;
+    line-height: 1.45;
+    margin-bottom: 14px;
+}
+
+/* 价格区 */
+.price-section {
+    margin-top: auto;
+}
+
+.price-label {
+    font-size: 13px;
+    color: #607d8b;
+    margin-bottom: 2px;
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.monthly-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #263238;
+}
+
+.low-dp-badge {
+    background-color: #e1f5fe;
+    color: #0277bd;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 响应式适配小屏幕 */
+@media (max-width: 640px) {
+    .car-card {
+        flex-direction: column;
+    }
+    .card-left {
+        width: 100%;
+    }
+    .image-wrapper {
+        height: 210px;
+    }
+}

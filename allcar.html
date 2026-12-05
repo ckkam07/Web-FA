@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SCAR | Premium Reconditioned Cars</title>
+
+    <link rel="stylesheet" href="allcar.css">
+    <script src="allcar.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="#home" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <!-- Navigation Menu -->
+        <nav class="navbar">
+            <a href="#home">Home</a>
+            <a href="#cars" class="active">Cars</a>
+            <a href="#about">About Us</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <!-- Login Button -->
+        <a href="#login" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<!-- 车辆列表展示区域 -->
+<main id="cars" class="cars-wrapper">
+    <!-- 顶部对比状态栏（勾选 COMPARE 后出现） -->
+    <div id="compare-bar" class="compare-bar hidden">
+        <span>已选择 <strong id="compare-count">0</strong> 辆车进行对比</span>
+        <button id="clear-compare" type="button">清空选择</button>
+    </div>
+
+    <!-- 8辆车卡片列表 -->
+    <div id="car-list" class="car-list"></div>
+</main>
+
+</body>
+</html>
