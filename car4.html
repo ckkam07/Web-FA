@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCAR | Premium Reconditioned Cars</title>
+
+    <link rel="stylesheet" href="car4.css">
+    <script src="car4.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="#home" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <nav class="navbar">
+            <a href="home.html" class="active">Home</a>
+            <a href="cars.html">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <!-- Login Button -->
+        <a href="#login" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <p class="breadcrumb">Home &rsaquo; Cars &rsaquo; Lexus &rsaquo; <span>Lexus IS 350 F sport</span></p>
+
+    <div class="car-layout">
+        
+        <div class="left-col">
+            <div class="main-img-box">
+                <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+                <img id="mainImg" src="IS-f.png" alt="IS F 350 Sport">
+                <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+
+            <div class="thumbs">
+                <img src="IS-f.png" class="thumb active" onclick="setSlide(0)" alt="Front">
+                <img src="IS-s.png" class="thumb" onclick="setSlide(1)" alt="Side">
+                <img src="IS-b.png" class="thumb" onclick="setSlide(2)" alt="Back">
+                <img src="IS-1.png" class="thumb" onclick="setSlide(3)" alt="Dashboard">
+                <img src="IS-2.png" class="thumb" onclick="setSlide(4)" alt="center console">
+                <img src="IS-3.png" class="thumb" onclick="setSlide(5)" alt="display">
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Vehicle Condition</h3>
+                <div class="condition-row">
+                    <div>Well Maintained</div>
+                    <div>Service Record</div>
+                    <div>Good Tyres</div>
+                    <div>Battery Good</div>
+                    <div>No Major Damage</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Vehicle Video</h3>
+                <video controls playsinline poster="IS.jpeg" width="100%" style="border-radius: 8px; background: black; display: block;">
+                    <source src="ISV.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+                    <button class="tab" onclick="openTab(event, 'features')">Features</button>
+                    <button class="tab" onclick="openTab(event, 'inspection')">Inspection</button>
+                </div>
+                <div id="overview" class="tab-text active">
+                   The Lexus IS350 F Sport blends sharp Japanese craftsmanship with naturally aspirated V6 performance. Powered by a 3.5L V6 engine paired with an 8-speed Sport Direct-Shift transmission and Adaptive Variable Suspension for balanced daily comfort and agile handling.
+                </div>
+                <div id="features" class="tab-text">
+                    19-inch F Sport Dark Metallic Alloy Wheels, LFA-Inspired Moving Digital Instrument Cluster, Adaptive Variable Suspension (AVS), Mark Levinson 17-Speaker Surround Sound, Heated & Ventilated F Sport Leather Seats, 10.3-inch Touchscreen with Apple CarPlay & Android Auto, Lexus Safety System+.
+                </div>
+                <div id="inspection" class="tab-text">
+                   Passed SCAR 180-Point Reconditioned Vehicle Inspection with verified Japan auction report, genuine mileage, and clean chassis record.
+                </div>
+            </div>
+        </div>
+
+
+        <div class="right-col">
+            <h1 class="car-title">Lexus IS F sport</h1>
+            <div class="badges">
+                <span class="badge-red">Ready Stock</span>
+                <span class="badge-gray">Reconditioned</span>
+            </div>
+
+            <div class="price">RM 300,000</div>
+
+            <div class="quick-info">
+                <div><span>Year</span><strong>2022</strong></div>
+                <div><span>Mileage</span><strong>25,400 km</strong></div>
+                <div><span>Transmission</span><strong>Automatic</strong></div>
+                <div><span>Fuel Type</span><strong>Petrol</strong></div>
+            </div>
+
+           <div class="btn-group">
+                <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Toyota%20Land%20Cruiser%20300%20ZX" target="_blank" class="btn-whatsapp">
+                    <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
+                </a>
+                <a href="tel:+60122785972" class="btn-call">
+                    <strong>Call Us</strong><br><small>Talk to our sales team</small>
+                </a>
+            </div>
+            <!--add phone number-->
+            <div class="card">
+                <h3><span class="red-bar"></span>Key Specifications</h3>
+                <table class="spec-table">
+                   <tr><td>Engine</td><td>3.5-liter naturally aspirated V6 engine</td></tr>
+                    <tr><td>Maximum Power</td><td>311 hp</td></tr>
+                    <tr><td>Torque</td><td>380 Nm</td></tr>
+                    <tr><td>Drivetrain</td><td>AWD</td></tr>
+                    <tr><td>Colour</td><td>Cloudburst Gray</td></tr>
+                    <tr><td>Seats</td><td>5</td></tr>
+                    <tr><td>Body Type</td><td>Sedan</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
