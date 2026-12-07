@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Account | SCAR - Premium Reconditioned Cars</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <script src="js/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="home.html" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="car.html">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<!-- 全宽暗黑展厅 Hero 横幅 -->
+<div class="account-hero">
+    <div class="account-hero-glow"></div>
+
+    <!-- 紧贴横幅右侧边缘的真车舞台 -->
+    <div class="account-car-stage" aria-hidden="true">
+        <img
+            src="mathew-antony-OMKAtAdhjkA-unsplash.jpg"
+            alt="SCAR Performance Car"
+            class="account-car-photo"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/mathew-antony-OMKAtAdhjkA-unsplash.jpg';}"
+        >
+        <div class="account-car-floor-glow"></div>
+    </div>
+
+    <div class="account-hero-inner">
+        <div class="account-hero-copy">
+            <div class="account-breadcrumb">
+                <a href="home.html">Home</a>
+                <span>&rsaquo;</span>
+                <span class="current">Member Account</span>
+            </div>
+            <h1 class="account-hero-title">Welcome to <span class="brand-s">S</span><span class="brand-car">CAR</span></h1>
+            <p class="account-hero-subtitle">Your journey starts here.</p>
+        </div>
+    </div>
+</div>
+
+<!-- 注册 / 登录 / 重置密码双栏卡片 -->
+<div class="account-wrapper" id="login">
+    <div class="account-grid">
+
+        <!-- 左侧：Create Account -->
+        <div class="account-card">
+            <div class="account-card-header">
+                <h2 class="account-card-title"><span class="slash">/</span> Create Account</h2>
+                <p class="account-card-desc">Personal Information</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="account-form-group">
+                    <input type="text" class="account-input icon-user" placeholder="Full Name" required>
+                </div>
+                <div class="account-form-group">
+                    <input type="email" class="account-input icon-mail" placeholder="Email Address" required>
+                </div>
+                <div class="account-form-group">
+                    <input type="tel" class="account-input icon-phone" placeholder="Contact Number" required>
+                </div>
+                <div class="account-form-group">
+                    <input type="password" id="regPassword" class="account-input icon-lock" placeholder="Password" required>
+                    <ul class="password-rules" id="passwordRules">
+                        <li data-rule="length"><span class="rule-icon">&#9675;</span> At least 8 characters</li>
+                        <li data-rule="upper"><span class="rule-icon">&#9675;</span> At least 1 uppercase letter (A-Z)</li>
+                        <li data-rule="number"><span class="rule-icon">&#9675;</span> At least 1 number (0-9)</li>
+                    </ul>
+                </div>
+                <button type="submit" class="account-btn account-btn-primary">Create Account</button>
+            </form>
+        </div>
+
+        <!-- 右侧上下双卡片 -->
+        <div class="account-right-stack">
+
+            <!-- 右上：Login -->
+            <div class="account-card">
+                <div class="account-card-header">
+                    <h2 class="account-card-title"><span class="slash">/</span> Login</h2>
+                    <p class="account-card-desc">Welcome back</p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="account-form-group">
+                        <input type="email" class="account-input icon-mail" placeholder="Email Address" required>
+                    </div>
+                    <div class="account-form-group">
+                        <input type="password" class="account-input icon-lock" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="account-btn account-btn-white">Login</button>
+                </form>
+            </div>
+
+            <!-- 右下：Reset Password -->
+            <div class="account-card">
+                <div class="account-card-header">
+                    <h2 class="account-card-title"><span class="slash">/</span> Reset Password</h2>
+                    <p class="account-card-desc">Forgot your password?</p>
+                </div>
+
+                <form id="resetForm">
+                    <div class="account-form-group">
+                        <input type="email" class="account-input icon-mail" placeholder="Email Address" required>
+                    </div>
+                    <button type="submit" class="account-reset-link">
+                        Reset Password <span class="arrow">&rarr;</span>
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="account-toast" id="accountToast"></div>
+
+</body>
+</html>
