@@ -1,195 +1,182 @@
-.auth-result-page {
-  --acc-bg-card: #1c1f24;
-  --acc-bg-box: #14171a;
-  --acc-border: #333840;
-  --acc-red: #ED343B;
-  --acc-red-hover: #c9252c;
-  --acc-gold: #E8B45B;
-  --acc-text-sub: #b4bbc4;
-  position: relative;
-  min-height: calc(100vh - 98px);
-  padding: 56px 24px 80px;
+:root {
+  --bg-page: #333a44;
+  --bg-card: #181a1f;
+  --bg-box: #20232a;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --accent-red: #e11d2e;
+  --accent-red-hover: #be123c;
+  --accent-gold: #facc15;
+  --accent-green: #22c55e;
+  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+body.success-page {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
+/* 主体居中与卡片 */
+.success-page .success-main {
+  min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  box-sizing: border-box;
+  padding: 36px 16px;
 }
 
-.auth-result-page *,
-.auth-result-page *::before,
-.auth-result-page *::after {
-  box-sizing: border-box;
-}
-
-.auth-result-glow {
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 640px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(237, 52, 59, 0.2) 0%, rgba(232, 180, 91, 0.08) 45%, transparent 72%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.auth-result-card {
-  position: relative;
-  z-index: 1;
+.success-page .success-card {
   width: 100%;
   max-width: 520px;
-  background-color: var(--acc-bg-card);
-  border: 1px solid var(--acc-border);
-  border-radius: 12px;
-  padding: 40px 36px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 40px 36px 34px;
   text-align: center;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-card);
 }
 
-.auth-badge-icon {
-  width: 58px;
-  height: 58px;
+.success-page .status-badge {
+  width: 48px;
+  height: 48px;
   margin: 0 auto 18px;
   border-radius: 50%;
+  background-color: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--accent-green);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
-  font-weight: 800;
-}
-
-.auth-badge-icon.is-gold {
-  color: var(--acc-gold);
-  background: rgba(232, 180, 91, 0.12);
-  border: 1px solid rgba(232, 180, 91, 0.45);
-}
-
-.auth-badge-icon.is-red {
-  color: var(--acc-red);
-  background: rgba(237, 52, 59, 0.14);
-  border: 1px solid rgba(237, 52, 59, 0.45);
-}
-
-.auth-kicker {
-  font-size: 12px;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--acc-text-sub);
-  margin-bottom: 10px;
 }
 
-.auth-kicker .slash {
-  color: var(--acc-red);
-  font-weight: 900;
-  margin-right: 4px;
+.success-page .portal-tag {
+  margin: 0 0 8px;
+  color: var(--accent-red);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.auth-result-title {
-  font-size: 34px;
-  font-weight: 800;
-  color: #ffffff;
+.success-page .welcome-title {
   margin: 0 0 12px;
-  line-height: 1.15;
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  flex-wrap: wrap;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
 }
 
-.auth-result-title .brand-s {
-  color: var(--acc-red);
-  font-size: 70px;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 0.9;
-  margin-left: 8px;
-  margin-right: 1px;
+.success-page .title-s {
+  color: var(--accent-red);
+  font-size: 2.35rem;
+  font-weight: 800;
 }
 
-.auth-result-title .brand-car {
-  color: var(--acc-gold);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 1px;
+.success-page .title-car {
+  color: #E8B45B;
 }
 
-.auth-result-desc {
-  font-size: 14.5px;
+.success-page .welcome-desc {
+  margin: 0 auto 24px;
+  max-width: 400px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--acc-text-sub);
-  margin: 0 0 24px;
 }
 
-.auth-user-box {
-  background-color: var(--acc-bg-box);
-  border: 1px solid var(--acc-border);
-  border-radius: 8px;
-  padding: 12px 16px;
-  margin-bottom: 26px;
+/* 账号信息框 */
+.success-page .account-box {
+  background-color: var(--bg-box);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.success-page .account-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13.5px;
 }
 
-.auth-user-label {
-  color: var(--acc-text-sub);
+.success-page .account-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
-.auth-user-value {
+.success-page .account-value {
   color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
   word-break: break-all;
 }
 
-.auth-result-actions {
+.success-page .account-meta {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
   display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* 主按钮区 */
+.success-page .action-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
 
-.auth-btn-primary,
-.auth-btn-secondary {
-  flex: 1;
-  height: 46px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
+.success-page .btn-primary-red,
+.success-page .btn-secondary-light {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  padding: 12px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.auth-btn-primary {
-  background-color: var(--acc-red);
+.success-page .btn-primary-red {
+  background-color: var(--accent-red);
   color: #ffffff;
 }
 
-.auth-btn-primary:hover {
-  background-color: var(--acc-red-hover);
+.success-page .btn-primary-red:hover,
+.success-page .btn-primary-red:focus-visible {
+  background-color: var(--accent-red-hover);
   transform: translateY(-1px);
 }
 
-.auth-btn-secondary {
+.success-page .btn-secondary-light {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+.success-page .btn-secondary-light:hover,
+.success-page .btn-secondary-light:focus-visible {
   background-color: #ffffff;
-  color: #16191d;
-}
-
-.auth-btn-secondary:hover {
-  background-color: #eceff3;
   transform: translateY(-1px);
 }
 
-@media (max-width: 600px) {
-  .auth-result-card {
-    padding: 30px 22px;
+/* 响应式 */
+@media (max-width: 768px) {
+  .success-page .success-card {
+    padding: 32px 20px 26px;
   }
 
-  .auth-result-actions {
-    flex-direction: column;
+  .success-page .action-buttons {
+    grid-template-columns: 1fr;
   }
 }

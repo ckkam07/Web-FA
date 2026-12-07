@@ -4,15 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Successful | SCAR - Premium Reconditioned Cars</title>
+    <title>Signed In | SCAR - Premium Reconditioned Cars</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="auth-success.css">
     <script src="js/script.js" defer></script>
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
     <script src="auth.js" defer></script>
 </head>
 
-<body>
+<body class="success-page">
 
 <header class="site-header">
     <div class="header-container">
@@ -27,40 +26,44 @@
 
         <nav class="navbar">
             <a href="home.html">Home</a>
-            <a href="car.html">Cars</a>
+            <a href="cars.html">Cars</a>
             <a href="about.html">About Us</a>
             <a href="team.html">Team</a>
             <a href="contact.html">Contact</a>
         </nav>
 
         <a href="login.html" class="login-btn">
-            Switch Account
+            Login / Register
         </a>
     </div>
 </header>
 
-<main class="auth-result-page">
-    <div class="auth-result-glow"></div>
+<main class="success-main">
+    <section class="success-card" aria-labelledby="welcome-heading">
+        <div class="status-badge" aria-hidden="true">&#10003;</div>
 
-    <section class="auth-result-card">
-        <div class="auth-badge-icon is-gold" aria-hidden="true">&#10003;</div>
-
-        <div class="auth-kicker"><span class="slash">/</span> MEMBER PORTAL</div>
-        <h1 class="auth-result-title">
-            Welcome Back to <span class="brand-s">S</span><span class="brand-car">CAR</span>
+        <p class="portal-tag">MEMBER PORTAL</p>
+        <h1 id="welcome-heading" class="welcome-title">
+            Welcome Back to <span class="title-s">S</span><span class="title-car">CAR</span>
         </h1>
-        <p class="auth-result-desc">
+        <p class="welcome-desc">
             You have signed in successfully. Explore our reconditioned performance lineup or continue browsing.
         </p>
 
-        <div class="auth-user-box">
-            <span class="auth-user-label">Signed in as</span>
-            <strong class="auth-user-value" id="loggedInEmail">member@scar.com</strong>
+        <div class="account-box">
+            <div class="account-row">
+                <span class="account-label">Signed in as</span>
+                <span id="signedInEmail" class="account-value">junlin750820@gmail.com</span>
+            </div>
+            <div class="account-meta">
+                <span>Session: Active</span>
+                <span id="loginTime">Status: Verified</span>
+            </div>
         </div>
 
-        <div class="auth-result-actions">
-            <a href="car.html" class="auth-btn-primary">Browse Cars</a>
-            <a href="home.html" class="auth-btn-secondary">Back to Home</a>
+        <div class="action-buttons">
+            <a href="cars.html" class="btn-primary-red">BROWSE CARS</a>
+            <a href="home.html" class="btn-secondary-light">BACK TO HOME</a>
         </div>
     </section>
 </main>
