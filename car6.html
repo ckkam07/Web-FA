@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCAR | Audi RS Q8</title>
+
+    <link rel="stylesheet" href="car6.css">
+    <script src="car6.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="#home" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="cars.html" class="active">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="#login" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<main class="container">
+
+    <p class="breadcrumb">Home &rsaquo; Cars &rsaquo; Audi &rsaquo; <span>Audi RS Q8</span></p>
+
+    <div class="car-layout">
+        
+        <div class="left-col">
+            <div class="main-img-box">
+                <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+                <img id="mainImg" src="Q8F.jpg" alt="Audi RS Q8">
+                <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+
+            <div class="thumbs">
+                <img src="Q8F.jpg" class="thumb active" onclick="setSlide(0)" alt="Front">
+                <img src="Q8S.jpg" class="thumb" onclick="setSlide(1)" alt="Side">
+                <img src="Q8B.jpg" class="thumb" onclick="setSlide(2)" alt="Back">
+                <img src="Q81.jpg" class="thumb" onclick="setSlide(3)" alt="Dashboard">
+                <img src="Q82.jpg" class="thumb" onclick="setSlide(4)" alt="Display">
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Vehicle Condition</h3>
+                <div class="condition-row">
+                    <div>Well Maintained</div>
+                    <div>Service Record</div>
+                    <div>Good Tyres</div>
+                    <div>Battery Good</div>
+                    <div>No Major Damage</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Vehicle Video</h3>
+                <video controls playsinline poster="Q8VB.jpeg" width="100%" style="border-radius: 8px; background: black; display: block;">
+                    <source src="Q8V.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="card">
+                <div class="tabs">
+                    <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+                    <button class="tab" onclick="openTab(event, 'features')">Features</button>
+                    <button class="tab" onclick="openTab(event, 'inspection')">Inspection</button>
+                </div>
+                <div id="overview" class="tab-text active">
+                    The Audi RS Q8 combines flagship SUV luxury with supercar-grade performance. Powered by a 4.0L V8 TFSI twin-turbo mild-hybrid engine paired with an 8-speed Tiptronic transmission and quattro permanent all-wheel drive for blistering acceleration and everyday versatility.
+                </div>
+                <div id="features" class="tab-text">
+                    22-inch or 23-inch RS Alloy Wheels, RS Adaptive Air Suspension, All-Wheel Steering, HD Matrix LED Headlights, Audi Virtual Cockpit Plus with RS Runway Display, Bang & Olufsen 3D Advanced Sound System, Valcona Leather RS Sport Seats with Ventilation & Massage, Panoramic Glass Sunroof, 360° Surround View Camera.
+                </div>
+                <div id="inspection" class="tab-text">
+                    Passed SCAR 180-Point Reconditioned Vehicle Inspection with verified mileage, full service history, and clean chassis record.
+                </div>
+            </div>
+        </div>
+
+
+        <div class="right-col">
+            <h1 class="car-title">Audi RS Q8</h1>
+            <div class="badges">
+                <span class="badge-red">Ready Stock</span>
+                <span class="badge-gray">Reconditioned</span>
+            </div>
+
+            <div class="price">RM 1,000,000</div>
+
+            <div class="quick-info">
+                <div><span>Year</span><strong>2025</strong></div>
+                <div><span>Mileage</span><strong>6,500 km</strong></div>
+                <div><span>Transmission</span><strong>8-Speed Automatic</strong></div>
+                <div><span>Fuel Type</span><strong>Petrol</strong></div>
+            </div>
+
+            <div class="btn-group">
+                <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Audi%20RS%20Q8" target="_blank" class="btn-whatsapp">
+                    <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
+                </a>
+                <a href="tel:+60122785972" class="btn-call">
+                    <strong>Call Us</strong><br><small>Talk to our sales team</small>
+                </a>
+            </div>
+
+            <div class="card">
+                <h3><span class="red-bar"></span>Key Specifications</h3>
+                <table class="spec-table">
+                    <tr><td>Engine</td><td>4.0L V8 Twin-Turbo TFSI Mild-Hybrid</td></tr>
+                    <tr><td>Maximum Power</td><td>600 hp</td></tr>
+                    <tr><td>Torque</td><td>800 Nm</td></tr>
+                    <tr><td>Drivetrain</td><td>AWD (quattro)</td></tr>
+                    <tr><td>Colour</td><td>Mythos Black</td></tr>
+                    <tr><td>Seats</td><td>5</td></tr>
+                    <tr><td>Body Type</td><td>SUV Coupé</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
