@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Successful | SCAR - Premium Reconditioned Cars</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth-success.css">
+    <script src="js/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="home.html" class="logo">
+            <span class="logo-s">S</span>
+            <span class="logo-car">CAR</span>
+            <span class="logo-tagline">
+                PREMIUM<br>
+                RECONDITIONED CARS
+            </span>
+        </a>
+
+        <nav class="navbar">
+            <a href="home.html">Home</a>
+            <a href="car.html">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <a href="login.html" class="login-btn">
+            Login / Register
+        </a>
+    </div>
+</header>
+
+<main class="auth-result-page">
+    <div class="auth-result-glow"></div>
+
+    <section class="auth-result-card">
+        <div class="auth-badge-icon is-red" aria-hidden="true">&#10003;</div>
+
+        <div class="auth-kicker"><span class="slash">/</span> ACCOUNT CREATED</div>
+        <h1 class="auth-result-title">
+            Welcome to <span class="brand-s">S</span><span class="brand-car">CAR</span>
+        </h1>
+        <p class="auth-result-desc">
+            Your member account is ready. You can now log in anytime or start exploring our cars.
+        </p>
+
+        <div class="auth-user-box">
+            <span class="auth-user-label">New Member</span>
+            <strong class="auth-user-value" id="registeredUserInfo">SCAR Member</strong>
+        </div>
+
+        <div class="auth-result-actions">
+            <a href="login.html" class="auth-btn-primary">Proceed to Login</a>
+            <a href="car.html" class="auth-btn-secondary">Explore Cars</a>
+        </div>
+    </section>
+</main>
+
+</body>
+</html>
