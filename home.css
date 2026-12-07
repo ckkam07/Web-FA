@@ -203,52 +203,76 @@ h1, h2, h3, h4, h5, h6{
 }
 
 
-.footer-content{
-	width: 95%;
-	margin: auto;
-	margin-top: 15px;
-	display: flex;
-    flex-direction: column;
-    gap: 16px;
-    height: 250px;
-    flex-wrap: wrap;
-    align-content: flex-start;
+.footer-content {
+	width: 100%;
+	margin-top: 20px;
+	display: grid;
+	grid-template-columns: 1fr 1fr auto;
+	gap: 32px;
+	align-items: start;
 }
 
-.rspace{
-	margin-right: 40px;
-	b{
-		color: #ffffff;
-		font-size: x-large;
-		text-decoration: underline;
-	}
+.footer-middle {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.rspace b {
+	color: #ffffff;
+	font-size: x-large;
+	text-decoration: underline;
+}
+
+.rspace p {
+	margin: 8px 0 0 0;
 }
 
 .ul-in-footer {
 	list-style: none;
-	padding-left: 0; /* Removes the default left indentation where the dots used to sit */
-	margin: 0;
-	
-	
+	padding-left: 0;
+	margin: 10px 0 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
 }
 
 
-ul{
-	li{
-		a{
-			color: rgba(255, 0, 0, 0.559);
-			text-decoration: none;
-		}
-	}
+.ul-in-footer li a {
+	color: rgba(255, 0, 0, 0.75);
+	text-decoration: none;
+}
+
+.ul-in-footer li a:hover {
+	color: #ff2a2a;
+	text-decoration: underline;
 }
 
 .red-box {
-  background-color: transparent;
-  border: 2px solid #ff0000;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 20px 0;
-  color: #ffffff;
-  height: 200px;
-  width: 300px;
+	background-color: transparent;
+	border: 2px solid #ff0000;
+	border-radius: 12px;
+	padding: 20px;
+	color: #ffffff;
+	width: 100%;
+	max-width: 300px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.red-box p {
+	margin: 0;
+}
+
+/* Stacks cleanly on tablets and phones */
+@media (max-width: 900px) {
+	.footer-content {
+		grid-template-columns: 1fr;
+	}
+
+	.red-box {
+		max-width: 100%;
+	}
 }
