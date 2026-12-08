@@ -1,0 +1,228 @@
+/* =========================================================
+   Combined About Us & Team Page Styles (about.css)
+   ========================================================= */
+
+main.page-container,
+main.page-container * {
+  box-sizing: border-box;
+}
+
+main.page-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 50px 60px 70px; /* Top space below header + left/right side margins */
+}
+
+.section-block {
+  margin-bottom: 3.5rem;
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 3.5rem 0;
+}
+
+.page-intro {
+  max-width: 720px;
+}
+
+.team-intro {
+  margin-bottom: 2rem;
+}
+
+.section-eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-lead {
+  opacity: 0.85;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+}
+
+/* Base Card & Stat Box */
+.content-card,
+.stat-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.content-card h2,
+.content-card h3 {
+  margin-bottom: 0.65rem;
+}
+
+.content-card p {
+  line-height: 1.6;
+  opacity: 0.88;
+}
+
+/* =========================================================
+   About Us Layout
+   ========================================================= */
+
+.about-history {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.history-content p {
+  line-height: 1.7;
+  margin-top: 0.75rem;
+  opacity: 0.9;
+}
+
+.history-stats {
+  display: grid;
+  gap: 1rem;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-number {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.three-col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+/* =========================================================
+   Team Cards (Red Border + Dark Orange Glow)
+   ========================================================= */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+}
+
+.team-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  border: 1.5px solid #ff1e27;
+  box-shadow:
+    0 0 20px rgba(204, 68, 0, 0.55),
+    inset 0 0 12px rgba(204, 68, 0, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.team-card:hover {
+  border-color: #ff4500;
+  box-shadow:
+    0 0 30px rgba(230, 81, 0, 0.8),
+    inset 0 0 16px rgba(230, 81, 0, 0.3);
+  transform: translateY(-3px);
+}
+
+.team-photo {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.team-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.role-tag,
+.contribution-badge {
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.contribution-list {
+  padding-left: 1.1rem;
+  line-height: 1.55;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.portfolio-link {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.portfolio-link:hover,
+.portfolio-link:focus-visible {
+  opacity: 0.8;
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   Tablet & Mobile Breakpoints
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .about-history,
+  .three-col-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  main.page-container {
+    padding: 30px 20px 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .two-col-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-card {
+    flex-direction: column;
+  }
+
+  .team-photo {
+    width: 100%;
+    height: 220px;
+  }
+}

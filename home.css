@@ -1,0 +1,278 @@
+h1, h2, h3, h4, h5, h6{
+    margin-left: 55px;
+}
+
+.top_bottom_spacing{
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+
+
+
+
+
+/*banner for home page*/
+.banner {
+  /* 1. Add your image path and a dark tint so white text is easy to read */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png") ;
+  opacity: 0.8;
+
+  /* 2. Set banner size */
+  height: 450px;
+  width: 100%;
+
+  /* 3. Scale and center the image properly */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* 4. Center the text inside the banner */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+
+  /* Glowing red shadow below the banner */
+  box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
+  
+  /* Keeps the glow visible above the section below it */
+  position: relative;
+  z-index: 1;
+}
+
+.banner-content h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.banner-content p {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.banner-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: #ffffff;
+  color: #222222;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+.banner-btn:hover {
+  background-color: #e0e0e0;
+}
+
+.section-box{
+    background-color: transparent;
+    border: 2px solid #ff0000;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px ;
+    color: #ffffff;
+}
+
+
+
+
+
+
+.image-row {
+  display: flex;
+  gap: 20px;
+}
+
+.image-row img {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Locks ratio relative to parent width */
+  object-fit: cover;   /* Fills the box cleanly without distortion */
+  border-radius: 8px;
+}
+
+.flow-section {
+	margin: 50px 55px;
+	font-family: sans-serif;
+}
+
+.section-header {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.tag-badge {
+	color: #ff2a2a;
+	border: 1.5px solid #ff2a2a;
+	background-color: rgba(255, 0, 0, 0.1);
+	font-size: 0.75rem;
+	font-weight: bold;
+	padding: 2px 8px;
+	border-radius: 4px 10px 10px 4px;
+}
+
+.header-line {
+	width: 20px;
+	height: 2px;
+	background-color: #666;
+}
+
+.section-header h2 {
+	color: #ffffff;
+	font-size: 0.95rem;
+	letter-spacing: 3px;
+	font-weight: 700;
+	margin: 0;
+}
+
+.flow-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(2, auto);
+	gap: 24px;
+}
+
+.flow-card {
+	background-color: #0e0f12;
+	border: 1px solid #1f2128;
+	border-radius: 18px;
+	padding: 40px 28px;
+	text-align: center;
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.flow-card:hover {
+	border-color: rgba(255, 42, 42, 0.5);
+	transform: translateY(-4px);
+	box-shadow: 0 10px 25px rgba(255, 0, 0, 0.12);
+}
+
+.flow-icon {
+	width: 60px;
+	height: 60px;
+	border-radius: 16px;
+	background-color: rgba(255, 30, 30, 0.12);
+	border: 1px solid rgba(255, 42, 42, 0.35);
+	color: #ff2a2a;
+	display: grid;
+	place-items: center;
+	margin-bottom: 24px;
+}
+
+.flow-icon svg {
+	width: 26px;
+	height: 26px;
+}
+
+.flow-card h3 {
+	color: #ffffff;
+	font-size: 1.15rem;
+	font-weight: 700;
+	margin: 0 0 12px 0;
+}
+
+.flow-card p {
+	color: #9ca3af;
+	font-size: 0.92rem;
+	line-height: 1.6;
+	margin: 0;
+	max-width: 290px;
+}
+
+@media (max-width: 960px) {
+	.flow-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 600px) {
+	.flow-section {
+		margin: 30px 20px;
+	}
+	.flow-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+
+.footer-content {
+	width: 100%;
+	margin-top: 20px;
+	display: grid;
+	grid-template-columns: 1fr 1fr auto;
+	gap: 32px;
+	align-items: start;
+}
+
+.footer-middle {
+	display: flex;
+	flex-direction: column;
+	gap: 24px;
+}
+
+.rspace b {
+	color: #ffffff;
+	font-size: x-large;
+	text-decoration: underline;
+}
+
+.rspace p {
+	margin: 8px 0 0 0;
+}
+
+.ul-in-footer {
+	list-style: none;
+	padding-left: 0;
+	margin: 10px 0 0 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+
+.ul-in-footer li a {
+	color: rgba(255, 0, 0, 0.75);
+	text-decoration: none;
+}
+
+.ul-in-footer li a:hover {
+	color: #ff2a2a;
+	text-decoration: underline;
+}
+
+.red-box {
+	background-color: transparent;
+	border: 2px solid #ff0000;
+	border-radius: 12px;
+	padding: 20px;
+	color: #ffffff;
+	width: 100%;
+	max-width: 300px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.red-box p {
+	margin: 0;
+}
+
+/* Stacks cleanly on tablets and phones */
+@media (max-width: 900px) {
+	.footer-content {
+		grid-template-columns: 1fr;
+	}
+
+	.red-box {
+		max-width: 100%;
+	}
+}
