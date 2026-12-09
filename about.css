@@ -318,12 +318,38 @@ main.page-container {
 
 /* 底部行动引导区 */
 .about-cta {
+  position: relative;
+  overflow: hidden;
   text-align: center;
-  padding: 2.5rem 1.75rem;
+  padding: 2.75rem 1.75rem;
   border-radius: 14px;
   border: 1px solid var(--about-border);
-  background: radial-gradient(circle at 50% 100%, rgba(225, 29, 46, 0.22), transparent 70%),
-              var(--about-surface);
+  background: radial-gradient(circle at 50% 100%, rgba(225, 29, 46, 0.25), transparent 70%),
+              #12141a;
+}
+
+.about-cta-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-cta-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 45%;
+  opacity: 0.65;
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
+}
+
+.about-cta-content {
+  position: relative;
+  z-index: 1;
 }
 
 .about-cta h2 {
