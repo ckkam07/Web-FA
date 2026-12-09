@@ -4,25 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>SCAR | Premium Reconditioned Cars</title>
-
     <link rel="stylesheet" href="allcar.css">
     <script src="allcar.js" defer></script>
 </head>
 
 <body>
 
-<!-- 全屏背景视频（自动播放、静音、循环） -->
 <video autoplay muted loop playsinline class="bg-video">
     <source src="Car-Video3.mp4" type="video/mp4">
 </video>
-<!-- 视频暗色遮罩层（保证前方卡片清晰高级） -->
 <div class="video-overlay"></div>
 
 <header class="site-header">
     <div class="header-container">
-        <a href="#home" class="logo">
+        <a href="home.html" class="logo">
             <span class="logo-s">S</span>
             <span class="logo-car">CAR</span>
             <span class="logo-tagline">
@@ -31,23 +27,20 @@
             </span>
         </a>
 
-        <!-- Navigation Menu -->
         <nav class="navbar">
-            <a href="#home">Home</a>
-            <a href="#cars" class="active">Cars</a>
-            <a href="#about">About Us</a>
-            <a href="#team">Team</a>
-            <a href="#contact">Contact</a>
+            <a href="home.html">Home</a>
+            <a href="allcar.html" class="active">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="team.html">Team</a>
+            <a href="contact.html">Contact</a>
         </nav>
 
-        <!-- Login Button -->
-        <a href="#login" class="login-btn">
+        <a href="login.html" class="login-btn">
             Login / Register
         </a>
     </div>
 </header>
 
-<!-- 车辆列表展示区域 -->
 <main id="cars" class="cars-wrapper">
     <div id="car-list" class="car-list"></div>
 </main>
