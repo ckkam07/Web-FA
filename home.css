@@ -7,15 +7,10 @@ h1, h2, h3, h4, h5, h6{
     margin-bottom: 5px;
 }
 
-
-
-
-
-
 /*banner for home page*/
 .banner {
   /* 1. Add your image path and a dark tint so white text is easy to read */
-  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png") ;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png");
   opacity: 0.8;
 
   /* 2. Set banner size */
@@ -71,27 +66,46 @@ h1, h2, h3, h4, h5, h6{
     border: 2px solid #ff0000;
     border-radius: 12px;
     padding: 20px;
-    margin: 20px ;
+    margin: 20px;
     color: #ffffff;
 }
-
-
-
-
-
 
 .image-row {
   display: flex;
   gap: 20px;
 }
 
-.image-row img {
+.image-row a {
   flex: 1;
   min-width: 0;
+  display: block;
+  text-decoration: none;
+  color: #ffffff;
+  text-align: center;
+}
+
+.image-row img {
   width: 100%;
   aspect-ratio: 16 / 9; /* Locks ratio relative to parent width */
   object-fit: cover;   /* Fills the box cleanly without distortion */
   border-radius: 8px;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.image-row a p {
+  margin: 12px 0 0 0;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.image-row a:hover img {
+  transform: scale(1.02);
+}
+
+.image-row a:hover p {
+  color: #ff2a2a;
 }
 
 .flow-section {
@@ -202,7 +216,6 @@ h1, h2, h3, h4, h5, h6{
 	}
 }
 
-
 .footer-content {
 	width: 100%;
 	margin-top: 20px;
@@ -236,7 +249,6 @@ h1, h2, h3, h4, h5, h6{
 	flex-direction: column;
 	gap: 6px;
 }
-
 
 .ul-in-footer li a {
 	color: rgba(255, 0, 0, 0.75);
