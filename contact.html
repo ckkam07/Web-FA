@@ -7,8 +7,9 @@
 
     <title>SCAR | Premium Reconditioned Cars</title>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="js/script.js" defer></script>
+     <link rel="stylesheet" href="style.css">
+     <link rel="stylesheet" href="contact.css">
+    <script src="contact.js" defer></script>
 </head>
 
 <body>
@@ -33,7 +34,7 @@
         <nav class="navbar">
 
             <a href="home.html" class="active">Home</a>
-            <a href="cars.html">Cars</a>
+            <a href="allcar.html">Cars</a>
             <a href="about.html">About Us</a>
             <a href="team.html">Team</a>
             <a href="contact.html">Contact</a>
@@ -48,3 +49,267 @@
     </div>
 
 </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="page-hero">
+
+            <p class="eyebrow">WE ARE HERE TO HELP</p>
+
+            <h1>CONTACT SCAR</h1>
+
+            <p>
+                Your dream car is just one conversation away.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section">
+
+
+            <!-- LEFT: CONTACT INFORMATION -->
+            <div class="contact-copy">
+
+                <p class="eyebrow">GET IN TOUCH</p>
+
+                <h2>
+                    LET'S TALK ABOUT YOUR NEXT CAR.
+                </h2>
+
+                <p class="contact-intro">
+                    WhatsApp us anytime, give us a call,
+                    or leave your details below and
+                    our team will get back to you.
+
+                    We are always ready to help you
+                    discover your perfect vehicle.
+                </p>
+
+
+                <!-- PHONE -->
+                <div class="contact-detail">
+
+                    <span class="detail-icon">☎</span>
+
+                    <div>
+
+                        <h3>PHONE</h3>
+
+                        <p>+60 12-345 6789</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="contact-detail">
+
+                    <span class="detail-icon">✉</span>
+
+                    <div>
+
+                        <h3>EMAIL</h3>
+
+                        <p>info@scar.com</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADDRESS -->
+                <div class="contact-detail">
+
+                    <span class="detail-icon">⌖</span>
+
+                    <div>
+
+                        <h3>ADDRESS</h3>
+
+                        <p>
+                            Kuala Lumpur, Malaysia
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUSINESS HOURS -->
+                <div class="contact-detail">
+
+                    <span class="detail-icon">◷</span>
+
+                    <div>
+
+                        <h3>BUSINESS HOURS</h3>
+
+                        <p>
+                            Monday – Saturday: 9:00 AM – 6:00 PM
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT NOTE -->
+                <p class="sample-note">
+                    Replace the sample contact information
+                    with your actual business details.
+                </p>
+
+            </div>
+
+
+
+            <!-- RIGHT: CONTACT FORM -->
+            <div class="contact-form-card">
+
+                <h2>SEND US A MESSAGE</h2>
+
+                <p class="form-description">
+                    Have a question about our vehicles?
+                    Fill in the form and our team will assist you.
+                </p>
+
+
+                <form id="contactForm">
+
+
+                    <!-- NAME -->
+                    <label for="name">
+                        FULL NAME
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+
+                    <!-- EMAIL -->
+                    <label for="email">
+                        EMAIL ADDRESS
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+
+                    <!-- PHONE -->
+                    <label for="phone">
+                        PHONE NUMBER
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="e.g. 012-345 6789"
+                        required
+                    >
+
+
+                    <!-- ENQUIRY TYPE -->
+                    <label for="subject">
+                        ENQUIRY TYPE
+                    </label>
+
+                    <select
+                        id="subject"
+                        name="subject"
+                        required
+                    >
+
+                        <option value="">
+                            Select your enquiry
+                        </option>
+
+                        <option value="Vehicle Enquiry">
+                            Vehicle Enquiry
+                        </option>
+
+                        <option value="Test Drive Booking">
+                            Test Drive Booking
+                        </option>
+
+                        <option value="Financing Information">
+                            Financing Information
+                        </option>
+
+                        <option value="General Enquiry">
+                            General Enquiry
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+
+                    <!-- MESSAGE -->
+                    <label for="message">
+                        MESSAGE
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="What can we help you with?"
+                        required
+                    ></textarea>
+
+
+                    <!-- SUBMIT BUTTON -->
+                    <button
+                        type="submit"
+                        class="submit-button"
+                    >
+                        SEND MESSAGE →
+                    </button>
+
+
+                    <!-- FORM RESPONSE -->
+                    <p
+                        id="formMessage"
+                        class="form-message"
+                        aria-live="polite"
+                    ></p>
+
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 SCAR — Premium Reconditioned Cars.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>
