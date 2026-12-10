@@ -151,8 +151,9 @@ window.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            saveRegisteredAccount(fullName, email, pwd);
-            sessionStorage.setItem("scarRegisterName", fullName);
+            const finalName = fullName || "SCAR Member";
+            saveRegisteredAccount(finalName, email, pwd);
+            sessionStorage.setItem("scarRegisterName", finalName);
             sessionStorage.setItem("scarRegisterEmail", email);
 
             showToast("Account created! Redirecting...");
@@ -256,11 +257,17 @@ window.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // H. 成功页共用入场动画
-    if (document.querySelector(".auth-result-card") && hasGsap) {
+    // H. 成功页共用入场动画（适配 .success-card）
+    if (document.querySelector(".success-card") && hasGsap) {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.fromTo(".auth-result-glow", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.9 })
-          .fromTo(".auth-result-card", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, "-=0.6")
-          .fromTo(".auth-badge-icon", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45 }, "-=0.35");
+        tl.fromTo(".success-card",
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65 }
+        )
+        .fromTo(".status-badge",
+            { scale: 0.5, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.45 },
+            "-=0.35"
+        );
     }
 });
