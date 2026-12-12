@@ -1,4 +1,4 @@
-/* Remove default spacing */
+/* Remove default spacing (修复：这里原来写成了 - ，改为 * ) */
 * {
     margin: 0;
     padding: 0;
@@ -6,11 +6,13 @@
 }
 
 /* Website basic style */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #16191D; /* 视频加载前的默认底色 */
-    color: white;
+html, body {
+    width: 100%;
+    max-width: 100%;
     overflow-x: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #16191D;
+    color: white;
 }
 
 /* ================= 全屏背景视频样式 ================= */
@@ -18,19 +20,19 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover; /* 自动裁切填满屏幕，不变形 */
-    z-index: -2;      /* 放在最底层 */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
 }
 
-/* 暗色遮罩层（如果觉得视频太暗或太亮，调这里的 0.65 即可） */
+/* 暗色遮罩层 */
 .video-overlay {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     background: radial-gradient(circle at center, rgba(20, 24, 30, 0.55) 0%, rgba(12, 15, 19, 0.85) 100%);
     z-index: -1;
     pointer-events: none;
@@ -38,6 +40,7 @@ body {
 
 /* Navigation Bar */
 .site-header {
+    width: 100%;
     background-color: rgba(32, 37, 43, 0.92);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
@@ -53,7 +56,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    gap: 20px;
     min-height: 75px;
 }
 
@@ -66,7 +69,6 @@ body {
     flex-shrink: 0;
 }
 
-/* Big S */
 .logo-s {
     color: #ED343B;
     font-size: 66px;
@@ -76,7 +78,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* CAR Text */
 .logo-car {
     color: #E8B45B;
     font-size: 37px;
@@ -85,7 +86,6 @@ body {
     letter-spacing: 1px;
 }
 
-/* Small Tagline */
 .logo-tagline {
     color: white;
     font-size: 10px;
@@ -101,28 +101,25 @@ body {
 .navbar {
     display: flex;
     align-items: center;
-    gap: 55px;
+    gap: 45px;
 }
 
-/* Normal navigation */
 .navbar a {
     color: #9696A7;
     text-decoration: none;
-    font-size: 23px;
+    font-size: 21px;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     white-space: nowrap;
     transition: color 0.3s ease;
 }
 
-/* Active page */
 .navbar a.active {
     color: #9696A7;
 }
 
-/* Mouse hover - yellow */
 .navbar a:hover,
 .navbar a.active:hover {
     color: #E8B45B;
@@ -145,9 +142,9 @@ body {
     font-weight: bold;
     text-decoration: none;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
-/* Animated White Border */
 .login-btn::before {
     content: "";
     position: absolute;
@@ -162,7 +159,6 @@ body {
     animation: rotateBorder 3s linear infinite;
 }
 
-/* Inner Button Background */
 .login-btn::after {
     content: "";
     position: absolute;
@@ -172,12 +168,10 @@ body {
     background-color: #F5F5F5;
 }
 
-/* Hover Effect */
 .login-btn:hover::after {
     background-color: #E1E4E8;
 }
 
-/* Border Animation */
 @keyframes rotateBorder {
     from { transform: rotate(0deg); }
     to { transform: rotate(360deg); }
@@ -186,6 +180,7 @@ body {
 /* ================= 黑金毛玻璃质感车辆卡片 ================= */
 
 .cars-wrapper {
+    width: 100%;
     max-width: 920px;
     margin: 42px auto 70px;
     padding: 0 24px;
@@ -199,12 +194,9 @@ body {
     gap: 20px;
 }
 
-/* 单张黑金展厅卡片（微透毛玻璃，隐约透出后方视频动态） */
 .car-card {
     position: relative;
-    /* 将原来的 0.86 和 0.90 降低为 0.42 和 0.50，让背景视频透出来 */
     background: linear-gradient(135deg, rgba(22, 26, 32, 0.42) 0%, rgba(30, 36, 44, 0.50) 100%);
-    /* 模糊度从 10px 降为 5px，后面视频的轮廓会更清晰 */
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     border: 1px solid rgba(255, 255, 255, 0.18);
@@ -219,7 +211,6 @@ body {
     overflow: hidden;
 }
 
-/* 卡片悬停时的香槟金高级质感反馈 */
 .car-card:hover {
     transform: translateY(-3px);
     background: linear-gradient(135deg, rgba(22, 26, 32, 0.58) 0%, rgba(30, 36, 44, 0.65) 100%);
@@ -228,7 +219,6 @@ body {
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 20px rgba(232, 180, 91, 0.18);
 }
 
-/* 左侧图片容器 */
 .card-left {
     width: 290px;
     flex-shrink: 0;
@@ -256,7 +246,6 @@ body {
     transform: scale(1.04);
 }
 
-/* 左下角毛玻璃相机角标 */
 .photo-count {
     position: absolute;
     bottom: 10px;
@@ -275,7 +264,6 @@ body {
     gap: 6px;
 }
 
-/* 右下角黑金 Recon 标签 */
 .condition-badge {
     position: absolute;
     bottom: 10px;
@@ -292,7 +280,6 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-/* 右侧信息区 */
 .card-right {
     flex: 1;
     display: flex;
@@ -301,7 +288,6 @@ body {
     padding: 4px 4px 4px 0;
 }
 
-/* 车型标题 */
 .car-title {
     color: #E8B45B;
     font-size: 20px;
@@ -321,7 +307,6 @@ body {
     color: #FFD280;
 }
 
-/* 车行描述文字 */
 .dealer-desc {
     font-size: 13.5px;
     color: #B4BECC;
@@ -330,7 +315,6 @@ body {
     border-bottom: 1px solid rgba(255, 255, 255, 0.09);
 }
 
-/* 底部高级认证装饰栏 */
 .card-right::after {
     content: "★ SCAR CERTIFIED  •  PLATINUM BANK DEALER  •  VIEW DETAILS →";
     display: block;
@@ -346,15 +330,111 @@ body {
     color: #E8B45B;
 }
 
-/* 响应式适配小屏幕 */
+/* ================= 响应式适配平板与手机端 ================= */
+
+/* 平板 / 窄屏电脑适配 */
+@media (max-width: 1150px) {
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 8px 0;
+        gap: 12px;
+    }
+
+    /* 导航菜单单独占一行并居中自动换行 */
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .navbar a {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+}
+
+/* 手机端深度优化 */
 @media (max-width: 700px) {
+    .site-header {
+        padding: 10px 14px;
+    }
+
+    .logo-s {
+        font-size: 46px;
+    }
+
+    .logo-car {
+        font-size: 26px;
+    }
+
+    .logo-tagline {
+        font-size: 8px;
+        padding-left: 8px;
+        margin-left: 6px;
+    }
+
+    .login-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .navbar {
+        gap: 10px 16px;
+    }
+
+    .navbar a {
+        font-size: 13.5px;
+        letter-spacing: 0.5px;
+    }
+
+    /* 车辆列表容器两侧留出整齐边距 */
+    .cars-wrapper {
+        margin: 24px auto 50px;
+        padding: 0 14px;
+    }
+
+    .car-list {
+        gap: 16px;
+    }
+
+    /* 卡片改为上下结构，内边距更协调 */
     .car-card {
         flex-direction: column;
+        padding: 14px;
+        gap: 14px;
     }
+
     .card-left {
         width: 100%;
     }
+
     .image-wrapper {
-        height: 220px;
+        height: 200px;
+    }
+
+    .card-right {
+        padding: 0;
+    }
+
+    .car-title {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .dealer-desc {
+        font-size: 12.5px;
+        padding-bottom: 10px;
+    }
+
+    .card-right::after {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        margin-top: 10px;
+        line-height: 1.4;
     }
 }
