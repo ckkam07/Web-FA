@@ -1,33 +1,7 @@
-
 /* ==================================================
    SCAR - CUSTOMER REVIEWS PAGE
-   Theme: Black / White / Charcoal / Racing Red
+   Shared Header: style.css
 ================================================== */
-
-/* GLOBAL */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #080808;
-    color: #ffffff;
-    line-height: 1.6;
-    min-height: 100vh;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
 
 :root {
     --scar-red: #d9362b;
@@ -38,99 +12,19 @@ a {
     --scar-white: #ffffff;
 }
 
-/* NAVIGATION */
-
-.navbar {
-    min-height: 125px;
-    width: 100%;
-    padding: 12px 5%;
-    background: linear-gradient(135deg, #292a30, #191a1f);
-    border-bottom: 2px solid #d6c5c5;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+* {
+    box-sizing: border-box;
 }
 
-.logo {
-    display: flex;
-    align-items: center;
-    white-space: nowrap;
+html {
+    scroll-behavior: smooth;
 }
 
-.logo-s {
-    color: #df4646;
-    font-size: 85px;
-    font-weight: 900;
-    font-style: italic;
-    line-height: 1;
-}
-
-.logo-car {
-    color: #d5b46b;
-    font-size: 55px;
-    font-weight: 900;
-    font-style: italic;
-    line-height: 1;
-}
-
-.logo-description {
-    border-left: 1px solid white;
-    margin-left: 18px;
-    padding-left: 18px;
-    font-size: 14px;
-    font-weight: bold;
-    line-height: 1.5;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-.nav-links a {
-    color: #aaaab8;
-    font-size: 19px;
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: 2px;
-    transition: .3s ease;
-    position: relative;
-}
-
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -9px;
-    width: 0;
-    height: 3px;
-    background: var(--scar-red);
-    transition: .3s ease;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: white;
-}
-
-.nav-links a:hover::after,
-.nav-links a.active::after {
-    width: 100%;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    color: white;
-    border: none;
-    font-size: 28px;
-    cursor: pointer;
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--scar-black);
+    color: var(--scar-white);
+    line-height: 1.6;
 }
 
 /* HERO SECTION */
@@ -157,7 +51,6 @@ a {
 
     text-align: center;
     color: white;
-
     border-bottom: 3px solid var(--scar-red);
 }
 
@@ -185,7 +78,7 @@ a {
 
 /* REVIEWS SECTION */
 
-.reviews-section {
+.content-section {
     background: #080808;
     padding: 85px 8%;
 }
@@ -216,24 +109,27 @@ a {
     margin: 0 auto 55px;
     padding: 35px 20px;
     max-width: 450px;
+
     background: #151515;
     border: 1px solid #333;
     border-top: 3px solid var(--scar-red);
 }
 
-.rating-summary h2 {
+.rating-summary strong {
+    display: block;
     color: var(--scar-red);
     font-size: 55px;
     font-weight: 900;
+    line-height: 1.2;
 }
 
-.rating-summary h2 span {
+.rating-summary strong span {
     color: #999;
     font-size: 23px;
 }
 
 .stars {
-    color: var(--scar-red);
+    color: #E8B45B;
     font-size: 21px;
     letter-spacing: 4px;
 }
@@ -275,7 +171,7 @@ a {
     box-shadow: 0 10px 30px rgba(217,54,43,.2);
 }
 
-.review-card > p {
+.review-text {
     min-height: 110px;
     margin: 20px 0;
     color: #cccccc;
@@ -341,110 +237,57 @@ a {
 .button {
     display: inline-block;
     padding: 15px 32px;
-    background: var(--scar-red);
-    color: white;
-    border: 1px solid var(--scar-red);
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 2px;
+
+    background: #E8B45B;
+    color: #252A30;
+
+    border: 1px solid #E8B45B;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
     transition: .3s ease;
 }
 
 .button:hover {
-    background: transparent;
-    color: var(--scar-red);
+    background: #F5F5F5;
+    border-color: #F5F5F5;
+    color: #252A30;
     transform: translateY(-3px);
 }
 
 /* FOOTER */
 
 .site-footer {
-    background: #111111;
-    border-top: 3px solid var(--scar-red);
+    background: #20252B;
+    border-top: 2px solid white;
     text-align: center;
-    padding: 25px;
-    color: #888;
+    padding: 25px 4%;
+    color: #a1a1aa;
     font-size: 12px;
 }
 
 /* RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
-    .nav-links {
-        gap: 15px;
-    }
-
-    .nav-links a {
-        font-size: 15px;
-    }
-
-    .logo-s {
-        font-size: 65px;
-    }
-
-    .logo-car {
-        font-size: 42px;
-    }
-
-    .logo-description {
-        font-size: 11px;
+    .review-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 760px) {
-    .navbar {
-        min-height: 90px;
-        padding: 12px 5%;
-    }
-
-    .logo-s {
-        font-size: 55px;
-    }
-
-    .logo-car {
-        font-size: 36px;
-    }
-
-    .logo-description {
-        font-size: 9px;
-        margin-left: 8px;
-        padding-left: 8px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        padding: 25px;
-        background: #202126;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 22px;
-    }
-
-    .nav-links.show {
-        display: flex;
-    }
-
     .page-hero {
         min-height: 400px;
+        padding: 60px 20px;
     }
 
     .page-hero h1 {
         font-size: 34px;
     }
 
-    .review-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .reviews-section {
+    .content-section {
         padding: 55px 6%;
     }
 
@@ -452,13 +295,15 @@ a {
         font-size: 30px;
     }
 
-    .review-card > p {
+    .review-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-text {
         min-height: auto;
     }
-}
 
-@media (min-width: 761px) and (max-width: 1000px) {
-    .review-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .cta-banner {
+        padding: 55px 20px;
     }
 }
