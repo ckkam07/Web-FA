@@ -1,0 +1,471 @@
+/* Design 14: Deep Space Sapphire-to-Fuchsia Cyber Gradient */
+
+:root {
+  --bg-page: #070815;
+  --bg-page-gradient: linear-gradient(160deg, #070815 0%, #0F1029 50%, #190B24 100%);
+  --surface-card: #10122B;
+  --surface-alt: #191C3F;
+  --card-gradient: linear-gradient(135deg, rgba(59, 130, 246, 0.16) 0%, rgba(217, 70, 239, 0.16) 100%);
+  --pill-gradient: linear-gradient(90deg, rgba(59, 130, 246, 0.22), rgba(217, 70, 239, 0.22));
+  --table-head-gradient: linear-gradient(90deg, #1D4ED8 0%, #A21CAF 100%);
+  --table-head-text: #FFFFFF;
+  --table-stripe: rgba(139, 92, 246, 0.07);
+  --text-main: #F8FAFC;
+  --text-muted: #CBD5E1;
+  --accent-primary: #8B5CF6;
+  --accent-link: #60A5FA;
+  --accent-badge: #E879F9;
+  --accent-gradient: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 50%, #D946EF 100%);
+  --accent-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+  --border-subtle: rgba(192, 132, 252, 0.25);
+  --header-link: #FFFFFF;
+  --header-hover-bg: rgba(7, 8, 21, 0.35);
+  --header-hover-text: #FFFFFF;
+  --font-heading: "Segoe UI", Arial, sans-serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+}
+.site-header {
+  background: var(--accent-gradient);
+  color: #FFFFFF;
+  padding: 1rem 1.5rem;
+}
+.site-footer {
+  background-color: var(--surface-card);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1rem 1.5rem;
+}
+.header-inner, .footer-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.portfolio-wrapper {
+  max-width: 1220px;
+  margin: 2rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: 295px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+.profile-panel {
+  position: sticky;
+  top: 1.25rem;
+  background: linear-gradient(180deg, #16193B 0%, #10122B 100%);
+  border: 1px solid #D946EF;
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+.avatar-box img {
+  width: 124px;
+  height: 124px;
+  border-radius: 50%;
+  border: 3px solid #60A5FA;
+  margin: 0 auto;
+}
+.main-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.content-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+.skills-container, .links-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+.item-card {
+  background: var(--card-gradient);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+  border-left: 3px solid #D946EF;
+}
+@media (max-width: 900px) {
+  .portfolio-wrapper { grid-template-columns: 1fr; }
+  .profile-panel { position: static; }
+}
+@media (max-width: 640px) {
+  .skills-container, .links-container { grid-template-columns: 1fr; }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg-page-gradient);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+hr.section-divider {
+  border: 0;
+  height: 2px;
+  background: var(--accent-gradient);
+  margin: 1rem 0;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent-gradient);
+  color: #FFFFFF;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  z-index: 9999;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Main Content Anchor Pseudo-Classes in Strict LVFHA Order (Chapter 5 Slide 21) */
+main a:link,
+footer a:link {
+  color: var(--accent-link);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+main a:visited,
+footer a:visited {
+  color: var(--accent-link);
+}
+
+main a:focus,
+footer a:focus {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+main a:hover,
+footer a:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+main a:active,
+footer a:active {
+  color: var(--accent-primary);
+}
+
+/* High-Contrast Header Navigation Links (LVFHA Order) */
+.nav-list {
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.nav-list a:link,
+.nav-list a:visited {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--header-link);
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.nav-list a:focus {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+.nav-list a:hover {
+  background-color: var(--header-hover-bg);
+  color: var(--header-hover-text);
+  text-decoration: none;
+}
+
+.nav-list a:active {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.brand-badge {
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: 0.03em;
+}
+
+.course-tag {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
+
+.avatar-box figcaption {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+.role-title {
+  font-weight: 700;
+  color: var(--accent-badge);
+  margin-bottom: 0.5rem;
+}
+
+.bio-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Semantic Table Styling (Chapter 7) */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+thead {
+  background: var(--table-head-gradient);
+  color: var(--table-head-text);
+}
+
+tfoot {
+  background-color: var(--surface-alt);
+  font-weight: 700;
+}
+
+tbody tr:nth-of-type(even) {
+  background-color: var(--table-stripe);
+}
+
+/* Vertical Timeline Component (Pure CSS Alternative to Tables) */
+.timeline-list {
+  list-style-type: none;
+  border-left: 3px solid var(--accent-primary);
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.timeline-item {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.timeline-date {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent-badge);
+  margin-bottom: 0.25rem;
+}
+
+/* Keyframe Animations & CSS-Only Skill Progress Bars (Tasks I1 & I2) */
+@keyframes fillBarAnim {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skill-group-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 0.75rem 0 0.4rem;
+}
+
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.skill-meta {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.skill-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: var(--radius-pill);
+  transform-origin: left center;
+  animation: fillBarAnim 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.bar-w-95 { width: 95%; }
+.bar-w-92 { width: 92%; }
+.bar-w-88 { width: 88%; }
+.bar-w-85 { width: 85%; }
+
+/* Tech Stack Tag Pills (Flexbox) */
+.tag-row {
+  list-style-type: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.65rem 0 0.85rem;
+}
+
+.tech-pill {
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--pill-gradient);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent-badge);
+}
+
+.btn-download {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 0.85rem 1.25rem;
+  background: var(--accent-gradient);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-primary);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--accent-shadow);
+  text-decoration: none;
+}
+
+.item-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-badge);
+  margin-bottom: 0.35rem;
+}
+
+.contact-list {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.9rem 0;
+  font-size: 0.9rem;
+}
+
+.kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.kpi-pill {
+  flex: 1 1 150px;
+  background: var(--card-gradient);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+}
+
+.kpi-value {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-badge);
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
