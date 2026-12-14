@@ -1,16 +1,27 @@
 /* Remove default spacing */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 /* Website basic style */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    width: 100%;
+    max-width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
     background-color: black;
     color: white;
     overflow-x: hidden;
+    line-height: 1.5;
 }
 
 /* Navigation Bar */
@@ -23,6 +34,7 @@ body {
 
 .header-container {
     max-width: 1600px;
+    width: 100%;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -47,7 +59,7 @@ body {
     font-weight: 900;
     font-style: italic;
     line-height: 1;
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* CAR Text */
@@ -70,26 +82,28 @@ body {
     padding-left: 12px;
     margin-left: 10px;
 }
+
 /* Navigation Links */
 .navbar {
     display: flex;
     align-items: center;
-    gap: 55px;
-    
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(18px, 3vw, 55px);
+    min-width: 0;
 }
 
 /* Normal navigation */
 .navbar a {
     color: #9696A7;
     text-decoration: none;
-    font-size: 23px;
+    font-size: clamp(15px, 1.45vw, 23px);
     font-weight: 900;
     font-style: italic;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
     white-space: nowrap;
     transition: color 0.3s ease;
-    
 }
 
 /* Active page - normal colour */
@@ -108,7 +122,7 @@ body {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    flex-shrink: 0; /* Keeps button from squishing */
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -123,55 +137,28 @@ body {
     white-space: nowrap;
 }
 
-/* Breakpoint for tablets & narrow windows */
-@media (max-width: 960px) {
-    .logo-tagline {
-        display: none; /* Frees up significant horizontal space */
-    }
-
-    .header-container {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 8px 0;
-    }
-
-    .navbar {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        padding-top: 10px;
-        border-top: 1px solid #333a42;
-    }
-}
-
 /* Animated White Border */
 .login-btn::before {
     content: "";
-
     position: absolute;
     z-index: -2;
     inset: -150%;
-
     background: conic-gradient(
         transparent 0deg 300deg,
         black 320deg,
         #BFC5CC 340deg,
         transparent 360deg
     );
-
     animation: rotateBorder 3s linear infinite;
 }
 
 /* Inner Button Background */
 .login-btn::after {
     content: "";
-
     position: absolute;
     z-index: -1;
-
     inset: 2px;
     border-radius: 4px;
-
     background-color: #F5F5F5;
 }
 
@@ -185,93 +172,79 @@ body {
     from {
         transform: rotate(0deg);
     }
-
     to {
         transform: rotate(360deg);
     }
 }
 
-
+/* Footer */
 footer {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background-color: black;
     color: rgb(152, 150, 150);
 }
 
 .site-footer {
     background-color: #20252B;
-	padding: 25px 4%;
-	border-top: 2px solid white;
-	color: #a1a1aa;
-    
+    padding: 25px 4%;
+    border-top: 2px solid white;
+    color: #a1a1aa;
 }
 
-
-/*banner for home page*/
+/* Banner for home page */
 .banner {
-  /* 1. Add your image path and a dark tint so white text is easy to read */
-  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png") ;
-  opacity: 0.8;
-
-  /* 2. Set banner size */
-  height: 450px;
-  width: 100%;
-
-  /* 3. Scale and center the image properly */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  /* 4. Center the text inside the banner */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #ffffff;
-
-  /* Glowing red shadow below the banner */
-  box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
-  
-  /* Keeps the glow visible above the section below it */
-  position: relative;
-  z-index: 1;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png");
+    opacity: 0.8;
+    height: 450px;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
+    position: relative;
+    z-index: 1;
 }
 
 .banner-content h1 {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
 }
 
 .banner-content p {
-  font-size: 1.25rem;
-  margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
 }
 
 .banner-btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background-color: #ffffff;
-  color: #222222;
-  text-decoration: none;
-  font-weight: bold;
-  border-radius: 4px;
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    background-color: #ffffff;
+    color: #222222;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
 }
 
 .banner-btn:hover {
-  background-color: #e0e0e0;
+    background-color: #e0e0e0;
 }
 
-.section-box{
+.section-box {
     background-color: transparent;
     border: 2px solid #ff0000;
     border-radius: 12px;
     padding: 20px;
-    margin: 20px ;
+    margin: 20px;
     color: #ffffff;
 }
 
-/* ================= 手机端导航栏自适应修复 ================= */
-@media (max-width: 900px) {
+/* ================= 手机与窄屏导航栏自适应 ================= */
+@media (max-width: 960px) {
     .site-header {
         padding: 10px 14px;
     }
@@ -281,6 +254,7 @@ footer {
         justify-content: space-between;
         gap: 10px;
         min-height: auto;
+        padding: 4px 0;
     }
 
     .logo-tagline {
@@ -318,11 +292,12 @@ footer {
     }
 
     .navbar {
-        gap: 6px 10px;
+        flex-wrap: nowrap;
+        gap: 6px 8px;
     }
 
     .navbar a {
-        font-size: 11.5px;
-        letter-spacing: 0.3px;
+        font-size: 11px;
+        letter-spacing: 0.2px;
     }
 }
