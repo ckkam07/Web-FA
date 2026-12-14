@@ -269,3 +269,60 @@ footer {
     margin: 20px ;
     color: #ffffff;
 }
+
+/* ================= 手机端导航栏自适应修复 ================= */
+@media (max-width: 900px) {
+    .site-header {
+        padding: 10px 14px;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        min-height: auto;
+    }
+
+    .logo-tagline {
+        display: none;
+    }
+
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 14px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .navbar a {
+        font-size: 13px;
+        letter-spacing: 0.6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-s {
+        font-size: 42px;
+    }
+
+    .logo-car {
+        font-size: 24px;
+    }
+
+    .login-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .navbar {
+        gap: 6px 10px;
+    }
+
+    .navbar a {
+        font-size: 11.5px;
+        letter-spacing: 0.3px;
+    }
+}
