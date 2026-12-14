@@ -1,6 +1,7 @@
-*,
-*::before,
-*::after {
+/* Remove default spacing (修复：这里原来写成了 - ，改为 * ) */
+* {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -13,6 +14,7 @@ html, body {
     color: white;
 }
 
+/* ================= 全屏背景视频样式 ================= */
 .bg-video {
     position: fixed;
     top: 0;
@@ -24,7 +26,7 @@ html, body {
     z-index: -2;
 }
 
-
+/* 暗色遮罩层 */
 .video-overlay {
     position: fixed;
     top: 0;
@@ -36,7 +38,7 @@ html, body {
     pointer-events: none;
 }
 
-
+/* ================= 黑金毛玻璃质感车辆卡片 ================= */
 
 .cars-wrapper {
     width: 100%;
@@ -157,6 +159,7 @@ html, body {
     margin-bottom: 12px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
+    line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
     transition: color 0.2s ease;
@@ -189,8 +192,32 @@ html, body {
     color: #E8B45B;
 }
 
+@media (max-width: 1150px) {
+    .header-container {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 8px 0;
+        gap: 12px;
+    }
 
+    /* 导航菜单单独占一行并居中自动换行 */
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
 
+    .navbar a {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+}
+
+/* 手机端深度优化 */
 @media (max-width: 700px) {
     .cars-wrapper {
         margin: 24px auto 50px;
