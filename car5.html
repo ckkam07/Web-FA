@@ -2,140 +2,210 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SCAR | Premium Reconditioned Cars</title>
-
-    <link rel="stylesheet" href="car5.css">
-    <script src="car5.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercedes-Benz S 450 | SCAR</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="car-detail.css">
+  <script src="theme.js"></script>
+  <script src="car5.js" defer></script>
 </head>
 
 <body>
 
 <header class="site-header">
-    <div class="header-container">
-        <a href="home.html" class="logo">
-            <span class="logo-s">S</span>
-            <span class="logo-car">CAR</span>
-            <span class="logo-tagline">
-                PREMIUM<br>
-                RECONDITIONED CARS
-            </span>
-        </a>
+  <div class="header-container">
+    <a href="home.html" class="logo">
+      <span class="logo-s">S</span>
+      <span class="logo-car">CAR</span>
+      <span class="logo-tagline">
+        PREMIUM<br>
+        RECONDITIONED CARS
+      </span>
+    </a>
 
-        <nav class="navbar">
-            <a href="home.html" class="active">Home</a>
-            <a href="allcar.html">Cars</a>
-            <a href="about.html">About Us</a>
-            <a href="team.html">Team</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="home.html">Home</a>
+      <a href="allcar.html" class="active">Cars</a>
+      <a href="about.html">About Us</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </nav>
 
-        
-        <a href="login.html" class="login-btn">
-            Login / Register
-        </a>
+    <div class="header-actions">
+      <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4"></line>
+            <line x1="12" y1="20" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="4" y2="12"></line>
+            <line x1="20" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+          </svg>
+        </span>
+        <span class="theme-label">Light</span>
+      </button>
+
+      <a href="login.html" class="login-btn">
+        Login / Register
+      </a>
     </div>
+  </div>
 </header>
 
 <main class="container">
 
-    <p class="breadcrumb">Home &rsaquo; Cars &rsaquo; Mercedes &rsaquo; <span>Mercedes-Benz S 450</span></p>
+  <p class="breadcrumb">Home &rsaquo; Cars &rsaquo; Mercedes &rsaquo; <span>Mercedes-Benz S 450</span></p>
 
-    <div class="car-layout">
-        
-        <div class="left-col">
-            <div class="main-img-box">
-                <button class="arrow prev" onclick="changeSlide(-1)">&#10094;</button>
-                <img id="mainImg" src="SF.png" alt="Mercedes-Benz S 450">
-                <button class="arrow next" onclick="changeSlide(1)">&#10095;</button>
-            </div>
+  <div class="car-layout">
 
-            <div class="thumbs">
-                <img src="SF.png" class="thumb active" onclick="setSlide(0)" alt="Front">
-                <img src="SS.png" class="thumb" onclick="setSlide(1)" alt="Side">
-                <img src="SB.png" class="thumb" onclick="setSlide(2)" alt="Back">
-                <img src="S1.png" class="thumb" onclick="setSlide(3)" alt="Dashboard">
-                <img src="S2.png" class="thumb" onclick="setSlide(4)" alt="display">
-            </div>
+    <div class="left-col">
+      <div class="main-img-box">
+        <button type="button" class="arrow prev" onclick="changeSlide(-1)" aria-label="Previous image">&#10094;</button>
+        <img id="mainImg" src="SF.png" alt="Mercedes-Benz S 450">
+        <button type="button" class="arrow next" onclick="changeSlide(1)" aria-label="Next image">&#10095;</button>
+      </div>
 
-            <div class="card">
-                <h3><span class="red-bar"></span>Vehicle Condition</h3>
-                <div class="condition-row">
-                    <div>Well Maintained</div>
-                    <div>Service Record</div>
-                    <div>Good Tyres</div>
-                    <div>Battery Good</div>
-                    <div>No Major Damage</div>
-                </div>
-            </div>
+      <div class="thumbs">
+        <img src="SF.png" class="thumb active" onclick="setSlide(0)" alt="Front">
+        <img src="SS.png" class="thumb" onclick="setSlide(1)" alt="Side">
+        <img src="SB.png" class="thumb" onclick="setSlide(2)" alt="Back">
+        <img src="S1.png" class="thumb" onclick="setSlide(3)" alt="Dashboard">
+        <img src="S2.png" class="thumb" onclick="setSlide(4)" alt="Display">
+      </div>
 
-            <div class="card">
-                <h3><span class="red-bar"></span>Vehicle Video</h3>
-                <video controls playsinline poster="SVB.jpeg" width="100%" style="border-radius: 8px; background: black; display: block;">
-                    <source src="SV.mp4" type="video/mp4">
-                </video>
-            </div>
-
-            <div class="card">
-                <div class="tabs">
-                    <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
-                    <button class="tab" onclick="openTab(event, 'features')">Features</button>
-                    <button class="tab" onclick="openTab(event, 'inspection')">Inspection</button>
-                </div>
-                <div id="overview" class="tab-text active">
-                   The Mercedes-Benz S 450 represents flagship executive luxury and effortless refinement. Powered by a 3.0L turbocharged inline-six mild-hybrid engine paired with a 9G-TRONIC automatic transmission and AIRMATIC air suspension for whisper-quiet, cloud-like ride comfort.
-                </div>
-                <div id="features" class="tab-text">
-                    12.8-inch OLED Central Touchscreen Display, Burmester 3D Surround Sound System, AIRMATIC Air Suspension, Panoramic Sliding Sunroof, Active Ambient Lighting, Nappa Leather Executive Seats with Rear Tablet & Massage, DIGITAL LIGHT Headlamps, 360° Surround Camera, Driving Assistance Package.
-                </div>
-                <div id="inspection" class="tab-text">
-                   Passed SCAR 180-Point Reconditioned Vehicle Inspection with verified mileage, full service history, and clean chassis record.
-                </div>
-            </div>
+      <div class="card">
+        <h3><span class="red-bar"></span>Vehicle Condition</h3>
+        <div class="condition-row">
+          <div>Well Maintained</div>
+          <div>Service Record</div>
+          <div>Good Tyres</div>
+          <div>Battery Good</div>
+          <div>No Major Damage</div>
         </div>
+      </div>
 
+      <div class="card">
+        <h3><span class="red-bar"></span>Vehicle Video</h3>
+        <video controls playsinline poster="SVB.jpeg" class="car-video">
+          <source src="SV.mp4" type="video/mp4">
+        </video>
+      </div>
 
-        <div class="right-col">
-            <h1 class="car-title">Mercedes-Benz S 450</h1>
-            <div class="badges">
-                <span class="badge-red">Ready Stock</span>
-                <span class="badge-gray">Reconditioned</span>
-            </div>
-
-            <div class="price">RM 820,000</div>
-
-            <div class="quick-info">
-                <div><span>Year</span><strong>2025</strong></div>
-                <div><span>Mileage</span><strong>5,000 km</strong></div>
-                <div><span>Transmission</span><strong> 9-speed Automatic</strong></div>
-                <div><span>Fuel Type</span><strong>Petrol</strong></div>
-            </div>
-
-           <div class="btn-group">
-                <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Toyota%20Land%20Cruiser%20300%20ZX" target="_blank" class="btn-whatsapp">
-                    <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
-                </a>
-                <a href="tel:+60122785972" class="btn-call">
-                    <strong>Call Us</strong><br><small>Talk to our sales team</small>
-                </a>
-            </div>
-            <!--add phone number-->
-            <div class="card">
-                <h3><span class="red-bar"></span>Key Specifications</h3>
-                <table class="spec-table">
-                   <tr><td>Engine</td><td>3.0L Turbocharged Inline-6 Mild-Hybrid (M256)</td></tr>
-                    <tr><td>Maximum Power</td><td>367 hp</td></tr>
-                    <tr><td>Torque</td><td>500 Nm</td></tr>
-                    <tr><td>Drivetrain</td><td>AWD (4MATIC)</td></tr>
-                    <tr><td>Colour</td><td>Obsidian Black</td></tr>
-                    <tr><td>Seats</td><td>5</td></tr>
-                    <tr><td>Body Type</td><td>Sedan</td></tr>
-                </table>
-            </div>
+      <div class="card">
+        <div class="tabs">
+          <button type="button" class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+          <button type="button" class="tab" onclick="openTab(event, 'features')">Features</button>
+          <button type="button" class="tab" onclick="openTab(event, 'inspection')">Inspection</button>
         </div>
+        <div id="overview" class="tab-text active">
+          The Mercedes-Benz S 450 represents flagship executive luxury and effortless refinement. Powered by a 3.0L turbocharged inline-six mild-hybrid engine paired with a 9G-TRONIC automatic transmission and AIRMATIC air suspension for whisper-quiet, cloud-like ride comfort.
+        </div>
+        <div id="features" class="tab-text">
+          12.8-inch OLED Central Touchscreen Display, Burmester 3D Surround Sound System, AIRMATIC Air Suspension, Panoramic Sliding Sunroof, Active Ambient Lighting, Nappa Leather Executive Seats with Rear Tablet &amp; Massage, DIGITAL LIGHT Headlamps, 360&deg; Surround Camera, Driving Assistance Package.
+        </div>
+        <div id="inspection" class="tab-text">
+          Passed SCAR 180-Point Reconditioned Vehicle Inspection with verified mileage, full service history, and clean chassis record.
+        </div>
+      </div>
     </div>
+
+    <div class="right-col">
+      <h1 class="car-title">Mercedes-Benz S 450</h1>
+      <div class="badges">
+        <span class="badge-red">Ready Stock</span>
+        <span class="badge-gray">Reconditioned</span>
+      </div>
+
+      <div class="price">RM 820,000</div>
+
+      <div class="quick-info">
+        <div><span>Year</span><strong>2025</strong></div>
+        <div><span>Mileage</span><strong>5,000 km</strong></div>
+        <div><span>Transmission</span><strong>9-speed Automatic</strong></div>
+        <div><span>Fuel Type</span><strong>Petrol</strong></div>
+      </div>
+
+      <div class="btn-group">
+        <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Mercedes-Benz%20S%20450" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
+        </a>
+        <a href="tel:+60122785972" class="btn-call">
+          <strong>Call Us</strong><br><small>Talk to our sales team</small>
+        </a>
+      </div>
+
+      <div class="card">
+        <h3><span class="red-bar"></span>Key Specifications</h3>
+        <table class="spec-table">
+          <tr><td>Engine</td><td>3.0L Turbocharged Inline-6 Mild-Hybrid (M256)</td></tr>
+          <tr><td>Maximum Power</td><td>367 hp</td></tr>
+          <tr><td>Torque</td><td>500 Nm</td></tr>
+          <tr><td>Drivetrain</td><td>AWD (4MATIC)</td></tr>
+          <tr><td>Colour</td><td>Obsidian Black</td></tr>
+          <tr><td>Seats</td><td>5</td></tr>
+          <tr><td>Body Type</td><td>Sedan</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
 </main>
+
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <a href="home.html" class="logo">
+        <span class="logo-s">S</span>
+        <span class="logo-car">CAR</span>
+        <span class="logo-tagline">
+          PREMIUM<br>
+          RECONDITIONED CARS
+        </span>
+      </a>
+    </div>
+
+    <div class="footer-content">
+      <div class="rspace">
+        <h3>About Us</h3>
+        <p>
+          Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.
+        </p>
+        <p class="footer-motto"><em><strong>Living The Dream</strong></em></p>
+        <p class="footer-copy"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
+      </div>
+
+      <div class="footer-middle">
+        <div class="rspace">
+          <h3>Showrooms Around Here</h3>
+          <ul class="ul-in-footer">
+            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank" rel="noopener noreferrer">Shah Alam, Selangor</a></li>
+            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank" rel="noopener noreferrer">Puchong, Selangor</a></li>
+            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank" rel="noopener noreferrer">Subang Jaya, Selangor</a></li>
+          </ul>
+        </div>
+
+        <div class="rspace">
+          <h3>Direct Import Guarantee</h3>
+          <p>
+            Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.
+          </p>
+        </div>
+      </div>
+
+      <div class="red-box">
+        <h3>For More Info Please Contact:</h3>
+        <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
+        <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank" rel="noopener noreferrer">+60 12-278 5972</a></p>
+        <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

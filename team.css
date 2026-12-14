@@ -1,277 +1,234 @@
-/* ==================================================
-   SCAR - OUR TEAM PAGE
-   Shared Header: style.css
-================================================== */
-
-:root {
-    --scar-red: #d9362b;
-    --scar-black: #080808;
-    --scar-dark: #151515;
-    --scar-grey: #242424;
-    --scar-light: #aaaaaa;
-    --scar-white: #ffffff;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--scar-black);
-    color: var(--scar-white);
-    line-height: 1.6;
-}
-
-/* HERO SECTION */
+/* =========================================================
+   SCAR — Our Team Page Styles (team.css)
+   Shared Header & Footer: style.css
+   ========================================================= */
 
 .page-hero {
-    min-height: 550px;
-    padding: 90px 20px;
-
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, .48),
-            rgba(0, 0, 0, .78)
-        ),
-        url("RRD-b.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    color: white;
-    border-bottom: 3px solid var(--scar-red);
+  min-height: 550px;
+  padding: 90px 20px;
+  background: linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .78)), url("RRD-b.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  border-bottom: 3px solid var(--scar-red);
 }
 
 .eyebrow {
-    color: var(--scar-red);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    text-transform: uppercase;
+  color: var(--scar-red);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 .page-hero h1 {
-    max-width: 1000px;
-    font-size: clamp(36px, 5vw, 65px);
-    font-weight: 900;
-    line-height: 1.15;
-    margin: 18px 0;
-    text-shadow: 0 4px 15px rgba(0,0,0,.8);
+  max-width: 1000px;
+  font-size: clamp(36px, 5vw, 65px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 18px 0;
+  color: #ffffff;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, .8);
 }
 
 .page-hero p:last-child {
-    color: #dddddd;
-    font-size: 18px;
+  color: #dddddd;
+  font-size: 18px;
 }
 
-/* TEAM SECTION */
-
 .team-section {
-    background: #080808;
-    padding: 85px 8%;
+  background: var(--scar-bg);
+  padding: 85px 8%;
 }
 
 .section-heading {
-    text-align: center;
-    margin-bottom: 50px;
+  text-align: center;
+  margin-bottom: 50px;
 }
 
 .section-heading h2 {
-    display: inline-block;
-    font-size: 38px;
-    margin: 12px 0;
-    padding-bottom: 12px;
-    border-bottom: 3px solid var(--scar-red);
+  display: inline-block;
+  font-size: 38px;
+  margin: 12px 0;
+  padding-bottom: 12px;
+  color: var(--scar-text);
+  border-bottom: 3px solid var(--scar-red);
 }
 
 .section-heading p:last-child {
-    color: #aaaaaa;
-    margin-top: 12px;
-    font-size: 15px;
+  color: var(--scar-muted);
+  margin-top: 12px;
+  font-size: 15px;
 }
-
-/* TEAM GRID */
 
 .team-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
-/* TEAM CARDS */
-
 .team-card {
-    background: #1c1c1c;
-    color: white;
-    border: 1px solid #333;
-    border-top: 3px solid var(--scar-red);
-    border-radius: 4px;
-    overflow: hidden;
-    transition: .3s ease;
+  background: var(--scar-surface);
+  color: var(--scar-text);
+  border: 1px solid var(--scar-border);
+  border-top: 3px solid var(--scar-red);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+[data-theme="light"] .team-card {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 .team-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--scar-red);
-    box-shadow: 0 10px 30px rgba(217,54,43,.2);
+  transform: translateY(-8px);
+  border-color: var(--scar-red);
+  box-shadow: 0 10px 30px rgba(237, 52, 59, .22);
 }
 
-/* TEAM IMAGES */
-
 .team-card img {
-    display: block;
-    width: 100%;
-    height: 280px;
-    object-fit: cover;
-    object-position: center;
-    filter: grayscale(100%);
-    transition: .4s ease;
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(100%);
+  transition: .4s ease;
 }
 
 .team-card:hover img {
-    filter: grayscale(0%);
-    transform: scale(1.04);
+  filter: grayscale(0%);
+  transform: scale(1.04);
 }
 
-/* TEAM INFORMATION */
-
 .team-info {
-    padding: 24px;
+  padding: 24px;
 }
 
 .team-number {
-    color: var(--scar-red);
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
+  color: var(--scar-red);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .team-info h3 {
-    color: white;
-    font-size: 21px;
-    margin-top: 10px;
+  color: var(--scar-text);
+  font-size: 21px;
+  margin-top: 10px;
 }
 
 .team-info .position {
-    color: var(--scar-red);
-    font-size: 13px;
-    font-weight: bold;
-    margin: 6px 0 15px;
+  color: var(--scar-red);
+  font-size: 13px;
+  font-weight: bold;
+  margin: 6px 0 15px;
 }
 
 .team-info > p:last-child {
-    color: #aaaaaa;
-    font-size: 13px;
-    line-height: 1.8;
+  color: var(--scar-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.portfolio-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--scar-accent-text);
+  font-size: 13px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.portfolio-link:hover {
+  color: var(--scar-red);
+  text-decoration: underline;
 }
 
 .sample-note {
-    color: #777;
-    font-size: 12px;
-    text-align: center;
-    margin-top: 35px;
+  color: var(--scar-muted);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 35px;
 }
 
-/* CTA SECTION */
-
 .cta-banner {
-    background: #171717;
-    color: white;
-    text-align: center;
-    padding: 75px 20px;
-    border-top: 1px solid #333;
+  background: var(--scar-bg-elevated);
+  color: var(--scar-text);
+  text-align: center;
+  padding: 75px 20px;
+  border-top: 1px solid var(--scar-border);
 }
 
 .cta-banner h2 {
-    font-size: clamp(25px, 4vw, 38px);
-    font-weight: 900;
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: 900;
+  color: var(--scar-text);
 }
 
 .cta-banner p {
-    margin: 15px 0 28px;
-    color: #aaaaaa;
+  margin: 15px 0 28px;
+  color: var(--scar-muted);
 }
 
-/* BUTTON */
-
 .button {
-    display: inline-block;
-    padding: 15px 32px;
-
-    background: #E8B45B;
-    color: #252A30;
-
-    border: 1px solid #E8B45B;
-    border-radius: 6px;
-
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-
-    transition: .3s ease;
+  display: inline-block;
+  padding: 15px 32px;
+  background: var(--scar-gold);
+  color: #252A30;
+  border: 1px solid var(--scar-gold);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .3s ease;
 }
 
 .button:hover {
-    background: #F5F5F5;
-    border-color: #F5F5F5;
-    color: #252A30;
-    transform: translateY(-3px);
+  background: #F5F5F5;
+  border-color: #CBD5E1;
+  color: #252A30;
+  transform: translateY(-3px);
 }
-
-/* FOOTER */
-
-.site-footer {
-    background: #20252B;
-    border-top: 2px solid white;
-    text-align: center;
-    padding: 25px 4%;
-    color: #a1a1aa;
-    font-size: 12px;
-}
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
-    .team-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 760px) {
-    .page-hero {
-        min-height: 400px;
-        padding: 60px 20px;
-    }
+  .page-hero {
+    min-height: 400px;
+    padding: 60px 20px;
+  }
 
-    .page-hero h1 {
-        font-size: 34px;
-    }
+  .page-hero h1 {
+    font-size: 34px;
+  }
 
-    .team-section {
-        padding: 55px 6%;
-    }
+  .team-section {
+    padding: 55px 6%;
+  }
 
-    .team-grid {
-        grid-template-columns: 1fr;
-    }
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .team-card img {
-        height: 320px;
-    }
+  .team-card img {
+    height: 320px;
+  }
 
-    .section-heading h2 {
-        font-size: 30px;
-    }
+  .section-heading h2 {
+    font-size: 30px;
+  }
 }

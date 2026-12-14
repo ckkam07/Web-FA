@@ -1,31 +1,33 @@
+/* =========================================================
+   SCAR — Member Account Page Styles (login.css)
+   Shared Header & Footer: style.css
+   ========================================================= */
+
 .account-hero,
 .account-wrapper,
 .account-toast {
-  --acc-bg-card: #1c1f24;
-  --acc-bg-input: #14171a;
-  --acc-border: #333840;
-  --acc-red: #ED343B;
-  --acc-red-hover: #c9252c;
-  --acc-gold: #E8B45B;
-  --acc-text-main: #ffffff;
-  --acc-text-sub: #b4bbc4;
-  --acc-text-muted: #7d8590;
-  box-sizing: border-box;
+  --acc-bg-card: var(--scar-surface);
+  --acc-bg-input: var(--scar-bg-elevated);
+  --acc-border: var(--scar-border-strong);
+  --acc-red: var(--scar-red);
+  --acc-red-hover: var(--scar-red-hover);
+  --acc-gold: var(--scar-gold);
+  --acc-text-main: var(--scar-text);
+  --acc-text-sub: var(--scar-text-soft);
+  --acc-text-muted: var(--scar-muted);
 }
 
-.account-hero *,
-.account-wrapper * {
-  box-sizing: border-box;
+[data-theme="light"] .account-wrapper {
+  --acc-bg-input: #F8FAFC;
 }
 
-/* ================= 全宽暗黑展厅 Hero 横幅 ================= */
 body .account-hero {
   position: relative;
   width: 100%;
   max-width: 100%;
-  height: 240px !important;
+  height: 240px;
   background: linear-gradient(90deg, #16191e 0%, #08090b 36%, #000000 58%, #000000 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--scar-border);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -59,7 +61,7 @@ body .account-hero-copy {
 
 body .account-breadcrumb {
   font-size: 12.5px;
-  color: var(--acc-text-muted);
+  color: #9ca3af;
   margin-bottom: 14px;
   display: flex;
   align-items: center;
@@ -67,7 +69,7 @@ body .account-breadcrumb {
 }
 
 body .account-breadcrumb a {
-  color: var(--acc-text-muted);
+  color: #9ca3af;
   text-decoration: none;
 }
 
@@ -110,11 +112,10 @@ body .account-hero-title .brand-car {
 
 body .account-hero-subtitle {
   font-size: 15.5px;
-  color: var(--acc-text-sub);
+  color: #d1d5db;
   margin: 0;
 }
 
-/* ================= 紧贴右侧边缘的真车舞台 ================= */
 body .account-car-stage {
   position: absolute;
   top: 0;
@@ -152,44 +153,47 @@ body .account-car-floor-glow {
   box-shadow: 0 0 18px rgba(237, 52, 59, 0.6);
 }
 
-/* ================= 双栏卡片布局 ================= */
 body .account-wrapper {
   max-width: 1140px;
   width: 100%;
   margin: 0 auto;
   padding: 36px 24px 64px;
-  height: auto !important;
-  overflow: visible !important;
 }
 
 body .account-grid {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: stretch;
 }
 
 body .account-right-stack {
-  display: flex !important;
-  flex-direction: column !important;
+  display: flex;
+  flex-direction: column;
   gap: 24px;
 }
 
 body .account-card {
-  background-color: var(--acc-bg-card) !important;
-  border: 1px solid var(--acc-border) !important;
+  background-color: var(--acc-bg-card);
+  border: 1px solid var(--acc-border);
   border-radius: 10px;
-  padding: 30px 32px !important;
-  height: auto !important;
-  max-height: none !important;
-  overflow: visible !important;
+  padding: 30px 32px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+[data-theme="light"] body .account-card {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
 body .account-card:hover {
-  border-color: #434a54 !important;
+  border-color: #4f5866;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+}
+
+[data-theme="light"] body .account-card:hover {
+  border-color: #94A3B8;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
 }
 
 body .account-card-header {
@@ -199,7 +203,7 @@ body .account-card-header {
 body .account-card-title {
   font-size: 20px;
   font-weight: 700;
-  color: #ffffff !important;
+  color: var(--acc-text-main);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -213,124 +217,117 @@ body .account-card-title .slash {
 
 body .account-card-desc {
   font-size: 13.5px;
-  color: var(--acc-text-sub) !important;
+  color: var(--acc-text-sub);
   margin: 0;
 }
 
-/* ================= 输入框与内置矢量图标 ================= */
-body .account-card form {
-  display: block !important;
-  width: 100% !important;
-  height: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
 body .account-form-group {
-  margin-bottom: 14px !important;
-  display: block !important;
+  margin-bottom: 14px;
 }
 
 body .account-input {
-  width: 100% !important;
-  height: 46px !important;
-  background-color: var(--acc-bg-input) !important;
-  background-repeat: no-repeat !important;
-  background-position: 14px center !important;
-  background-size: 16px 16px !important;
-  border: 1px solid var(--acc-border) !important;
-  border-radius: 6px !important;
-  outline: none !important;
-  color: #ffffff !important;
-  font-family: inherit !important;
-  font-size: 13.5px !important;
-  margin: 0 !important;
-  padding: 0 14px 0 42px !important;
-  display: block !important;
+  width: 100%;
+  height: 46px;
+  background-color: var(--acc-bg-input);
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 16px 16px;
+  border: 1px solid var(--acc-border);
+  border-radius: 6px;
+  outline: none;
+  color: var(--acc-text-main);
+  font-family: inherit;
+  font-size: 13.5px;
+  padding: 0 14px 0 42px;
+  display: block;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 body .account-input::placeholder {
-  color: var(--acc-text-muted) !important;
-  opacity: 1 !important;
+  color: var(--acc-text-muted);
+  opacity: 1;
 }
 
 body .account-input:focus {
-  border-color: var(--acc-red) !important;
-  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.16) !important;
+  border-color: var(--acc-red);
+  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.16);
 }
 
 body .account-input.icon-user {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
 }
 
 body .account-input.icon-mail {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
 }
 
 body .account-input.icon-phone {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
 }
 
 body .account-input.icon-lock {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
 }
 
-/* ================= 按钮与链接 ================= */
 body .account-btn {
-  width: 100% !important;
-  height: 46px !important;
-  border: none !important;
-  border-radius: 6px !important;
-  font-family: inherit !important;
-  font-size: 13px !important;
-  font-weight: 700 !important;
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  margin-top: 6px !important;
-  display: flex !important;
+  margin-top: 6px;
+  display: flex;
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 body .account-btn-primary {
-  background-color: var(--acc-red) !important;
-  color: #ffffff !important;
+  background-color: var(--acc-red);
+  color: #ffffff;
   box-shadow: 0 6px 18px rgba(237, 52, 59, 0.28);
 }
 
 body .account-btn-primary:hover {
-  background-color: var(--acc-red-hover) !important;
+  background-color: var(--acc-red-hover);
   transform: translateY(-1px);
   box-shadow: 0 8px 22px rgba(237, 52, 59, 0.38);
 }
 
 body .account-btn-white {
-  background-color: #ffffff !important;
-  color: #16191d !important;
+  background-color: #ffffff;
+  color: #16191d;
+}
+
+[data-theme="light"] body .account-btn-white {
+  background-color: #1E293B;
+  color: #ffffff;
 }
 
 body .account-btn-white:hover {
-  background-color: #eceff3 !important;
+  background-color: var(--acc-gold);
+  color: #16191d;
   transform: translateY(-1px);
 }
 
 body .account-reset-link {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 6px !important;
-  color: var(--acc-red) !important;
-  font-size: 13.5px !important;
-  font-weight: 600 !important;
-  background: none !important;
-  border: none !important;
+  margin-top: 6px;
+  color: var(--acc-red);
+  font-size: 13.5px;
+  font-weight: 600;
+  background: none;
+  border: none;
   cursor: pointer;
-  font-family: inherit !important;
-  padding: 2px 0 !important;
-  width: auto !important;
+  font-family: inherit;
+  padding: 2px 0;
 }
 
 body .account-reset-link .arrow {
@@ -338,23 +335,22 @@ body .account-reset-link .arrow {
 }
 
 body .account-reset-link:hover {
-  color: #ff474e !important;
+  color: var(--scar-accent-text);
 }
 
 body .account-reset-link:hover .arrow {
   transform: translateX(4px);
 }
 
-/* ================= 提交提示框 ================= */
 body .account-toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
   max-width: calc(100vw - 32px);
-  background-color: #1b1e23;
-  border: 1px solid #3c424c;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border-strong);
   border-left: 4px solid var(--acc-red);
-  color: #ffffff;
+  color: var(--scar-text);
   padding: 14px 20px;
   border-radius: 8px;
   font-size: 13.5px;
@@ -371,90 +367,61 @@ body .account-toast.show {
   transform: translateY(0);
 }
 
-/* ================= 移动端适配 ================= */
+body .password-rules {
+  list-style: none;
+  margin: 10px 0 4px 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+body .password-rules li {
+  font-size: 12.5px;
+  color: var(--acc-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.2s ease;
+}
+
+body .password-rules li .rule-icon {
+  font-size: 11px;
+  font-weight: 800;
+  width: 14px;
+  text-align: center;
+}
+
+body .password-rules li.is-valid {
+  color: #16a34a;
+}
+
+body .account-input.is-error {
+  border-color: var(--acc-red);
+  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.25);
+  animation: accShake 0.32s ease;
+}
+
+@keyframes accShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
 @media (max-width: 900px) {
   body .account-grid {
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  html,
-  body {
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-  }
-
-  body .site-header,
-  body .header-container {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin: 0 !important;
-    padding: 12px 14px !important;
-    box-sizing: border-box !important;
-  }
-
-  body .header-container {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 10px 8px !important;
-  }
-
-  body .logo {
-    flex-shrink: 1 !important;
-    min-width: 0 !important;
-  }
-
-  body .logo-s {
-    font-size: 38px !important;
-  }
-
-  body .logo-car {
-    font-size: 22px !important;
-  }
-
-  body .logo-tagline {
-    display: none !important;
-  }
-
-  body .login-btn {
-    padding: 7px 11px !important;
-    font-size: 12px !important;
-    white-space: nowrap !important;
-    margin-left: auto !important;
-  }
-
-  body .navbar {
-    order: 3 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 8px 0 0 !important;
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    gap: 8px 12px !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-sizing: border-box !important;
-  }
-
-  body .navbar a {
-    font-size: 12px !important;
-    letter-spacing: 0.04em !important;
-    padding: 2px 0 !important;
-    margin: 0 !important;
-  }
-
   body .account-hero {
-    height: auto !important;
-    min-height: 0 !important;
-    padding: 22px 0 14px !important;
-    background: #000000 !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
+    height: auto;
+    min-height: 0;
+    padding: 22px 0 14px;
+    background: #000000;
+    flex-direction: column;
+    align-items: stretch;
   }
 
   body .account-hero-glow {
@@ -466,7 +433,7 @@ body .account-toast.show {
   }
 
   body .account-hero-inner {
-    order: 1 !important;
+    order: 1;
     padding: 0 16px;
   }
 
@@ -489,25 +456,17 @@ body .account-toast.show {
   }
 
   body .account-car-stage {
-    order: 2 !important;
-    position: relative !important;
-    top: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    height: 165px !important;
+    order: 2;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 165px;
     margin-top: 10px;
   }
 
   body .account-car-photo {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: center 42% !important;
-    mix-blend-mode: lighten !important;
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%) !important;
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%) !important;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%);
   }
 
   body .account-car-floor-glow {
@@ -520,7 +479,7 @@ body .account-toast.show {
   }
 
   body .account-card {
-    padding: 22px 18px !important;
+    padding: 22px 18px;
   }
 
   body .account-toast {
@@ -528,47 +487,4 @@ body .account-toast.show {
     right: 16px;
     bottom: 16px;
   }
-}
-
-/* ================= 密码格式实时检查提示 ================= */
-body .password-rules {
-  list-style: none !important;
-  margin: 10px 0 4px 2px !important;
-  padding: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 5px;
-}
-
-body .password-rules li {
-  font-size: 12.5px;
-  color: var(--acc-text-muted);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  transition: color 0.2s ease;
-}
-
-body .password-rules li .rule-icon {
-  font-size: 11px;
-  font-weight: 800;
-  width: 14px;
-  text-align: center;
-}
-
-body .password-rules li.is-valid {
-  color: #34d399;
-}
-
-/* ================= 重复注册错误输入框提示 ================= */
-body .account-input.is-error {
-  border-color: var(--acc-red) !important;
-  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.25) !important;
-  animation: accShake 0.32s ease;
-}
-
-@keyframes accShake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
 }

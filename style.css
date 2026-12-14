@@ -1,271 +1,472 @@
-/* Remove default spacing */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* =========================================================
+   SCAR — Shared Brand Tokens, Light/Dark Theme, Header & Footer (style.css)
+   ========================================================= */
+
+:root {
+  --scar-bg: #080808;
+  --scar-bg-elevated: #14171c;
+  --scar-surface: #1b1f25;
+  --scar-surface-alt: #242a32;
+  --scar-header-bg: #20252B;
+  --scar-header-border: #ffffff;
+  --scar-border: rgba(255, 255, 255, 0.12);
+  --scar-border-strong: #38404B;
+  --scar-red: #ED343B;
+  --scar-red-hover: #c9252c;
+  --scar-gold: #E8B45B;
+  --scar-gold-hover: #f3c674;
+  --scar-accent-text: #E8B45B;
+  --scar-text: #ffffff;
+  --scar-text-soft: #d1d5db;
+  --scar-muted: #9ca3af;
+  --scar-nav-muted: #9696A7;
+  --scar-footer-box-bg: rgba(8, 8, 8, 0.35);
+  --scar-font: Arial, Helvetica, sans-serif;
 }
 
-/* Website basic style */
+[data-theme="light"] {
+  --scar-bg: #F4F6F9;
+  --scar-bg-elevated: #FFFFFF;
+  --scar-surface: #FFFFFF;
+  --scar-surface-alt: #E9EDF3;
+  --scar-header-bg: #FFFFFF;
+  --scar-header-border: #D5DCE6;
+  --scar-border: rgba(15, 23, 42, 0.12);
+  --scar-border-strong: #CBD5E1;
+  --scar-red: #D9262E;
+  --scar-red-hover: #B81D24;
+  --scar-gold: #E8B45B;
+  --scar-gold-hover: #D49B3B;
+  --scar-accent-text: #B87B14;
+  --scar-text: #111827;
+  --scar-text-soft: #374151;
+  --scar-muted: #4B5563;
+  --scar-nav-muted: #475569;
+  --scar-footer-box-bg: #F8FAFC;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: black;
-    color: white;
-    overflow-x: hidden;
+  font-family: var(--scar-font);
+  background-color: var(--scar-bg);
+  color: var(--scar-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Navigation Bar */
+/* ================= SHARED NAVIGATION BAR ================= */
 .site-header {
-    background-color: #20252B;
-    padding: 10px 4%;
-    border-bottom: 2px solid white;
-    width: 100%;
+  background-color: var(--scar-header-bg);
+  padding: 10px 4%;
+  border-bottom: 2px solid var(--scar-header-border);
+  width: 100%;
+  position: relative;
+  z-index: 20;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme="light"] .site-header {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
 .header-container {
-    max-width: 1600px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: clamp(12px, 2vw, 30px);
-    min-height: 75px;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(12px, 2vw, 30px);
+  min-height: 75px;
 }
 
 /* SCAR Logo */
 .logo {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    gap: 3px;
-    flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 3px;
+  flex-shrink: 0;
 }
 
-/* Big S */
 .logo-s {
-    color: #ED343B;
-    font-size: clamp(42px, 4.5vw, 70px);
-    font-weight: 900;
-    font-style: italic;
-    line-height: 1;
-    font-family: Arial, sans-serif;
+  color: var(--scar-red);
+  font-size: clamp(42px, 4.5vw, 66px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  font-family: var(--scar-font);
 }
 
-/* CAR Text */
 .logo-car {
-    color: #E8B45B;
-    font-size: clamp(24px, 2.5vw, 37px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: 1px;
+  color: var(--scar-gold);
+  font-size: clamp(24px, 2.5vw, 37px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
 }
 
-/* Small Tagline */
-.logo-tagline {
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    line-height: 1.4;
-    white-space: nowrap;
-    border-left: 1px solid #777;
-    padding-left: 12px;
-    margin-left: 10px;
+[data-theme="light"] .logo-car {
+  color: #C98A1E;
 }
+
+.logo-tagline {
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1.4;
+  white-space: nowrap;
+  border-left: 1px solid #777777;
+  padding-left: 12px;
+  margin-left: 10px;
+}
+
+[data-theme="light"] .logo-tagline {
+  color: #334155;
+  border-left-color: #CBD5E1;
+}
+
 /* Navigation Links */
 .navbar {
-    display: flex;
-    align-items: center;
-    gap: 55px;
-    
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3.2vw, 50px);
 }
 
-/* Normal navigation */
 .navbar a {
-    color: #9696A7;
-    text-decoration: none;
-    font-size: 23px;
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color 0.3s ease;
-    
+  color: var(--scar-nav-muted);
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.3s ease;
 }
 
-/* Active page - normal colour */
 .navbar a.active {
-    color: #9696A7;
+  color: var(--scar-accent-text);
 }
 
-/* Mouse hover - yellow */
 .navbar a:hover,
 .navbar a.active:hover {
-    color: #E8B45B;
+  color: var(--scar-gold-hover);
+}
+
+/* Header Right Actions (Small Theme Toggle + Login Button) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #F8FAFC;
+  font-family: var(--scar-font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(232, 180, 91, 0.18);
+  border-color: var(--scar-gold);
+  color: var(--scar-gold);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--scar-gold);
+  outline-offset: 2px;
+}
+
+.theme-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+[data-theme="light"] .theme-toggle-btn {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #1E293B;
+}
+
+[data-theme="light"] .theme-toggle-btn:hover {
+  background-color: #E2E8F0;
+  border-color: var(--scar-red);
+  color: var(--scar-red);
 }
 
 /* Login Button */
 .login-btn {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    flex-shrink: 0; /* Keeps button from squishing */
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #F5F5F5;
-    color: #252A30;
-    border: 1px solid #BFC5CC;
-    border-radius: 6px;
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: bold;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-/* Breakpoint for tablets & narrow windows */
-@media (max-width: 960px) {
-    .logo-tagline {
-        display: none; /* Frees up significant horizontal space */
-    }
-
-    .header-container {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 8px 0;
-    }
-
-    .navbar {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        padding-top: 10px;
-        border-top: 1px solid #333a42;
-    }
-}
-
-/* Animated White Border */
-.login-btn::before {
-    content: "";
-
-    position: absolute;
-    z-index: -2;
-    inset: -150%;
-
-    background: conic-gradient(
-        transparent 0deg 300deg,
-        black 320deg,
-        #BFC5CC 340deg,
-        transparent 360deg
-    );
-
-    animation: rotateBorder 3s linear infinite;
-}
-
-/* Inner Button Background */
-.login-btn::after {
-    content: "";
-
-    position: absolute;
-    z-index: -1;
-
-    inset: 2px;
-    border-radius: 4px;
-
-    background-color: #F5F5F5;
-}
-
-/* Hover Effect */
-.login-btn:hover::after {
-    background-color: #E1E4E8;
-}
-
-/* Border Animation */
-@keyframes rotateBorder {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-
-footer {
-    font-family: Arial, sans-serif;
-    background-color: black;
-    color: rgb(152, 150, 150);
-}
-
-.site-footer {
-    background-color: #20252B;
-	padding: 25px 4%;
-	border-top: 2px solid white;
-	color: #a1a1aa;
-    
-}
-
-
-/*banner for home page*/
-.banner {
-  /* 1. Add your image path and a dark tint so white text is easy to read */
-  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png") ;
-  opacity: 0.8;
-
-  /* 2. Set banner size */
-  height: 450px;
-  width: 100%;
-
-  /* 3. Scale and center the image properly */
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  /* 4. Center the text inside the banner */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  color: #ffffff;
-
-  /* Glowing red shadow below the banner */
-  box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
-  
-  /* Keeps the glow visible above the section below it */
   position: relative;
-  z-index: 1;
-}
-
-.banner-content h1 {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
-}
-
-.banner-content p {
-  font-size: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.banner-btn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background-color: #ffffff;
-  color: #222222;
-  text-decoration: none;
+  isolation: isolate;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F5F5F5;
+  color: #252A30;
+  border: 1px solid #BFC5CC;
+  border-radius: 6px;
+  padding: 11px 20px;
+  font-size: 14px;
   font-weight: bold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.login-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: -150%;
+  background: conic-gradient(
+    transparent 0deg 300deg,
+    #000000 320deg,
+    #BFC5CC 340deg,
+    transparent 360deg
+  );
+  animation: rotateBorder 3s linear infinite;
+}
+
+.login-btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
   border-radius: 4px;
+  background-color: #F5F5F5;
 }
 
-.banner-btn:hover {
-  background-color: #e0e0e0;
+.login-btn:hover::after {
+  background-color: #E1E4E8;
 }
 
-.section-box{
-    background-color: transparent;
-    border: 2px solid #ff0000;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px ;
-    color: #ffffff;
+@keyframes rotateBorder {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ================= SHARED 3-COLUMN FOOTER ================= */
+.site-footer {
+  background-color: var(--scar-header-bg);
+  padding: 36px 4% 40px;
+  border-top: 2px solid var(--scar-header-border);
+  color: var(--scar-text-soft);
+  position: relative;
+  z-index: 10;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.footer-container {
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  margin-bottom: 18px;
+}
+
+.footer-content {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr auto;
+  gap: 36px;
+  align-items: start;
+}
+
+.footer-middle {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rspace h3 {
+  color: var(--scar-text);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin: 0 0 10px 0;
+}
+
+.rspace p {
+  margin: 0;
+  color: var(--scar-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.footer-motto {
+  margin-top: 14px !important;
+  color: var(--scar-accent-text) !important;
+}
+
+.footer-copy {
+  margin-top: 8px !important;
+  color: var(--scar-muted) !important;
+  font-size: 0.84rem !important;
+}
+
+.ul-in-footer {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ul-in-footer li a {
+  color: var(--scar-red);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.ul-in-footer li a:hover {
+  color: var(--scar-accent-text);
+  text-decoration: underline;
+}
+
+.red-box {
+  background-color: var(--scar-footer-box-bg);
+  border: 2px solid var(--scar-red);
+  border-radius: 12px;
+  padding: 20px 22px;
+  color: var(--scar-text);
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.red-box h3 {
+  color: var(--scar-text);
+  font-size: 1.02rem;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+}
+
+.red-box p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--scar-text-soft);
+}
+
+.red-box a {
+  color: var(--scar-accent-text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.red-box a:hover {
+  text-decoration: underline;
+}
+
+/* ================= RESPONSIVE HEADER & FOOTER ================= */
+@media (max-width: 1120px) {
+  .logo-tagline {
+    display: none;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 8px 0;
+    gap: 12px;
+  }
+
+  .navbar {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 26px;
+    padding-top: 10px;
+    border-top: 1px solid var(--scar-border);
+  }
+
+  .navbar a {
+    font-size: 16px;
+    letter-spacing: 1.2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .red-box {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding: 10px 14px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .theme-toggle-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .login-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .navbar {
+    gap: 10px 16px;
+  }
+
+  .navbar a {
+    font-size: 13.5px;
+    letter-spacing: 0.6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .theme-label {
+    display: none;
+  }
 }

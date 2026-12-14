@@ -1,309 +1,255 @@
-/* ==================================================
-   SCAR - CUSTOMER REVIEWS PAGE
-   Shared Header: style.css
-================================================== */
-
-:root {
-    --scar-red: #d9362b;
-    --scar-black: #080808;
-    --scar-dark: #151515;
-    --scar-grey: #242424;
-    --scar-light: #aaaaaa;
-    --scar-white: #ffffff;
-}
-
-* {
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--scar-black);
-    color: var(--scar-white);
-    line-height: 1.6;
-}
-
-/* HERO SECTION */
+/* =========================================================
+   SCAR — Customer Reviews Page Styles (reviews.css)
+   Shared Header & Footer: style.css
+   ========================================================= */
 
 .page-hero {
-    min-height: 550px;
-    padding: 90px 20px;
-
-    background:
-        linear-gradient(
-            rgba(0, 0, 0, .48),
-            rgba(0, 0, 0, .78)
-        ),
-        url("RRD-b.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    color: white;
-    border-bottom: 3px solid var(--scar-red);
+  min-height: 550px;
+  padding: 90px 20px;
+  background: linear-gradient(rgba(0, 0, 0, .48), rgba(0, 0, 0, .78)), url("RRD-b.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  border-bottom: 3px solid var(--scar-red);
 }
 
 .eyebrow {
-    color: var(--scar-red);
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    text-transform: uppercase;
+  color: var(--scar-red);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-transform: uppercase;
 }
 
 .page-hero h1 {
-    max-width: 1000px;
-    font-size: clamp(36px, 5vw, 65px);
-    font-weight: 900;
-    line-height: 1.15;
-    margin: 18px 0;
-    text-shadow: 0 4px 15px rgba(0,0,0,.8);
+  max-width: 1000px;
+  font-size: clamp(36px, 5vw, 65px);
+  font-weight: 900;
+  line-height: 1.15;
+  margin: 18px 0;
+  color: #ffffff;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, .8);
 }
 
 .page-hero p:last-child {
-    color: #dddddd;
-    font-size: 18px;
+  color: #dddddd;
+  font-size: 18px;
 }
 
-/* REVIEWS SECTION */
-
 .content-section {
-    background: #080808;
-    padding: 85px 8%;
+  background: var(--scar-bg);
+  padding: 85px 8%;
 }
 
 .section-heading {
-    text-align: center;
-    margin-bottom: 45px;
+  text-align: center;
+  margin-bottom: 45px;
 }
 
 .section-heading h2 {
-    display: inline-block;
-    font-size: 38px;
-    margin: 12px 0;
-    padding-bottom: 12px;
-    border-bottom: 3px solid var(--scar-red);
+  display: inline-block;
+  font-size: 38px;
+  margin: 12px 0;
+  padding-bottom: 12px;
+  color: var(--scar-text);
+  border-bottom: 3px solid var(--scar-red);
 }
 
 .section-heading p:last-child {
-    color: #aaaaaa;
-    margin-top: 12px;
-    font-size: 15px;
+  color: var(--scar-muted);
+  margin-top: 12px;
+  font-size: 15px;
 }
 
-/* RATING SUMMARY */
-
 .rating-summary {
-    text-align: center;
-    margin: 0 auto 55px;
-    padding: 35px 20px;
-    max-width: 450px;
+  text-align: center;
+  margin: 0 auto 55px;
+  padding: 35px 20px;
+  max-width: 450px;
+  background: var(--scar-bg-elevated);
+  border: 1px solid var(--scar-border);
+  border-top: 3px solid var(--scar-red);
+  border-radius: 6px;
+}
 
-    background: #151515;
-    border: 1px solid #333;
-    border-top: 3px solid var(--scar-red);
+[data-theme="light"] .rating-summary {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 .rating-summary strong {
-    display: block;
-    color: var(--scar-red);
-    font-size: 55px;
-    font-weight: 900;
-    line-height: 1.2;
+  display: block;
+  color: var(--scar-red);
+  font-size: 55px;
+  font-weight: 900;
+  line-height: 1.2;
 }
 
 .rating-summary strong span {
-    color: #999;
-    font-size: 23px;
+  color: var(--scar-muted);
+  font-size: 23px;
 }
 
 .stars {
-    color: #E8B45B;
-    font-size: 21px;
-    letter-spacing: 4px;
+  color: var(--scar-accent-text);
+  font-size: 21px;
+  letter-spacing: 4px;
 }
 
 .rating-summary .stars {
-    margin: 8px 0;
+  margin: 8px 0;
 }
 
 .rating-summary p {
-    color: #999;
-    font-size: 13px;
+  color: var(--scar-muted);
+  font-size: 13px;
 }
-
-/* REVIEW GRID */
 
 .review-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
 }
 
-/* REVIEW CARDS */
-
 .review-card {
-    background: #1c1c1c;
-    color: white;
-    padding: 28px;
+  background: var(--scar-surface);
+  color: var(--scar-text);
+  padding: 28px;
+  border: 1px solid var(--scar-border);
+  border-top: 3px solid var(--scar-red);
+  border-radius: 6px;
+  transition: .3s ease;
+}
 
-    border: 1px solid #333;
-    border-top: 3px solid var(--scar-red);
-    border-radius: 4px;
-
-    transition: .3s ease;
+[data-theme="light"] .review-card {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 .review-card:hover {
-    transform: translateY(-8px);
-    border-color: var(--scar-red);
-    box-shadow: 0 10px 30px rgba(217,54,43,.2);
+  transform: translateY(-8px);
+  border-color: var(--scar-red);
+  box-shadow: 0 10px 30px rgba(237, 52, 59, .22);
 }
 
 .review-text {
-    min-height: 110px;
-    margin: 20px 0;
-    color: #cccccc;
-    font-size: 14px;
-    line-height: 1.9;
+  min-height: 110px;
+  margin: 20px 0;
+  color: var(--scar-text-soft);
+  font-size: 14px;
+  line-height: 1.9;
 }
 
-/* CUSTOMER INFORMATION */
-
 .customer {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding-top: 18px;
-    border-top: 1px solid #444;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--scar-border-strong);
 }
 
 .customer img {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--scar-red);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--scar-red);
 }
 
 .customer h3 {
-    color: white;
-    font-size: 15px;
+  color: var(--scar-text);
+  font-size: 15px;
 }
 
 .customer span {
-    color: #999;
-    font-size: 12px;
+  color: var(--scar-muted);
+  font-size: 12px;
 }
 
 .sample-note {
-    color: #777;
-    font-size: 12px;
-    margin-top: 30px;
-    text-align: center;
+  color: var(--scar-muted);
+  font-size: 12px;
+  margin-top: 30px;
+  text-align: center;
 }
 
-/* CALL TO ACTION */
-
 .cta-banner {
-    background: #171717;
-    color: white;
-    text-align: center;
-    padding: 75px 20px;
-    border-top: 1px solid #333;
+  background: var(--scar-bg-elevated);
+  color: var(--scar-text);
+  text-align: center;
+  padding: 75px 20px;
+  border-top: 1px solid var(--scar-border);
 }
 
 .cta-banner h2 {
-    font-size: clamp(25px, 4vw, 38px);
-    font-weight: 900;
+  font-size: clamp(25px, 4vw, 38px);
+  font-weight: 900;
+  color: var(--scar-text);
 }
 
 .cta-banner p {
-    margin: 15px 0 28px;
-    color: #aaaaaa;
+  margin: 15px 0 28px;
+  color: var(--scar-muted);
 }
 
 .button {
-    display: inline-block;
-    padding: 15px 32px;
-
-    background: #E8B45B;
-    color: #252A30;
-
-    border: 1px solid #E8B45B;
-    border-radius: 6px;
-
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-
-    transition: .3s ease;
+  display: inline-block;
+  padding: 15px 32px;
+  background: var(--scar-gold);
+  color: #252A30;
+  border: 1px solid var(--scar-gold);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .3s ease;
 }
 
 .button:hover {
-    background: #F5F5F5;
-    border-color: #F5F5F5;
-    color: #252A30;
-    transform: translateY(-3px);
+  background: #F5F5F5;
+  border-color: #CBD5E1;
+  color: #252A30;
+  transform: translateY(-3px);
 }
-
-/* FOOTER */
-
-.site-footer {
-    background: #20252B;
-    border-top: 2px solid white;
-    text-align: center;
-    padding: 25px 4%;
-    color: #a1a1aa;
-    font-size: 12px;
-}
-
-/* RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
-    .review-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .review-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 760px) {
-    .page-hero {
-        min-height: 400px;
-        padding: 60px 20px;
-    }
+  .page-hero {
+    min-height: 400px;
+    padding: 60px 20px;
+  }
 
-    .page-hero h1 {
-        font-size: 34px;
-    }
+  .page-hero h1 {
+    font-size: 34px;
+  }
 
-    .content-section {
-        padding: 55px 6%;
-    }
+  .content-section {
+    padding: 55px 6%;
+  }
 
-    .section-heading h2 {
-        font-size: 30px;
-    }
+  .section-heading h2 {
+    font-size: 30px;
+  }
 
-    .review-grid {
-        grid-template-columns: 1fr;
-    }
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .review-text {
-        min-height: auto;
-    }
+  .review-text {
+    min-height: auto;
+  }
 
-    .cta-banner {
-        padding: 55px 20px;
-    }
+  .cta-banner {
+    padding: 55px 20px;
+  }
 }

@@ -1,73 +1,87 @@
-h1, h2, h3, h4, h5, h6{
-    margin-left: 55px;
-}
+/* =========================================================
+   SCAR — Home Page Styles (home.css)
+   ========================================================= */
 
-.top_bottom_spacing{
-    margin-top: 20px;
-    margin-bottom: 5px;
-}
-
-/*banner for home page*/
 .banner {
-  /* 1. Add your image path and a dark tint so white text is easy to read */
-  background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png");
-  opacity: 0.8;
-
-  /* 2. Set banner size */
+  background-image: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.48)), url("banner.png");
   height: 450px;
   width: 100%;
-
-  /* 3. Scale and center the image properly */
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
-  /* 4. Center the text inside the banner */
   display: flex;
   justify-content: center;
   align-items: center;
   text-align: center;
   color: #ffffff;
-
-  /* Glowing red shadow below the banner */
-  box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
-  
-  /* Keeps the glow visible above the section below it */
+  box-shadow: 0 15px 35px rgba(237, 52, 59, 0.45);
   position: relative;
   z-index: 1;
 }
 
+[data-theme="light"] .banner {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+}
+
+.banner-content {
+  padding: 0 20px;
+}
+
 .banner-content h1 {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin: 0 0 0.5rem 0;
+  color: #ffffff;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
 }
 
 .banner-content p {
   font-size: 1.25rem;
-  margin-bottom: 1.5rem;
+  color: var(--scar-gold);
+  font-weight: 600;
+  margin: 0 0 1.5rem 0;
 }
 
 .banner-btn {
   display: inline-block;
-  padding: 0.75rem 1.5rem;
+  padding: 0.8rem 1.75rem;
   background-color: #ffffff;
-  color: #222222;
+  color: #20252B;
   text-decoration: none;
-  font-weight: bold;
-  border-radius: 4px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  transition: background-color 0.25s ease, transform 0.2s ease;
 }
 
 .banner-btn:hover {
-  background-color: #e0e0e0;
+  background-color: var(--scar-gold);
+  color: #20252B;
+  transform: translateY(-2px);
 }
 
-.section-box{
-    background-color: transparent;
-    border: 2px solid #ff0000;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px;
-    color: #ffffff;
+.import-section {
+  margin-top: 48px;
+}
+
+.section-box {
+  background-color: var(--scar-bg-elevated);
+  border: 2px solid var(--scar-red);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 55px;
+  color: var(--scar-text);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme="light"] .section-box {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.section-box-title {
+  font-size: 1.2rem;
+  font-weight: 800;
 }
 
 .image-row {
@@ -80,14 +94,14 @@ h1, h2, h3, h4, h5, h6{
   min-width: 0;
   display: block;
   text-decoration: none;
-  color: #ffffff;
+  color: var(--scar-text);
   text-align: center;
 }
 
 .image-row img {
   width: 100%;
-  aspect-ratio: 16 / 9; /* Locks ratio relative to parent width */
-  object-fit: cover;   /* Fills the box cleanly without distortion */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border-radius: 8px;
   display: block;
   transition: transform 0.3s ease;
@@ -105,186 +119,131 @@ h1, h2, h3, h4, h5, h6{
 }
 
 .image-row a:hover p {
-  color: #ff2a2a;
+  color: var(--scar-accent-text);
 }
 
 .flow-section {
-	margin: 50px 55px;
-	font-family: sans-serif;
+  margin: 50px 55px 65px;
 }
 
 .section-header {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
 }
 
 .tag-badge {
-	color: #ff2a2a;
-	border: 1.5px solid #ff2a2a;
-	background-color: rgba(255, 0, 0, 0.1);
-	font-size: 0.75rem;
-	font-weight: bold;
-	padding: 2px 8px;
-	border-radius: 4px 10px 10px 4px;
+  color: var(--scar-red);
+  border: 1.5px solid var(--scar-red);
+  background-color: rgba(237, 52, 59, 0.12);
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 4px 10px 10px 4px;
 }
 
 .header-line {
-	width: 20px;
-	height: 2px;
-	background-color: #666;
+  width: 20px;
+  height: 2px;
+  background-color: #666666;
 }
 
 .section-header h2 {
-	color: #ffffff;
-	font-size: 0.95rem;
-	letter-spacing: 3px;
-	font-weight: 700;
-	margin: 0;
+  color: var(--scar-text);
+  font-size: 0.95rem;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin: 0;
 }
 
 .flow-grid {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	grid-template-rows: repeat(2, auto);
-	gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 24px;
 }
 
 .flow-card {
-	background-color: #0e0f12;
-	border: 1px solid #1f2128;
-	border-radius: 18px;
-	padding: 40px 28px;
-	text-align: center;
-	display: grid;
-	justify-items: center;
-	align-content: start;
-	transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  background-color: #111318;
+  border: 1px solid #222630;
+  border-radius: 16px;
+  padding: 36px 26px;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+[data-theme="light"] .flow-card {
+  background-color: var(--scar-surface);
+  border-color: var(--scar-border-strong);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
 }
 
 .flow-card:hover {
-	border-color: rgba(255, 42, 42, 0.5);
-	transform: translateY(-4px);
-	box-shadow: 0 10px 25px rgba(255, 0, 0, 0.12);
+  border-color: rgba(237, 52, 59, 0.55);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(237, 52, 59, 0.14);
 }
 
 .flow-icon {
-	width: 60px;
-	height: 60px;
-	border-radius: 16px;
-	background-color: rgba(255, 30, 30, 0.12);
-	border: 1px solid rgba(255, 42, 42, 0.35);
-	color: #ff2a2a;
-	display: grid;
-	place-items: center;
-	margin-bottom: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background-color: rgba(237, 52, 59, 0.12);
+  border: 1px solid rgba(237, 52, 59, 0.35);
+  color: var(--scar-red);
+  display: grid;
+  place-items: center;
+  margin-bottom: 22px;
 }
 
 .flow-icon svg {
-	width: 26px;
-	height: 26px;
+  width: 26px;
+  height: 26px;
 }
 
 .flow-card h3 {
-	color: #ffffff;
-	font-size: 1.15rem;
-	font-weight: 700;
-	margin: 0 0 12px 0;
+  color: var(--scar-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 12px 0;
 }
 
 .flow-card p {
-	color: #9ca3af;
-	font-size: 0.92rem;
-	line-height: 1.6;
-	margin: 0;
-	max-width: 290px;
+  color: var(--scar-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 290px;
 }
 
 @media (max-width: 960px) {
-	.flow-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
+  .flow-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media (max-width: 600px) {
-	.flow-section {
-		margin: 30px 20px;
-	}
-	.flow-grid {
-		grid-template-columns: 1fr;
-	}
-}
+@media (max-width: 760px) {
+  .banner {
+    height: 360px;
+  }
 
-.footer-content {
-	width: 100%;
-	margin-top: 20px;
-	display: grid;
-	grid-template-columns: 1fr 1fr auto;
-	gap: 32px;
-	align-items: start;
-}
+  .section-box {
+    margin: 16px 20px;
+  }
 
-.footer-middle {
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
+  .image-row {
+    flex-direction: column;
+  }
 
-.rspace b {
-	color: #ffffff;
-	font-size: x-large;
-	text-decoration: underline;
-}
+  .flow-section {
+    margin: 35px 20px 50px;
+  }
 
-.rspace p {
-	margin: 8px 0 0 0;
-}
-
-.ul-in-footer {
-	list-style: none;
-	padding-left: 0;
-	margin: 10px 0 0 0;
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
-}
-
-.ul-in-footer li a {
-	color: rgba(255, 0, 0, 0.75);
-	text-decoration: none;
-}
-
-.ul-in-footer li a:hover {
-	color: #ff2a2a;
-	text-decoration: underline;
-}
-
-.red-box {
-	background-color: transparent;
-	border: 2px solid #ff0000;
-	border-radius: 12px;
-	padding: 20px;
-	color: #ffffff;
-	width: 100%;
-	max-width: 300px;
-	box-sizing: border-box;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-
-.red-box p {
-	margin: 0;
-}
-
-/* Stacks cleanly on tablets and phones */
-@media (max-width: 900px) {
-	.footer-content {
-		grid-template-columns: 1fr;
-	}
-
-	.red-box {
-		max-width: 100%;
-	}
+  .flow-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -1,20 +1,10 @@
 /* =========================================================
-   About Us Page Styles (about.css)
+   SCAR — About Us Page Styles (about.css)
+   Shared Header & Footer: style.css
    ========================================================= */
 
-:root {
-  --about-bg: #111317;
-  --about-surface: #181b20;
-  --about-border: rgba(255, 255, 255, 0.12);
-  --about-text: #f3f4f6;
-  --about-muted: #9ca3af;
-  --about-red: #e11d2e;
-  --about-red-hover: #be123c;
-}
-
-main.page-container,
-main.page-container * {
-  box-sizing: border-box;
+body.about-page {
+  background-color: var(--scar-bg);
 }
 
 main.page-container {
@@ -39,32 +29,39 @@ main.page-container {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #ff6b78;
-  background: rgba(225, 29, 46, 0.16);
-  border: 1px solid rgba(225, 29, 46, 0.38);
+  background: rgba(237, 52, 59, 0.16);
+  border: 1px solid rgba(237, 52, 59, 0.38);
   padding: 0.25rem 0.7rem;
   border-radius: 999px;
   margin-bottom: 0.75rem;
 }
 
+[data-theme="light"] .section-eyebrow {
+  color: var(--scar-red);
+  background: rgba(217, 38, 46, 0.1);
+}
+
 .section-lead {
-  color: var(--about-muted);
+  color: var(--scar-muted);
   line-height: 1.65;
   margin-top: 0.65rem;
 }
-
-/* =========================================================
-   Hero Banner
-   ========================================================= */
 
 .about-hero {
   position: relative;
   overflow: hidden;
   border-radius: 16px;
-  border: 1px solid var(--about-border);
-  background: radial-gradient(circle at 78% 45%, rgba(225, 29, 46, 0.24), transparent 55%),
+  border: 1px solid var(--scar-border);
+  background: radial-gradient(circle at 78% 45%, rgba(237, 52, 59, 0.24), transparent 55%),
               linear-gradient(135deg, #171a20 0%, #0d0f12 100%);
   padding: 3.25rem 2.75rem;
   margin-bottom: 1.75rem;
+}
+
+[data-theme="light"] .about-hero {
+  background: radial-gradient(circle at 78% 45%, rgba(217, 38, 46, 0.12), transparent 55%),
+              linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
 .about-hero-backdrop {
@@ -86,6 +83,10 @@ main.page-container {
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 45%);
 }
 
+[data-theme="light"] .about-hero-img {
+  opacity: 0.28;
+}
+
 .about-hero-content {
   position: relative;
   z-index: 1;
@@ -95,7 +96,7 @@ main.page-container {
   margin: 0;
   font-size: clamp(1.9rem, 3.4vw, 2.75rem);
   line-height: 1.18;
-  color: #ffffff;
+  color: var(--scar-text);
 }
 
 .about-hero-actions,
@@ -120,20 +121,26 @@ main.page-container {
 }
 
 .btn-about-primary {
-  background-color: var(--about-red);
+  background-color: var(--scar-red);
   color: #ffffff;
 }
 
 .btn-about-primary:hover,
 .btn-about-primary:focus-visible {
-  background-color: var(--about-red-hover);
+  background-color: var(--scar-red-hover);
   transform: translateY(-2px);
 }
 
 .btn-about-secondary {
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--about-text);
+  color: var(--scar-text);
+}
+
+[data-theme="light"] .btn-about-secondary {
+  background-color: #ffffff;
+  border-color: #CBD5E1;
+  color: #111827;
 }
 
 .btn-about-secondary:hover,
@@ -143,40 +150,49 @@ main.page-container {
   transform: translateY(-2px);
 }
 
-/* =========================================================
-   Base Card & KPI / Stat Strip
-   ========================================================= */
+[data-theme="light"] .btn-about-secondary:hover,
+[data-theme="light"] .btn-about-secondary:focus-visible {
+  background-color: #F1F5F9;
+  border-color: var(--scar-red);
+}
 
 .content-card,
 .stat-box {
-  background: var(--about-surface);
-  border: 1px solid var(--about-border);
+  background: var(--scar-surface);
+  border: 1px solid var(--scar-border);
   border-radius: 12px;
   padding: 1.5rem;
+}
+
+[data-theme="light"] .content-card {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
 }
 
 .content-card h2,
 .content-card h3 {
   margin-top: 0;
   margin-bottom: 0.65rem;
-  color: #ffffff;
+  color: var(--scar-text);
 }
 
 .content-card p {
   margin: 0;
   line-height: 1.65;
-  color: var(--about-muted);
+  color: var(--scar-muted);
 }
 
-/* 横排 3 列统计栏 */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: var(--about-surface);
-  border: 1px solid var(--about-border);
+  background: var(--scar-surface);
+  border: 1px solid var(--scar-border);
   border-radius: 12px;
   margin-bottom: 3.5rem;
   overflow: hidden;
+}
+
+[data-theme="light"] .kpi-strip {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
 }
 
 .kpi-strip .stat-box {
@@ -191,39 +207,35 @@ main.page-container {
 }
 
 .kpi-strip .stat-box + .stat-box {
-  border-left: 1px solid var(--about-border);
+  border-left: 1px solid var(--scar-border);
 }
 
 .stat-number {
   font-size: 1.9rem;
   font-weight: 800;
-  color: var(--about-red);
+  color: var(--scar-red);
   line-height: 1.15;
 }
 
 .stat-label {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--scar-text);
 }
 
 .stat-sub {
   font-size: 0.8rem;
-  color: var(--about-muted);
+  color: var(--scar-muted);
 }
-
-/* =========================================================
-   About Us Layout
-   ========================================================= */
 
 .section-title {
   margin: 0 0 1.25rem;
   font-size: 1.45rem;
-  color: #ffffff;
+  color: var(--scar-text);
 }
 
 .heading-slash {
-  color: var(--about-red);
+  color: var(--scar-red);
   margin-right: 0.35rem;
 }
 
@@ -237,13 +249,13 @@ main.page-container {
 .history-content h2 {
   margin: 0 0 0.75rem;
   font-size: 1.45rem;
-  color: #ffffff;
+  color: var(--scar-text);
 }
 
 .history-content p {
   line-height: 1.7;
   margin: 0 0 0.9rem;
-  color: var(--about-muted);
+  color: var(--scar-muted);
 }
 
 .history-content p:last-child {
@@ -253,8 +265,8 @@ main.page-container {
 .history-media {
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid var(--about-border);
-  background: var(--about-surface);
+  border: 1px solid var(--scar-border);
+  background: var(--scar-surface);
 }
 
 .history-photo {
@@ -272,19 +284,19 @@ main.page-container {
 }
 
 .vm-card {
-  border-top: 2px solid var(--about-red);
+  border-top: 2px solid var(--scar-red);
 }
 
 .vm-eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--about-muted);
+  color: var(--scar-muted);
   margin-bottom: 0.5rem;
 }
 
 .vm-num {
-  color: var(--about-red);
+  color: var(--scar-red);
 }
 
 .three-col-grid {
@@ -299,7 +311,7 @@ main.page-container {
 
 .why-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(225, 29, 46, 0.45);
+  border-color: rgba(237, 52, 59, 0.45);
 }
 
 .step-badge {
@@ -309,23 +321,28 @@ main.page-container {
   width: 30px;
   height: 30px;
   border-radius: 7px;
-  background-color: var(--about-red);
+  background-color: var(--scar-red);
   color: #ffffff;
   font-size: 0.78rem;
   font-weight: 800;
   margin-bottom: 0.9rem;
 }
 
-/* 底部行动引导区 */
 .about-cta {
   position: relative;
   overflow: hidden;
   text-align: center;
   padding: 2.75rem 1.75rem;
   border-radius: 14px;
-  border: 1px solid var(--about-border);
-  background: radial-gradient(circle at 50% 100%, rgba(225, 29, 46, 0.25), transparent 70%),
+  border: 1px solid var(--scar-border);
+  background: radial-gradient(circle at 50% 100%, rgba(237, 52, 59, 0.25), transparent 70%),
               #12141a;
+}
+
+[data-theme="light"] .about-cta {
+  background: radial-gradient(circle at 50% 100%, rgba(217, 38, 46, 0.12), transparent 70%),
+              #ffffff;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
 }
 
 .about-cta-backdrop {
@@ -347,6 +364,10 @@ main.page-container {
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
 }
 
+[data-theme="light"] .about-cta-img {
+  opacity: 0.22;
+}
+
 .about-cta-content {
   position: relative;
   z-index: 1;
@@ -355,23 +376,19 @@ main.page-container {
 .about-cta h2 {
   margin: 0 0 0.5rem;
   font-size: 1.5rem;
-  color: #ffffff;
+  color: var(--scar-text);
 }
 
 .about-cta p {
   margin: 0 auto;
   max-width: 540px;
-  color: var(--about-muted);
+  color: var(--scar-muted);
   line-height: 1.6;
 }
 
 .about-cta-actions {
   justify-content: center;
 }
-
-/* =========================================================
-   Tablet & Mobile Breakpoints
-   ========================================================= */
 
 @media (max-width: 900px) {
   .about-hero-img {
@@ -389,7 +406,7 @@ main.page-container {
 
   .kpi-strip .stat-box + .stat-box {
     border-left: 0;
-    border-top: 1px solid var(--about-border);
+    border-top: 1px solid var(--scar-border);
   }
 }
 
