@@ -1,4 +1,4 @@
-/* Remove default spacing (修复：这里原来写成了 - ，改为 * ) */
+/* Remove default spacing */
 * {
     margin: 0;
     padding: 0;
@@ -192,36 +192,11 @@ html, body {
     color: #E8B45B;
 }
 
-@media (max-width: 1150px) {
-    .header-container {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 8px 0;
-        gap: 12px;
-    }
-
-    /* 导航菜单单独占一行并居中自动换行 */
-    .navbar {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 16px 24px;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .navbar a {
-        font-size: 16px;
-        letter-spacing: 1px;
-    }
-}
-
-/* 手机端深度优化 */
+/* 手机端车辆列表适配（导航栏统一由 style.css 控制） */
 @media (max-width: 700px) {
     .cars-wrapper {
-        margin: 24px auto 50px;
-        padding: 0 14px;
+        margin: 28px auto 50px;
+        padding: 0 20px;
     }
 
     .car-list {
