@@ -82,9 +82,35 @@ const carsData = [
 ];
 
 const carListEl = document.getElementById("car-list");
+const searchInputEl = document.getElementById("car-search");
+const sortSelectEl = document.getElementById("car-sort");
+const brandListEl = document.getElementById("brand-filter-list");
+const resetBtnEl = document.getElementById("reset-filter-btn");
 
-if (carListEl) {
-    carListEl.innerHTML = carsData.map(car => `
+const brandKeywords = [
+    "Porsche",
+    "BMW",
+    "Cadillac",
+    "Lexus",
+    "Toyota",
+    "Audi",
+    "Land Rover",
+    "Mercedes-Benz"
+];
+
+function getCarBrand(title) {
+    return brandKeywords.find(brand => title.toLowerCase().includes(brand.toLowerCase())) || "Other";
+}
+
+function getCarModelName(title) {
+    // 去掉开头的 4 位年份，让 A-Z 按车名排序而不是按年份排
+    return title.replace(/^\d{4}\s+/, "");
+}
+
+function renderCars(list) {
+    if (!carListEl) return;
+
+    carListEl.innerHTML = list.map(car => `
         <div class="car-card" onclick="window.location.href='${car.page}'" style="cursor: pointer;">
             <div class="card-left">
                 <div class="image-wrapper">
@@ -106,4 +132,61 @@ if (carListEl) {
             </div>
         </div>
     `).join("");
+}
+
+function initBrandCheckboxes() {
+    if (!brandListEl) return;
+
+    const availableBrands = [...new Set(carsData.map(car => getCarBrand(car.title)))].sort();
+    brandListEl.innerHTML = availableBrands.map(brand => `
+        <label class="brand-item">
+            <input type="checkbox" class="brand-checkbox" value="${brand}">
+            <span>${brand}</span>
+        </label>
+    `).join("");
+}
+
+function applyFilters() {
+    const keyword = searchInputEl ? searchInputEl.value.trim().toLowerCase() : "";
+    const sortOrder = sortSelectEl ? sortSelectEl.value : "default";
+    const selectedBrands = Array.from(document.querySelectorAll(".brand-checkbox:checked"))
+        .map(cb => cb.value);
+
+    let result = carsData.filter(car => {
+        const matchesSearch = car.title.toLowerCase().includes(keyword);
+        const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(getCarBrand(car.title));
+        return matchesSearch && matchesBrand;
+    });
+
+    if (sortOrder === "az") {
+        result = [...result].sort((a, b) => getCarModelName(a.title).localeCompare(getCarModelName(b.title)));
+    } else if (sortOrder === "za") {
+        result = [...result].sort((a, b) => getCarModelName(b.title).localeCompare(getCarModelName(a.title)));
+    }
+
+    renderCars(result);
+}
+
+initBrandCheckboxes();
+renderCars(carsData);
+
+if (searchInputEl) {
+    searchInputEl.addEventListener("input", applyFilters);
+}
+
+if (sortSelectEl) {
+    sortSelectEl.addEventListener("change", applyFilters);
+}
+
+if (brandListEl) {
+    brandListEl.addEventListener("change", applyFilters);
+}
+
+if (resetBtnEl) {
+    resetBtnEl.addEventListener("click", () => {
+        if (searchInputEl) searchInputEl.value = "";
+        if (sortSelectEl) sortSelectEl.value = "default";
+        document.querySelectorAll(".brand-checkbox").forEach(cb => cb.checked = false);
+        renderCars(carsData);
+    });
 }
