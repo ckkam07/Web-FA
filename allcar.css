@@ -330,9 +330,6 @@ html, body {
     color: #E8B45B;
 }
 
-/* ================= 响应式适配平板与手机端 ================= */
-
-/* 平板 / 窄屏电脑适配 */
 @media (max-width: 1150px) {
     .header-container {
         flex-wrap: wrap;
