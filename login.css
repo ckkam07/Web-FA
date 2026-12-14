@@ -415,15 +415,6 @@ body .account-input.is-error {
 }
 
 @media (max-width: 768px) {
-<<<<<<< HEAD
-=======
-  html,
-  body {
-    max-width: 100vw !important;
-    overflow-x: hidden !important;
-  }
-
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
   body .account-hero {
     height: auto;
     min-height: 0;

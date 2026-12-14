@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /* =========================================================
    SCAR — Shared Brand Tokens, Light/Dark Theme, Header & Footer (style.css)
    ========================================================= */
@@ -65,32 +64,6 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
-=======
-/* Remove default spacing */
-*,
-*::before,
-*::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* Website basic style */
-html {
-    font-size: 16px;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-}
-
-body {
-    width: 100%;
-    max-width: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: black;
-    color: white;
-    overflow-x: hidden;
-    line-height: 1.5;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 /* ================= SHARED NAVIGATION BAR ================= */
@@ -109,7 +82,6 @@ body {
 }
 
 .header-container {
-<<<<<<< HEAD
   max-width: 1600px;
   margin: 0 auto;
   display: flex;
@@ -117,16 +89,6 @@ body {
   align-items: center;
   gap: clamp(12px, 2vw, 30px);
   min-height: 75px;
-=======
-    max-width: 1600px;
-    width: 100%;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: clamp(12px, 2vw, 30px);
-    min-height: 75px;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 /* SCAR Logo */
@@ -139,21 +101,12 @@ body {
 }
 
 .logo-s {
-<<<<<<< HEAD
   color: var(--scar-red);
   font-size: clamp(42px, 4.5vw, 66px);
   font-weight: 900;
   font-style: italic;
   line-height: 1;
   font-family: var(--scar-font);
-=======
-    color: #ED343B;
-    font-size: clamp(42px, 4.5vw, 70px);
-    font-weight: 900;
-    font-style: italic;
-    line-height: 1;
-    font-family: Arial, Helvetica, sans-serif;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 .logo-car {
@@ -168,7 +121,6 @@ body {
   color: #C98A1E;
 }
 
-<<<<<<< HEAD
 .logo-tagline {
   color: #ffffff;
   font-size: 10px;
@@ -190,20 +142,9 @@ body {
   display: flex;
   align-items: center;
   gap: clamp(20px, 3.2vw, 50px);
-=======
-/* Navigation Links */
-.navbar {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(18px, 3vw, 55px);
-    min-width: 0;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 .navbar a {
-<<<<<<< HEAD
   color: var(--scar-nav-muted);
   text-decoration: none;
   font-size: 21px;
@@ -213,17 +154,6 @@ body {
   text-transform: uppercase;
   white-space: nowrap;
   transition: color 0.3s ease;
-=======
-    color: #9696A7;
-    text-decoration: none;
-    font-size: clamp(15px, 1.45vw, 23px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color 0.3s ease;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 .navbar a.active {
@@ -296,7 +226,6 @@ body {
 
 /* Login Button */
 .login-btn {
-<<<<<<< HEAD
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -540,130 +469,6 @@ body {
   .theme-label {
     display: none;
   }
-=======
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #F5F5F5;
-    color: #252A30;
-    border: 1px solid #BFC5CC;
-    border-radius: 6px;
-    padding: 10px 18px;
-    font-size: 14px;
-    font-weight: bold;
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-/* Animated White Border */
-.login-btn::before {
-    content: "";
-    position: absolute;
-    z-index: -2;
-    inset: -150%;
-    background: conic-gradient(
-        transparent 0deg 300deg,
-        black 320deg,
-        #BFC5CC 340deg,
-        transparent 360deg
-    );
-    animation: rotateBorder 3s linear infinite;
-}
-
-/* Inner Button Background */
-.login-btn::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 2px;
-    border-radius: 4px;
-    background-color: #F5F5F5;
-}
-
-/* Hover Effect */
-.login-btn:hover::after {
-    background-color: #E1E4E8;
-}
-
-/* Border Animation */
-@keyframes rotateBorder {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Footer */
-footer {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: black;
-    color: rgb(152, 150, 150);
-}
-
-.site-footer {
-    background-color: #20252B;
-    padding: 25px 4%;
-    border-top: 2px solid white;
-    color: #a1a1aa;
-}
-
-/* Banner for home page */
-.banner {
-    background-image: linear-gradient(rgba(0, 0, 0, 0.219), rgba(0, 0, 0, 0.192)), url("banner.png");
-    opacity: 0.8;
-    height: 450px;
-    width: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #ffffff;
-    box-shadow: 0 15px 35px rgba(255, 0, 0, 0.65);
-    position: relative;
-    z-index: 1;
-}
-
-.banner-content h1 {
-    font-size: 3rem;
-    margin-bottom: 0.5rem;
-}
-
-.banner-content p {
-    font-size: 1.25rem;
-    margin-bottom: 1.5rem;
-}
-
-.banner-btn {
-    display: inline-block;
-    padding: 0.75rem 1.5rem;
-    background-color: #ffffff;
-    color: #222222;
-    text-decoration: none;
-    font-weight: bold;
-    border-radius: 4px;
-}
-
-.banner-btn:hover {
-    background-color: #e0e0e0;
-}
-
-.section-box {
-    background-color: transparent;
-    border: 2px solid #ff0000;
-    border-radius: 12px;
-    padding: 20px;
-    margin: 20px;
-    color: #ffffff;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 /* ================= 手机与窄屏导航栏自适应 ================= */

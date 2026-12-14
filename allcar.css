@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 /* =========================================================
    SCAR — All Cars Inventory Styles (allcar.css)
    Shared Header & Footer: style.css
@@ -16,38 +15,9 @@ body {
   height: 100%;
   object-fit: cover;
   z-index: -2;
-=======
-/* Remove default spacing */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-/* Website basic style */
-html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    background-color: transparent;
-    color: white;
-}
-
-/* ================= 全屏背景视频样式 ================= */
-.bg-video {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    background-color: #16191D;
-    z-index: -2;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 .video-overlay {
-<<<<<<< HEAD
   position: fixed;
   top: 0;
   left: 0;
@@ -80,27 +50,6 @@ html, body {
   padding: 0 24px;
   position: relative;
   z-index: 1;
-=======
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: radial-gradient(circle at center, rgba(20, 24, 30, 0.45) 0%, rgba(12, 15, 19, 0.78) 100%);
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* ================= 黑金毛玻璃质感车辆卡片 ================= */
-
-.cars-wrapper {
-    width: 100%;
-    max-width: 1220px;
-    margin: 42px auto 70px;
-    padding: 0 24px;
-    position: relative;
-    z-index: 1;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 /* 新增：左右两栏容器 */
@@ -200,16 +149,9 @@ html, body {
 }
 
 .car-list {
-<<<<<<< HEAD
   display: flex;
   flex-direction: column;
   gap: 20px;
-=======
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 .car-card {
@@ -322,7 +264,6 @@ html, body {
 }
 
 .car-title {
-<<<<<<< HEAD
   color: var(--scar-accent-text);
   font-size: 20px;
   font-weight: 800;
@@ -335,21 +276,6 @@ html, body {
   -webkit-box-orient: vertical;
   overflow: hidden;
   transition: color 0.2s ease;
-=======
-    color: #E8B45B;
-    font-size: 20px;
-    font-weight: 800;
-    line-height: 1.38;
-    letter-spacing: 0.3px;
-    text-decoration: none;
-    margin-bottom: 12px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    transition: color 0.2s ease;
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
 }
 
 .car-card:hover .car-title {
@@ -392,7 +318,6 @@ html, body {
   color: var(--scar-accent-text);
 }
 
-<<<<<<< HEAD
 @media (max-width: 700px) {
   .cars-wrapper {
     margin: 24px auto 50px;
@@ -438,69 +363,3 @@ html, body {
     line-height: 1.4;
   }
 }
-=======
-/* 平板及以下：左右栏转为上下栏 */
-@media (max-width: 900px) {
-    .catalog-layout {
-        flex-direction: column;
-    }
-
-    .filter-sidebar {
-        width: 100%;
-        position: static;
-    }
-
-    .brand-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 12px 18px;
-    }
-}
-
-/* 手机端车辆列表适配（导航栏统一由 style.css 控制） */
-@media (max-width: 700px) {
-    .cars-wrapper {
-        margin: 28px auto 50px;
-        padding: 0 20px;
-    }
-
-    .car-list {
-        gap: 16px;
-    }
-
-    .car-card {
-        flex-direction: column;
-        padding: 14px;
-        gap: 14px;
-    }
-
-    .card-left {
-        width: 100%;
-    }
-
-    .image-wrapper {
-        height: 200px;
-    }
-
-    .card-right {
-        padding: 0;
-    }
-
-    .car-title {
-        font-size: 17px;
-        margin-bottom: 8px;
-    }
-
-    .dealer-desc {
-        font-size: 12.5px;
-        padding-bottom: 10px;
-    }
-
-    .card-right::after {
-        font-size: 10px;
-        letter-spacing: 0.5px;
-        margin-top: 10px;
-        line-height: 1.4;
-    }
-}
->>>>>>> ad466fed7b44fed71550d130676a7d7a76b84393
