@@ -1,0 +1,76 @@
+/* ==========================================================================
+   WEB1201 / WEB2014 - Dedicated Print Stylesheet (media="print")
+   Reference: Chapter 5 (Page Layout Part 1 - CSS for Printing & @media print)
+   ========================================================================== */
+
+@media print {
+  header nav,
+  .no-print,
+  .skip-link,
+  .btn-download,
+  .action-bar {
+    display: none !important;
+  }
+
+  * {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 12pt;
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+  }
+
+  .portfolio-wrapper,
+  .main-stream,
+  .side-stream,
+  .duotone-hero,
+  .editorial-grid,
+  .matrix-grid,
+  .kpi-strip,
+  .skills-container,
+  .links-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  section,
+  article,
+  aside,
+  table {
+    border: 1px solid #CCCCCC !important;
+    margin-bottom: 14pt;
+    padding: 10pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .skill-track {
+    border: 1px solid #333333 !important;
+    height: 10pt;
+  }
+
+  .skill-fill {
+    background-color: #333333 !important;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #333333 !important;
+  }
+
+  a[href^="#"]::after {
+    content: "";
+  }
+}
