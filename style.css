@@ -169,7 +169,7 @@ body {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
@@ -441,7 +441,7 @@ body {
   }
 
   .header-actions {
-    gap: 8px;
+    gap: 10px;
   }
 
   .theme-toggle-btn {
@@ -456,12 +456,32 @@ body {
   }
 
   .navbar {
-    gap: 10px 16px;
+    gap: 8px 10px;
   }
 
   .navbar a {
-    font-size: 13.5px;
-    letter-spacing: 0.6px;
+    font-size: 12px;
+    letter-spacing: 0.4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-s {
+    font-size: 42px;
+  }
+
+  .logo-car {
+    font-size: 24px;
+  }
+
+  .navbar {
+    flex-wrap: nowrap;
+    gap: 6px 8px;
+  }
+
+  .navbar a {
+    font-size: 11px;
+    letter-spacing: 0.2px;
   }
 }
 
@@ -469,63 +489,4 @@ body {
   .theme-label {
     display: none;
   }
-}
-
-/* ================= 手机与窄屏导航栏自适应 ================= */
-@media (max-width: 960px) {
-    .site-header {
-        padding: 10px 14px;
-    }
-
-    .header-container {
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 10px;
-        min-height: auto;
-        padding: 4px 0;
-    }
-
-    .logo-tagline {
-        display: none;
-    }
-
-    .navbar {
-        order: 3;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 8px 14px;
-        padding-top: 10px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .navbar a {
-        font-size: 13px;
-        letter-spacing: 0.6px;
-    }
-}
-
-@media (max-width: 480px) {
-    .logo-s {
-        font-size: 42px;
-    }
-
-    .logo-car {
-        font-size: 24px;
-    }
-
-    .login-btn {
-        padding: 8px 12px;
-        font-size: 12px;
-    }
-
-    .navbar {
-        flex-wrap: nowrap;
-        gap: 6px 8px;
-    }
-
-    .navbar a {
-        font-size: 11px;
-        letter-spacing: 0.2px;
-    }
 }
