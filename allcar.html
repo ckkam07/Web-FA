@@ -63,7 +63,34 @@
 </header>
 
 <main id="cars" class="cars-wrapper">
-  <div id="car-list" class="car-list"></div>
+  <div class="catalog-layout">
+    <!-- Left Filter Sidebar: Search + A-Z Sort + Car Brand -->
+    <aside class="filter-sidebar" aria-label="Filter Inventory">
+      <div class="filter-group">
+        <label for="car-search" class="filter-label">SEARCH</label>
+        <input type="text" id="car-search" class="filter-input" placeholder="Search model...">
+      </div>
+
+      <div class="filter-group">
+        <label for="car-sort" class="filter-label">SORT BY</label>
+        <select id="car-sort" class="filter-select">
+          <option value="default">Default</option>
+          <option value="az">A - Z</option>
+          <option value="za">Z - A</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-label">CAR BRAND</div>
+        <div id="brand-filter-list" class="brand-list"></div>
+      </div>
+
+      <button type="button" id="reset-filter-btn" class="reset-filter-btn">RESET</button>
+    </aside>
+
+    <!-- Vehicle Listing -->
+    <div id="car-list" class="car-list"></div>
+  </div>
 </main>
 
 <footer class="site-footer">
