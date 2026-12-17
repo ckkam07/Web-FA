@@ -1,37 +1,17 @@
-/* ==================================================
-   SCAR CONTACT JAVASCRIPT
-================================================== */
-
-// CONTACT FORM
+// contact.js
+// Contact form: check the form, then show a thank you message.
+// (No email is really sent, the message only shows on the page.)
 
 const contactForm = document.getElementById("contactForm");
+const formMessage = document.getElementById("formMessage");
 
-if (contactForm) {
+contactForm.addEventListener("submit", function (e) {
+  e.preventDefault(); // stop the page from reloading
 
-    contactForm.addEventListener("submit", function (event) {
+  const name = document.getElementById("name").value.trim();
 
-        event.preventDefault();
+  formMessage.textContent = "Thank you, " + name + "! Your message has been received.";
 
-        const name = document.getElementById("name").value.trim();
-
-        const formMessage = document.getElementById("formMessage");
-
-        if (!contactForm.checkValidity()) {
-
-            contactForm.reportValidity();
-
-            return;
-
-        }
-
-        formMessage.textContent =
-            "Thank you, " + name +
-            "! Your message has been received.";
-
-        formMessage.style.color = "#4CAF50";
-
-        contactForm.reset();
-
-    });
-
-}
+  // clear all the boxes
+  contactForm.reset();
+});
