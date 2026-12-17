@@ -1,211 +1,144 @@
-// about.js
-// Customer reviews on about.html: show the reviews, the average rating,
-// the star picker, the character counter, and the form to add a review.
-// New reviews are saved in localStorage so they stay after refreshing.
+// allcar.js
+// Shows all the cars on allcar.html, and does the search, sort and brand filter.
 
-document.addEventListener("DOMContentLoaded", function () {
 
-  const maxChars = 250;
+// ---------- car data ----------
+// page = the detail page to open, photos = number of photos on that page
+const cars = [
+  { year: 2025, brand: "Porsche", name: "Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON", price: "RM 1,150,000", image: "911f.png", photos: 5, page: "car8.html" },
+  { year: 2022, brand: "BMW", name: "BMW M4 3.0 Competition - BMW PREMIUM SELECTION", price: "RM 488,800", image: "bmw-front.png", photos: 5, page: "car1.html" },
+  { year: 2025, brand: "Cadillac", name: "Cadillac 2.0 CT5 - RARE UNIT, BOSE", price: "RM 275,000", image: "CT5F.png", photos: 5, page: "car7.html" },
+  { year: 2022, brand: "Lexus", name: "Lexus IS350 2.0 F Sport - 5 YEARS WARRANTY, LOW MILEAGE", price: "RM 300,000", image: "IS-f.png", photos: 6, page: "car4.html" },
+  { year: 2023, brand: "Toyota", name: "Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM", price: "RM 450,000", image: "LC-f.png", photos: 6, page: "car2.html" },
+  { year: 2025, brand: "Audi", name: "Audi RS Q8 4.0 - CERAMIC BRAKE - B&O SOUND", price: "RM 1,000,000", image: "Q8F.jpg", photos: 19, page: "car6.html" },
+  { year: 2023, brand: "Land Rover", name: "Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS", price: "RM 380,000", image: "RRD-f.png", photos: 5, page: "car3.html" },
+  { year: 2025, brand: "Mercedes-Benz", name: "Mercedes-Benz S 450 3.0 L AMG Line - REAR EXECUTIVE SEAT", price: "RM 820,000", image: "SF.png", photos: 5, page: "car5.html" }
+];
 
-  // reviews that are shown the first time (before anyone adds one)
-  const startReviews = [
-    {
-      name: "Daniel Tan",
-      car: "Purchased 2025 Porsche 911 GT3 Coupe",
-      rating: 5,
-      comment: "The Japan auction sheet transparency gave me complete confidence. The 2025 Porsche 911 GT3 was delivered exactly as graded with zero hidden costs."
-    },
-    {
-      name: "Ahmad Faris",
-      car: "Purchased 2022 BMW M4 Competition",
-      rating: 5,
-      comment: "Seamless service from port customs clearance to doorstep delivery. The sourcing team gave weekly updates throughout shipment. Highly recommended!"
-    },
-    {
-      name: "Jason Lim",
-      car: "Purchased 2025 Cadillac 2.0 CT5",
-      rating: 5,
-      comment: "SCAR handled the entire JPJ registration and PUSPAKOM check with total transparency. The car arrived in pristine condition. Truly premium service!"
+// same text on every card
+const dealerText = "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER...";
+
+// camera icon for the photo count
+const cameraIcon =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+  '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>' +
+  '<circle cx="12" cy="13" r="4"></circle></svg>';
+
+
+// ---------- get the elements from the page ----------
+const carList = document.getElementById("carList");
+const searchBox = document.getElementById("searchBox");
+const sortBox = document.getElementById("sortBox");
+const brandList = document.getElementById("brandList");
+const resetBtn = document.getElementById("resetBtn");
+
+
+// ---------- show the cars ----------
+function showCars(list) {
+  let html = "";
+
+  for (let i = 0; i < list.length; i++) {
+    const car = list[i];
+    const title = car.year + " " + car.name;
+
+    // the whole card is a link, so clicking anywhere opens the car page
+    html +=
+      '<a href="' + car.page + '" class="car-card">' +
+        '<div class="img-box">' +
+          '<img src="' + car.image + '" alt="' + title + '">' +
+          '<span class="photo-count">' + cameraIcon + car.photos + '</span>' +
+          '<span class="tag">Recon</span>' +
+        '</div>' +
+        '<div class="car-info">' +
+          '<h2 class="car-name">' + title + '</h2>' +
+          '<p class="car-price">' + car.price + '</p>' +
+          '<p class="car-desc">' + dealerText + '</p>' +
+          '<p class="car-note">★ SCAR CERTIFIED • PLATINUM BANK DEALER • VIEW DETAILS →</p>' +
+        '</div>' +
+      '</a>';
+  }
+
+  if (list.length === 0) {
+    html = '<p class="car-desc">No cars found.</p>';
+  }
+
+  carList.innerHTML = html;
+}
+
+
+// ---------- make one checkbox for each brand ----------
+function showBrands() {
+  // get each brand only once
+  const brands = [];
+  cars.forEach(function (car) {
+    if (!brands.includes(car.brand)) {
+      brands.push(car.brand);
     }
-  ];
+  });
+  brands.sort();
 
-
-  // ---------- get the elements from the page ----------
-  const reviewList = document.getElementById("reviewList");
-  const averageText = document.getElementById("averageText");
-  const countText = document.getElementById("countText");
-  const form = document.getElementById("reviewForm");
-  const nameInput = document.getElementById("reviewName");
-  const carInput = document.getElementById("reviewCar");
-  const textInput = document.getElementById("reviewText");
-  const charCount = document.getElementById("charCount");
-  const message = document.getElementById("formMessage");
-  const starButtons = document.querySelectorAll(".star-btn");
-  const starText = document.getElementById("starText");
-
-  let rating = 5; // the star rating chosen in the form
-
-
-  // ---------- small helper functions ----------
-
-  // "Daniel Tan" -> "DT", "Daniel" -> "DA"
-  function getInitials(name) {
-    const words = name.trim().split(" ");
-    if (words.length === 1) {
-      return words[0].slice(0, 2).toUpperCase();
-    }
-    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-  }
-
-  // change < and > so that if someone types HTML code in a review,
-  // it is shown as text and does not change the page
-  function safeText(text) {
-    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
-
-  // 4 -> four gold stars and one grey star
-  function makeStars(number) {
-    let html = "";
-    for (let i = 1; i <= 5; i++) {
-      if (i <= number) {
-        html += "&#9733;";
-      } else {
-        html += '<span class="grey-star">&#9733;</span>';
-      }
-    }
-    return html;
-  }
-
-
-  // ---------- show all the reviews ----------
-  function showReviews(reviews) {
-    let html = "";
-    let total = 0;
-
-    reviews.forEach(function (review) {
-      total += review.rating;
-
-      html +=
-        '<div class="card review">' +
-          '<div>' +
-            '<div class="stars">' + makeStars(review.rating) + '</div>' +
-            '<span class="bought-tag">Verified Purchase</span>' +
-            '<p class="quote">&ldquo;' + safeText(review.comment) + '&rdquo;</p>' +
-          '</div>' +
-          '<div class="reviewer">' +
-            '<div class="initials">' + safeText(getInitials(review.name)) + '</div>' +
-            '<div class="reviewer-info">' +
-              '<strong class="reviewer-name">' + safeText(review.name) + '</strong>' +
-              '<span class="reviewer-car">' + safeText(review.car) + '</span>' +
-              '<span class="verified">&#10003; Verified Sourced</span>' +
-            '</div>' +
-          '</div>' +
-        '</div>';
-    });
-
-    reviewList.innerHTML = html;
-
-    // average rating with 1 decimal place, e.g. 4.7
-    const average = (total / reviews.length).toFixed(1);
-    averageText.textContent = average + " out of 5";
-
-    // "review" or "reviews"
-    if (reviews.length === 1) {
-      countText.textContent = "Based on 1 verified review";
-    } else {
-      countText.textContent = "Based on " + reviews.length + " verified reviews";
-    }
-  }
-
-
-  // ---------- star picker ----------
-  function setRating(number) {
-    rating = number;
-    starText.textContent = number + " / 5";
-
-    // gold for the clicked star and all stars before it
-    starButtons.forEach(function (button) {
-      if (Number(button.dataset.value) <= number) {
-        button.classList.add("on");
-      } else {
-        button.classList.remove("on");
-      }
-    });
-  }
-
-  starButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      setRating(Number(button.dataset.value));
-    });
+  let html = "";
+  brands.forEach(function (brand) {
+    html +=
+      '<label class="brand">' +
+        '<input type="checkbox" value="' + brand + '">' +
+        brand +
+      '</label>';
   });
 
-
-  // ---------- character counter ----------
-  function updateCount() {
-    const length = textInput.value.length;
-    charCount.textContent = length + " / " + maxChars + " characters";
-
-    charCount.classList.remove("near-limit", "full");
-    if (length >= maxChars) {
-      charCount.classList.add("full");
-    } else if (length >= maxChars - 40) {
-      charCount.classList.add("near-limit"); // last 40 characters
-    }
-  }
-
-  textInput.addEventListener("input", updateCount);
+  brandList.innerHTML = html;
+}
 
 
-  // ---------- load the reviews ----------
-  // use the saved reviews if there are any, if not use the start reviews
-  let reviews = JSON.parse(localStorage.getItem("scarReviews")) || startReviews;
-  showReviews(reviews);
+// ---------- search + brand filter + sort ----------
+function updateList() {
+  const keyword = searchBox.value.trim().toLowerCase();
 
-
-  // ---------- submit a new review ----------
-  form.addEventListener("submit", function (e) {
-    e.preventDefault(); // stop the page from reloading
-
-    const name = nameInput.value.trim();
-    const car = carInput.value.trim();
-    const comment = textInput.value.trim();
-
-    message.textContent = "";
-    message.className = "message";
-
-    // check the form
-    if (name === "") {
-      message.textContent = "Please enter your name.";
-      message.classList.add("error");
-      nameInput.focus();
-      return;
-    }
-
-    if (comment.length < 10) {
-      message.textContent = "Please write at least 10 characters for your review.";
-      message.classList.add("error");
-      textInput.focus();
-      return;
-    }
-
-    // car model is optional
-    let carText = "Verified SCAR Buyer";
-    if (car !== "") {
-      carText = "Purchased " + car;
-    }
-
-    // add the new review to the front of the list and save it
-    reviews.unshift({ name: name, car: carText, rating: rating, comment: comment });
-    localStorage.setItem("scarReviews", JSON.stringify(reviews));
-    showReviews(reviews);
-
-    // clear the form
-    form.reset();
-    setRating(5);
-    updateCount();
-
-    message.textContent = "Thank you! Your review has been published.";
-    message.classList.add("success");
+  // brands that are ticked
+  const ticked = [];
+  brandList.querySelectorAll("input:checked").forEach(function (box) {
+    ticked.push(box.value);
   });
 
+  // keep the cars that match the search and the ticked brands
+  // (no brand ticked = show all brands)
+  const result = cars.filter(function (car) {
+    const title = (car.year + " " + car.name).toLowerCase();
+    const matchSearch = title.includes(keyword);
+    const matchBrand = ticked.length === 0 || ticked.includes(car.brand);
+    return matchSearch && matchBrand;
+  });
+
+  // sort by name (the year is not part of the name, so it is not sorted by year)
+  if (sortBox.value === "az") {
+    result.sort(function (a, b) {
+      return a.name.localeCompare(b.name);
+    });
+  } else if (sortBox.value === "za") {
+    result.sort(function (a, b) {
+      return b.name.localeCompare(a.name);
+    });
+  }
+
+  showCars(result);
+}
+
+
+// ---------- start ----------
+showBrands();
+showCars(cars);
+
+// update the list every time the user types, changes sort, or ticks a brand
+searchBox.addEventListener("input", updateList);
+sortBox.addEventListener("change", updateList);
+brandList.addEventListener("change", updateList);
+
+// reset button: clear everything and show all cars again
+resetBtn.addEventListener("click", function () {
+  searchBox.value = "";
+  sortBox.value = "default";
+  brandList.querySelectorAll("input").forEach(function (box) {
+    box.checked = false;
+  });
+  showCars(cars);
 });

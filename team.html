@@ -8,130 +8,11 @@
   <link rel="stylesheet" href="team.css">
   <script src="theme.js"></script>
 </head>
+<body class="team-page">
 
-<body>
-
-<header class="site-header">
-  <div class="header-container">
-    <a href="home.html" class="logo">
-      <span class="logo-s">S</span>
-      <span class="logo-car">CAR</span>
-      <span class="logo-tagline">
-        PREMIUM<br>
-        RECONDITIONED CARS
-      </span>
-    </a>
-
-    <nav class="navbar" aria-label="Main Navigation">
-      <a href="home.html">Home</a>
-      <a href="allcar.html">Cars</a>
-      <a href="about.html">About Us</a>
-      <a href="team.html" class="active">Team</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-
-    <div class="header-actions">
-      <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"></circle>
-            <line x1="12" y1="2" x2="12" y2="4"></line>
-            <line x1="12" y1="20" x2="12" y2="22"></line>
-            <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
-            <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
-            <line x1="2" y1="12" x2="4" y2="12"></line>
-            <line x1="20" y1="12" x2="22" y2="12"></line>
-            <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
-            <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
-          </svg>
-        </span>
-        <span class="theme-label">Light</span>
-      </button>
-
-      <a href="login.html" class="login-btn">
-        Login / Register
-      </a>
-    </div>
-  </div>
-</header>
-
-<main>
-
-  <section class="page-hero">
-    <p class="eyebrow">THE PEOPLE BEHIND SCAR</p>
-    <h1>MEET OUR TEAM</h1>
-    <p>Passionate people. Professional service. One shared drive.</p>
-  </section>
-
-  <section class="team-section">
-
-    <div class="section-heading">
-      <p class="eyebrow">OUR PEOPLE</p>
-      <h2>Meet The Experts</h2>
-      <p>Our team is here to make your car-buying experience better.</p>
-    </div>
-
-    <div class="team-grid">
-
-      <article class="team-card">
-        <img src="formal pic.jpeg" alt="Moy Shi Hong">
-        <div class="team-info">
-          <span class="team-number">Home and About Us</span>
-          <h3>Moy Shi Hong</h3>
-          <p class="position">Web Designer</p>
-          <a href="portfolio.html" class="portfolio-link">Link to Portfolio &rarr;</a>
-        </div>
-      </article>
-
-      <article class="team-card">
-        <img src="IMG_1985.JPG" alt="Lee Jun Lin">
-        <div class="team-info">
-          <span class="team-number">Login &amp; Register </span>
-          <h3>Lee Jun Lin</h3>
-          <p class="position">Web Designer</p>
-          <a href="portfolio1.html" class="portfolio-link">Link to Portfolio &rarr;</a>
-        </div>
-      </article>
-
-      <article class="team-card">
-        <img src="https://i.pravatar.cc/500?img=47" alt="Sarah Lim">
-        <div class="team-info">
-          <span class="team-number">03 / MARKETING</span>
-          <h3>Sarah Lim</h3>
-          <p class="position">Marketing Executive</p>
-          <p>Creates marketing content and shares the latest vehicle updates with customers.</p>
-        </div>
-      </article>
-
-      <article class="team-card">
-        <img src="https://i.pravatar.cc/500?img=11" alt="Jason Lee">
-        <div class="team-info">
-          <span class="team-number">04 / VEHICLE SUPPORT</span>
-          <h3>Jason Lee</h3>
-          <p class="position">Vehicle Specialist</p>
-          <p>Provides vehicle information and assists customers with their car enquiries.</p>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="sample-note">
-      Note: Team names and photographs are sample content.
-    </p>
-
-  </section>
-
-  <section class="cta-banner">
-    <h2>DRIVEN BY PASSION. BUILT ON TRUST.</h2>
-    <p>Have a question? Our team is ready to hear from you.</p>
-    <a href="contact.html" class="button">GET IN TOUCH</a>
-  </section>
-
-</main>
-
-<footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-brand">
+  <!-- header (same on every page, styles in style.css) -->
+  <header class="site-header">
+    <div class="header-container">
       <a href="home.html" class="logo">
         <span class="logo-s">S</span>
         <span class="logo-car">CAR</span>
@@ -140,45 +21,155 @@
           RECONDITIONED CARS
         </span>
       </a>
+      <nav class="navbar" aria-label="Main Navigation">
+        <a href="home.html">Home</a>
+        <a href="allcar.html">Cars</a>
+        <a href="about.html">About Us</a>
+        <a href="team.html" class="active">Team</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"></circle>
+              <line x1="12" y1="2" x2="12" y2="4"></line>
+              <line x1="12" y1="20" x2="12" y2="22"></line>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+              <line x1="2" y1="12" x2="4" y2="12"></line>
+              <line x1="20" y1="12" x2="22" y2="12"></line>
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+            </svg>
+          </span>
+          <span class="theme-label">Light</span>
+        </button>
+        <a href="login.html" class="login-btn">
+          Login / Register
+        </a>
+      </div>
     </div>
+  </header>
 
-    <div class="footer-content">
-      <div class="rspace">
-        <h3>About Us</h3>
-        <p>
-          Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.
-        </p>
-        <p class="footer-motto"><em><strong>Living The Dream</strong></em></p>
-        <p class="footer-copy"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
+  <main>
+
+    <!-- top banner with the background picture -->
+    <section class="top-banner">
+      <p class="small-title">THE PEOPLE BEHIND SCAR</p>
+      <h1>MEET OUR TEAM</h1>
+      <p class="banner-sub">Passionate people. Professional service. One shared drive.</p>
+    </section>
+
+    <section class="team-area">
+      <div class="heading">
+        <p class="small-title">OUR PEOPLE</p>
+        <h2>Meet The Experts</h2>
+        <p class="heading-sub">Our team is here to make your car-buying experience better.</p>
       </div>
 
-      <div class="footer-middle">
-        <div class="rspace">
-          <h3>Showrooms Around Here</h3>
-          <ul class="ul-in-footer">
-            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank" rel="noopener noreferrer">Shah Alam, Selangor</a></li>
-            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank" rel="noopener noreferrer">Puchong, Selangor</a></li>
-            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank" rel="noopener noreferrer">Subang Jaya, Selangor</a></li>
-          </ul>
+      <!-- one card for each team member -->
+      <div class="team-list">
+
+        <div class="member">
+          <img src="formal pic.jpeg" alt="Moy Shi Hong">
+          <div class="member-info">
+            <span class="member-tag">HOME &amp; ABOUT US</span>
+            <h3>Moy Shi Hong</h3>
+            <p class="job">Web Designer</p>
+            <a href="portfolio.html" class="portfolio">Link to Portfolio &rarr;</a>
+          </div>
         </div>
 
+        <div class="member">
+          <img src="IMG_1985.JPG" alt="Lee Jun Lin">
+          <div class="member-info">
+            <span class="member-tag">LOGIN &amp; REGISTER</span>
+            <h3>Lee Jun Lin</h3>
+            <p class="job">Web Designer</p>
+            <a href="portfolio1.html" class="portfolio">Link to Portfolio &rarr;</a>
+          </div>
+        </div>
+
+        <div class="member">
+          <img src="https://i.pravatar.cc/500?img=47" alt="Sarah Lim">
+          <div class="member-info">
+            <span class="member-tag">MARKETING</span>
+            <h3>Sarah Lim</h3>
+            <p class="job">Marketing Executive</p>
+            <p class="desc">Creates marketing content and shares the latest vehicle updates with customers.</p>
+          </div>
+        </div>
+
+        <div class="member">
+          <img src="https://i.pravatar.cc/500?img=11" alt="Jason Lee">
+          <div class="member-info">
+            <span class="member-tag">VEHICLE SUPPORT</span>
+            <h3>Jason Lee</h3>
+            <p class="job">Vehicle Specialist</p>
+            <p class="desc">Provides vehicle information and assists customers with their car enquiries.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- bottom part with a button to the contact page -->
+    <section class="bottom-banner">
+      <h2>DRIVEN BY PASSION. BUILT ON TRUST.</h2>
+      <p>Have a question? Our team is ready to hear from you.</p>
+      <a href="contact.html" class="gold-btn">GET IN TOUCH</a>
+    </section>
+
+  </main>
+
+  <!-- footer (same on every page, styles in style.css) -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="home.html" class="logo">
+          <span class="logo-s">S</span>
+          <span class="logo-car">CAR</span>
+          <span class="logo-tagline">
+            PREMIUM<br>
+            RECONDITIONED CARS
+          </span>
+        </a>
+      </div>
+      <div class="footer-content">
         <div class="rspace">
-          <h3>Direct Import Guarantee</h3>
+          <h3>About Us</h3>
           <p>
-            Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.
+            Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.
           </p>
+          <p class="footer-motto"><em><strong>Living The Dream</strong></em></p>
+          <p class="footer-copy"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
+        </div>
+        <div class="footer-middle">
+          <div class="rspace">
+            <h3>Showrooms Around Here</h3>
+            <ul class="ul-in-footer">
+              <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank" rel="noopener noreferrer">Shah Alam, Selangor</a></li>
+              <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank" rel="noopener noreferrer">Puchong, Selangor</a></li>
+              <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank" rel="noopener noreferrer">Subang Jaya, Selangor</a></li>
+            </ul>
+          </div>
+          <div class="rspace">
+            <h3>Direct Import Guarantee</h3>
+            <p>
+              Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.
+            </p>
+          </div>
+        </div>
+        <div class="red-box">
+          <h3>For More Info Please Contact:</h3>
+          <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
+          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank" rel="noopener noreferrer">+60 12-278 5972</a></p>
+          <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
         </div>
       </div>
-
-      <div class="red-box">
-        <h3>For More Info Please Contact:</h3>
-        <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
-        <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank" rel="noopener noreferrer">+60 12-278 5972</a></p>
-        <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
-      </div>
     </div>
-  </div>
-</footer>
+  </footer>
 
 </body>
 </html>
