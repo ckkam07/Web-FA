@@ -1,122 +1,37 @@
-/* =========================================================
-   SCAR — Member Account Page Styles (login.css)
-   Shared Header & Footer: style.css
-   ========================================================= */
+/* =====================================
+   Login / Register page (login.css)
+   Header and footer styles are in style.css
+   ===================================== */
 
-.account-hero,
-.account-wrapper,
-.account-toast {
-  --acc-bg-card: var(--scar-surface);
-  --acc-bg-input: var(--scar-bg-elevated);
-  --acc-border: var(--scar-border-strong);
-  --acc-red: var(--scar-red);
-  --acc-red-hover: var(--scar-red-hover);
-  --acc-gold: var(--scar-gold);
-  --acc-text-main: var(--scar-text);
-  --acc-text-sub: var(--scar-text-soft);
-  --acc-text-muted: var(--scar-muted);
-}
+/* every rule starts with .login-page (the class on <body>)
+   so these styles only change this page */
 
-[data-theme="light"] .account-wrapper {
-  --acc-bg-input: #F8FAFC;
-}
 
-body .account-hero {
+/* ---------- top banner ---------- */
+.login-page .banner {
   position: relative;
-  width: 100%;
-  max-width: 100%;
   height: 240px;
-  background: linear-gradient(90deg, #16191e 0%, #08090b 36%, #000000 58%, #000000 100%);
-  border-bottom: 1px solid var(--scar-border);
-  overflow: hidden;
   display: flex;
   align-items: center;
+  overflow: hidden;
+  background: linear-gradient(90deg, #16191e 0%, #08090b 36%, #000000 58%);
+  border-bottom: 1px solid var(--scar-border);
 }
 
-body .account-hero-glow {
+/* red glow behind the car */
+.login-page .banner-glow {
   position: absolute;
   right: 12%;
   top: -25%;
-  width: min(520px, 90vw);
+  width: 520px;
+  max-width: 90vw;
   height: 300px;
   background: radial-gradient(circle, rgba(237, 52, 59, 0.2) 0%, rgba(232, 180, 91, 0.05) 42%, transparent 72%);
-  pointer-events: none;
   z-index: 1;
 }
 
-body .account-hero-inner {
-  max-width: 1140px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-}
-
-body .account-hero-copy {
-  max-width: 560px;
-}
-
-body .account-breadcrumb {
-  font-size: 12.5px;
-  color: #9ca3af;
-  margin-bottom: 14px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-body .account-breadcrumb a {
-  color: #9ca3af;
-  text-decoration: none;
-}
-
-body .account-breadcrumb a:hover {
-  color: #ffffff;
-}
-
-body .account-breadcrumb span.current {
-  color: #e4e8ee;
-  font-weight: 500;
-}
-
-body .account-hero-title {
-  font-size: 38px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin: 0 0 8px 0;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-
-body .account-hero-title .brand-s {
-  color: var(--acc-red);
-  font-size: 70px;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 0.85;
-  margin-left: 8px;
-  margin-right: 2px;
-}
-
-body .account-hero-title .brand-car {
-  color: var(--acc-gold);
-  font-size: 38px;
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 1px;
-}
-
-body .account-hero-subtitle {
-  font-size: 15.5px;
-  color: #d1d5db;
-  margin: 0;
-}
-
-body .account-car-stage {
+/* car picture on the right side */
+.login-page .car-box {
   position: absolute;
   top: 0;
   right: 0;
@@ -126,305 +41,382 @@ body .account-car-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  pointer-events: none;
-  user-select: none;
   z-index: 2;
-  will-change: transform, opacity;
 }
 
-body .account-car-photo {
+.login-page .car-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 41%;
+  object-position: center 40%;
   mix-blend-mode: lighten;
-  filter: brightness(1.16) contrast(1.4);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 20%, #000 44%, #000 100%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 20%, #000 44%, #000 100%);
-  will-change: filter;
+  filter: brightness(1.15) contrast(1.4);
+  /* fade the left side of the picture into the black background */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 20%, #000000 45%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 20%, #000000 45%);
 }
 
-body .account-car-floor-glow {
+/* thin red light under the car */
+.login-page .car-line {
   position: absolute;
   bottom: 22px;
   width: 340px;
   height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(237, 52, 59, 0.78) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent, rgba(237, 52, 59, 0.8), transparent);
   box-shadow: 0 0 18px rgba(237, 52, 59, 0.6);
 }
 
-body .account-wrapper {
-  max-width: 1140px;
+/* text on the left side of the banner */
+.login-page .banner-content {
+  position: relative;
+  z-index: 3;
   width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.login-page .banner-text {
+  max-width: 560px;
+}
+
+/* Home > Member Account */
+.login-page .breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.login-page .breadcrumb a {
+  color: #9ca3af;
+  text-decoration: none;
+}
+
+.login-page .breadcrumb a:hover {
+  color: white;
+}
+
+.login-page .breadcrumb .current {
+  color: #e4e8ee;
+  font-weight: 500;
+}
+
+.login-page .banner h1 {
+  margin: 0 0 8px;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: white;
+  white-space: nowrap;
+}
+
+/* big red S and gold CAR, like the logo */
+.login-page .red-s {
+  margin: 0 2px 0 8px;
+  font-size: 70px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.85;
+  color: var(--scar-red);
+}
+
+.login-page .gold-car {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: var(--scar-gold);
+}
+
+.login-page .subtitle {
+  margin: 0;
+  font-size: 16px;
+  color: #d1d5db;
+}
+
+
+/* ---------- forms layout ---------- */
+.login-page .forms-area {
+  max-width: 1140px;
   margin: 0 auto;
   padding: 36px 24px 64px;
 }
 
-body .account-grid {
+/* register on the left, login + reset on the right */
+.login-page .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-  align-items: stretch;
 }
 
-body .account-right-stack {
+.login-page .right-side {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-body .account-card {
-  background-color: var(--acc-bg-card);
-  border: 1px solid var(--acc-border);
-  border-radius: 10px;
+/* box around each form */
+.login-page .card {
   padding: 30px 32px;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border-strong);
+  border-radius: 10px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s;
 }
 
-[data-theme="light"] body .account-card {
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-}
-
-body .account-card:hover {
+.login-page .card:hover {
   border-color: #4f5866;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
 }
 
-[data-theme="light"] body .account-card:hover {
-  border-color: #94A3B8;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
-}
-
-body .account-card-header {
-  margin-bottom: 22px;
-}
-
-body .account-card-title {
+.login-page .card h2 {
+  margin: 0 0 6px;
   font-size: 20px;
   font-weight: 700;
-  color: var(--acc-text-main);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 6px 0;
+  color: var(--scar-text);
 }
 
-body .account-card-title .slash {
-  color: var(--acc-red);
+.login-page .slash {
+  margin-right: 8px;
   font-weight: 800;
+  color: var(--scar-red);
 }
 
-body .account-card-desc {
-  font-size: 13.5px;
-  color: var(--acc-text-sub);
-  margin: 0;
+.login-page .card-sub {
+  margin: 0 0 22px;
+  font-size: 14px;
+  color: var(--scar-text-soft);
 }
 
-body .account-form-group {
+
+/* ---------- inputs ---------- */
+.login-page .input-box {
   margin-bottom: 14px;
 }
 
-body .account-input {
+.login-page .card input {
+  display: block;
+  box-sizing: border-box; /* width 100% includes the padding */
   width: 100%;
   height: 46px;
-  background-color: var(--acc-bg-input);
+  padding: 0 14px 0 42px; /* space on the left for the icon */
+  background-color: var(--scar-bg-elevated);
   background-repeat: no-repeat;
   background-position: 14px center;
   background-size: 16px 16px;
-  border: 1px solid var(--acc-border);
+  border: 1px solid var(--scar-border-strong);
   border-radius: 6px;
   outline: none;
-  color: var(--acc-text-main);
   font-family: inherit;
-  font-size: 13.5px;
-  padding: 0 14px 0 42px;
-  display: block;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-size: 14px;
+  color: var(--scar-text);
+  transition: border-color 0.2s;
 }
 
-body .account-input::placeholder {
-  color: var(--acc-text-muted);
-  opacity: 1;
+.login-page .card input::placeholder {
+  color: var(--scar-muted);
 }
 
-body .account-input:focus {
-  border-color: var(--acc-red);
+.login-page .card input:focus {
+  border-color: var(--scar-red);
   box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.16);
 }
 
-body .account-input.icon-user {
+/* small grey icons inside the inputs (svg pictures) */
+.login-page .user-icon {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");
 }
 
-body .account-input.icon-mail {
+.login-page .mail-icon {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='20' height='16' x='2' y='4' rx='2'/%3E%3Cpath d='m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'/%3E%3C/svg%3E");
 }
 
-body .account-input.icon-phone {
+.login-page .phone-icon {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/%3E%3C/svg%3E");
 }
 
-body .account-input.icon-lock {
+.login-page .lock-icon {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237d8590' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='18' height='11' x='3' y='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
 }
 
-body .account-btn {
-  width: 100%;
-  height: 46px;
-  border: none;
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-}
-
-body .account-btn-primary {
-  background-color: var(--acc-red);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(237, 52, 59, 0.28);
-}
-
-body .account-btn-primary:hover {
-  background-color: var(--acc-red-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(237, 52, 59, 0.38);
-}
-
-body .account-btn-white {
-  background-color: #ffffff;
-  color: #16191d;
-}
-
-[data-theme="light"] body .account-btn-white {
-  background-color: #1E293B;
-  color: #ffffff;
-}
-
-body .account-btn-white:hover {
-  background-color: var(--acc-gold);
-  color: #16191d;
-  transform: translateY(-1px);
-}
-
-body .account-reset-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  color: var(--acc-red);
-  font-size: 13.5px;
-  font-weight: 600;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  padding: 2px 0;
-}
-
-body .account-reset-link .arrow {
-  transition: transform 0.2s ease;
-}
-
-body .account-reset-link:hover {
-  color: var(--scar-accent-text);
-}
-
-body .account-reset-link:hover .arrow {
-  transform: translateX(4px);
-}
-
-body .account-toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  max-width: calc(100vw - 32px);
-  background-color: var(--scar-surface);
-  border: 1px solid var(--scar-border-strong);
-  border-left: 4px solid var(--acc-red);
-  color: var(--scar-text);
-  padding: 14px 20px;
-  border-radius: 8px;
-  font-size: 13.5px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  opacity: 0;
-  transform: translateY(12px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease;
-  z-index: 999;
-}
-
-body .account-toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-body .password-rules {
-  list-style: none;
-  margin: 10px 0 4px 2px;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-
-body .password-rules li {
-  font-size: 12.5px;
-  color: var(--acc-text-muted);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  transition: color 0.2s ease;
-}
-
-body .password-rules li .rule-icon {
-  font-size: 11px;
-  font-weight: 800;
-  width: 14px;
-  text-align: center;
-}
-
-body .password-rules li.is-valid {
-  color: #16a34a;
-}
-
-body .account-input.is-error {
-  border-color: var(--acc-red);
+/* wrong input: red border and shake */
+.login-page .card input.error {
+  border-color: var(--scar-red);
   box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.25);
-  animation: accShake 0.32s ease;
+  animation: shake 0.3s;
 }
 
-@keyframes accShake {
+@keyframes shake {
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-5px); }
   75% { transform: translateX(5px); }
 }
 
+
+/* ---------- password rules ---------- */
+.login-page .pw-rules {
+  list-style: none;
+  margin: 10px 0 4px 2px;
+  padding: 0;
+}
+
+.login-page .pw-rules li {
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: var(--scar-muted);
+  transition: color 0.2s;
+}
+
+/* the circle / tick in front of each rule */
+.login-page .rule-mark {
+  display: inline-block;
+  width: 14px;
+  margin-right: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* rule is correct: turn green */
+.login-page .pw-rules li.ok {
+  color: #16a34a;
+}
+
+
+/* ---------- buttons ---------- */
+.login-page .btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-page .red-btn {
+  background-color: var(--scar-red);
+  color: white;
+}
+
+.login-page .red-btn:hover {
+  background-color: var(--scar-red-hover);
+}
+
+.login-page .white-btn {
+  background-color: white;
+  color: #16191d;
+}
+
+/* reset password is a text link style button */
+.login-page .reset-btn {
+  margin-top: 6px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--scar-red);
+  cursor: pointer;
+}
+
+.login-page .reset-btn:hover {
+  color: var(--scar-accent-text);
+}
+
+/* arrow moves right on hover */
+.login-page .arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.login-page .reset-btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+
+/* ---------- popup message (toast) ---------- */
+.login-page .toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border-strong);
+  border-left: 4px solid var(--scar-red);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  color: var(--scar-text);
+  /* hidden until auth.js adds the "show" class */
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.login-page .toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ---------- light mode ---------- */
+[data-theme="light"] .login-page .card {
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .login-page .card:hover {
+  border-color: #94a3b8;
+}
+
+[data-theme="light"] .login-page .card input {
+  background-color: #f8fafc;
+}
+
+[data-theme="light"] .login-page .white-btn {
+  background-color: #1e293b;
+  color: white;
+}
+
+/* gold on hover in both modes */
+.login-page .white-btn:hover,
+[data-theme="light"] .login-page .white-btn:hover {
+  background-color: var(--scar-gold);
+  color: #16191d;
+}
+
+
+/* ---------- tablet: forms in one column ---------- */
 @media (max-width: 900px) {
-  body .account-grid {
+  .login-page .form-grid {
     grid-template-columns: 1fr;
   }
 }
 
+
+/* ---------- phone ---------- */
 @media (max-width: 768px) {
-  body .account-hero {
+  /* banner: text on top, car picture below */
+  .login-page .banner {
     height: auto;
-    min-height: 0;
     padding: 22px 0 14px;
-    background: #000000;
     flex-direction: column;
     align-items: stretch;
+    background: #000000;
   }
 
-  body .account-hero-glow {
+  .login-page .banner-glow {
     right: 0;
     top: auto;
     bottom: 0;
@@ -432,30 +424,26 @@ body .account-input.is-error {
     height: 190px;
   }
 
-  body .account-hero-inner {
+  .login-page .banner-content {
     order: 1;
     padding: 0 16px;
   }
 
-  body .account-hero-title {
+  .login-page .banner h1 {
     font-size: 26px;
     white-space: normal;
   }
 
-  body .account-hero-title .brand-s {
+  .login-page .red-s {
     font-size: 46px;
     margin-left: 4px;
   }
 
-  body .account-hero-title .brand-car {
-    font-size: 26px;
-  }
-
-  body .account-hero-subtitle {
+  .login-page .subtitle {
     font-size: 14px;
   }
 
-  body .account-car-stage {
+  .login-page .car-box {
     order: 2;
     position: relative;
     width: 100%;
@@ -464,25 +452,26 @@ body .account-input.is-error {
     margin-top: 10px;
   }
 
-  body .account-car-photo {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 88%, transparent 100%);
+  /* fade the top and bottom of the picture instead */
+  .login-page .car-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000000 18%, #000000 88%, transparent 100%);
   }
 
-  body .account-car-floor-glow {
+  .login-page .car-line {
     bottom: 10px;
     width: 72%;
   }
 
-  body .account-wrapper {
+  .login-page .forms-area {
     padding: 20px 16px 48px;
   }
 
-  body .account-card {
+  .login-page .card {
     padding: 22px 18px;
   }
 
-  body .account-toast {
+  .login-page .toast {
     left: 16px;
     right: 16px;
     bottom: 16px;

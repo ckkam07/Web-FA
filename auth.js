@@ -1,273 +1,255 @@
-window.addEventListener("DOMContentLoaded", () => {
-    const hasGsap = typeof gsap !== "undefined";
+// auth.js
+// Register, login and reset password for login.html,
+// and the details on login-success.html and register-success.html.
 
-    const registerForm = document.getElementById("registerForm");
-    const loginForm = document.getElementById("loginForm");
-    const resetForm = document.getElementById("resetForm");
-    const toast = document.getElementById("accountToast");
-    let toastTimer;
+// all the code is inside DOMContentLoaded so the variable names
+// here do not clash with the other js files on the page
+document.addEventListener("DOMContentLoaded", function () {
 
-    function showToast(message) {
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 3500);
+  // GSAP is used for the animations, check that it loaded
+  const hasGsap = typeof gsap !== "undefined";
+
+
+  // ---------- popup message (toast) ----------
+  const toast = document.getElementById("toast");
+  let toastTimer;
+
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    // hide it again after 3.5 seconds
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove("show");
+    }, 3500);
+  }
+
+
+  // ---------- accounts (saved in localStorage) ----------
+  // test account that always works: member@scar.com / Scar1234
+  const testAccount = {
+    name: "SCAR Member",
+    email: "member@scar.com",
+    phone: "",
+    password: "Scar1234"
+  };
+
+  // get the saved accounts, or an empty list if there are none
+  function getSavedAccounts() {
+    return JSON.parse(localStorage.getItem("scarAccounts")) || [];
+  }
+
+  function saveAccount(account) {
+    const saved = getSavedAccounts();
+    saved.push(account);
+    localStorage.setItem("scarAccounts", JSON.stringify(saved));
+  }
+
+  // find an account by email (not case sensitive), returns null if not found
+  function findAccount(email) {
+    const accounts = [testAccount].concat(getSavedAccounts());
+
+    for (let i = 0; i < accounts.length; i++) {
+      if (accounts[i].email.toLowerCase() === email.toLowerCase()) {
+        return accounts[i];
+      }
     }
+    return null;
+  }
 
-    // 读取所有已注册账号（内置测试账号：member@scar.com / Scar1234）
-    function getRegisteredAccounts() {
-        const defaultAccount = [
-            { name: "SCAR Member", email: "member@scar.com", password: "Scar1234" }
-        ];
-        try {
-            const saved = JSON.parse(localStorage.getItem("scarAccounts") || "[]");
-            return Array.isArray(saved) && saved.length ? saved : defaultAccount;
-        } catch {
-            return defaultAccount;
+
+  // ---------- red border on a wrong input ----------
+  function showError(input) {
+    input.classList.add("error");
+    input.focus();
+  }
+
+  // remove the red border when the user types again
+  document.querySelectorAll("input").forEach(function (input) {
+    input.addEventListener("input", function () {
+      input.classList.remove("error");
+    });
+  });
+
+
+  // ---------- login.html: car animation in the banner ----------
+  if (document.querySelector(".car-box") && hasGsap) {
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    tl.from(".banner-glow", { opacity: 0, scale: 0.75, duration: 1.1 })
+      // car slides in from the right
+      .from(".car-box", { opacity: 0, x: 90, scale: 0.8, duration: 1.1 }, "-=0.85")
+      // headlights flash: brighter and back, a few times
+      .to(".car-img", { filter: "brightness(1.85) contrast(1.4)", duration: 0.12, repeat: 3, yoyo: true }, "-=0.45")
+      .from(".car-line", { opacity: 0, scaleX: 0.2, duration: 0.7 }, "-=0.2")
+      .from(".banner-text", { opacity: 0, y: 18, duration: 0.65 }, "-=0.7")
+      // the three form boxes come up one by one
+      .from(".card", { opacity: 0, y: 24, duration: 0.55, stagger: 0.14 }, "-=0.45");
+  }
+
+
+  // ---------- password rules (register form) ----------
+  const regPassword = document.getElementById("regPassword");
+
+  // check the 3 rules, gives true or false for each one
+  function checkPassword(password) {
+    return {
+      length: password.length >= 8,
+      upper: /[A-Z]/.test(password),
+      number: /[0-9]/.test(password)
+    };
+  }
+
+  if (regPassword) {
+    // check every time the user types
+    regPassword.addEventListener("input", function () {
+      const result = checkPassword(regPassword.value);
+      const rules = document.querySelectorAll("#pwRules li");
+
+      rules.forEach(function (li) {
+        const mark = li.querySelector(".rule-mark");
+
+        // data-rule on the <li> is "length", "upper" or "number"
+        if (result[li.dataset.rule]) {
+          li.classList.add("ok");
+          mark.textContent = "✓";
+        } else {
+          li.classList.remove("ok");
+          mark.textContent = "○";
         }
-    }
+      });
+    });
+  }
 
-    function saveRegisteredAccount(name, email, password) {
-        const list = getRegisteredAccounts();
-        const normalized = email.toLowerCase();
-        if (!list.some((acc) => acc.email.toLowerCase() === normalized)) {
-            list.push({ name, email, password });
-            localStorage.setItem("scarAccounts", JSON.stringify(list));
-        }
-    }
 
-    // 触发输入框错误红框晃动
-    function triggerInputError(inputEl) {
-        if (!inputEl) return;
-        inputEl.classList.remove("is-error");
-        void inputEl.offsetWidth;
-        inputEl.classList.add("is-error");
-        inputEl.focus();
-    }
+  // ---------- register form ----------
+  const registerForm = document.getElementById("registerForm");
 
-    // A. login.html 专属：跑车驶出动画
-    if (document.querySelector(".account-car-stage") && hasGsap) {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+  if (registerForm) {
+    registerForm.addEventListener("submit", function (e) {
+      e.preventDefault(); // stop the page from reloading
 
-        tl.fromTo(".account-hero-glow",
-            { opacity: 0, scale: 0.75 },
-            { opacity: 1, scale: 1, duration: 1.1 }
-        )
-        .fromTo(".account-car-stage",
-            { opacity: 0, x: 90, scale: 0.8 },
-            { opacity: 1, x: 0, scale: 1, duration: 1.1 },
-            "-=0.85"
-        )
-        .fromTo(".account-car-photo",
-            { filter: "brightness(0.4) contrast(1.4)" },
-            { filter: "brightness(1.85) contrast(1.4)", duration: 0.12, repeat: 3, yoyo: true },
-            "-=0.45"
-        )
-        .to(".account-car-photo", {
-            filter: "brightness(1.16) contrast(1.4)",
-            duration: 0.35
-        })
-        .fromTo(".account-car-floor-glow",
-            { opacity: 0, scaleX: 0.2 },
-            { opacity: 1, scaleX: 1, duration: 0.7 },
-            "-=0.55"
-        )
-        .fromTo(".account-hero-copy",
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.65 },
-            "-=0.7"
-        )
-        .fromTo(".account-card",
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.55, stagger: 0.14 },
-            "-=0.45"
-        );
-    }
+      const name = document.getElementById("regName").value.trim();
+      const emailInput = document.getElementById("regEmail");
+      const email = emailInput.value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const password = regPassword.value;
 
-    // B. 注册密码格式实时检查
-    const regPasswordInput = document.getElementById("regPassword");
-    const passwordRulesList = document.getElementById("passwordRules");
+      // email is already registered: copy it to the login form
+      if (findAccount(email)) {
+        showError(emailInput);
+        document.getElementById("loginEmail").value = email;
+        document.getElementById("loginPassword").focus();
+        showToast("This email is already registered! Please log in on the right.");
+        return;
+      }
 
-    function checkPasswordRules(pwd) {
-        return {
-            length: pwd.length >= 8,
-            upper: /[A-Z]/.test(pwd),
-            number: /[0-9]/.test(pwd)
-        };
-    }
+      // all 3 password rules must be correct
+      const check = checkPassword(password);
+      if (!check.length || !check.upper || !check.number) {
+        showError(regPassword);
+        showToast("Please meet all password requirements first.");
+        return;
+      }
 
-    if (regPasswordInput && passwordRulesList) {
-        regPasswordInput.addEventListener("input", () => {
-            const status = checkPasswordRules(regPasswordInput.value);
-            passwordRulesList.querySelectorAll("li").forEach((item) => {
-                const ruleKey = item.getAttribute("data-rule");
-                const icon = item.querySelector(".rule-icon");
-                if (status[ruleKey]) {
-                    item.classList.add("is-valid");
-                    if (icon) icon.innerHTML = "&#10003;";
-                } else {
-                    item.classList.remove("is-valid");
-                    if (icon) icon.innerHTML = "&#9675;";
-                }
-            });
-        });
-    }
+      saveAccount({ name: name, email: email, phone: phone, password: password });
 
-    // C. 注册表单提交（含已注册账号检测）
-    if (registerForm) {
-        const regEmailInput = registerForm.querySelector('input[type="email"]');
+      // remember the name and email to show on register-success.html
+      sessionStorage.setItem("scarRegisterName", name);
+      sessionStorage.setItem("scarRegisterEmail", email);
 
-        if (regEmailInput) {
-            regEmailInput.addEventListener("input", () => regEmailInput.classList.remove("is-error"));
-        }
+      showToast("Account created! Redirecting...");
+      setTimeout(function () {
+        window.location.href = "register-success.html";
+      }, 600);
+    });
+  }
 
-        registerForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const inputs = registerForm.querySelectorAll("input");
-            const fullName = inputs[0]?.value.trim() || "";
-            const email = regEmailInput?.value.trim() || "";
-            const pwd = regPasswordInput ? regPasswordInput.value : "";
 
-            const accounts = getRegisteredAccounts();
-            if (accounts.some((acc) => acc.email.toLowerCase() === email.toLowerCase())) {
-                triggerInputError(regEmailInput);
+  // ---------- login form ----------
+  const loginForm = document.getElementById("loginForm");
 
-                if (loginForm) {
-                    const loginEmailInput = loginForm.querySelector('input[type="email"]');
-                    const loginPwdInput = loginForm.querySelector('input[type="password"]');
-                    if (loginEmailInput) loginEmailInput.value = email;
-                    if (loginPwdInput) loginPwdInput.focus();
-                }
+  if (loginForm) {
+    loginForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-                showToast("This email is already registered! Please log in on the right.");
-                return;
-            }
+      const emailInput = document.getElementById("loginEmail");
+      const passwordInput = document.getElementById("loginPassword");
+      const account = findAccount(emailInput.value.trim());
 
-            const status = checkPasswordRules(pwd);
-            if (!status.length || !status.upper || !status.number) {
-                triggerInputError(regPasswordInput);
-                showToast("Please meet all password requirements first.");
-                return;
-            }
+      if (account === null) {
+        showError(emailInput);
+        showToast("Account not found! Please create an account first.");
+        return;
+      }
 
-            const finalName = fullName || "SCAR Member";
-            saveRegisteredAccount(finalName, email, pwd);
-            sessionStorage.setItem("scarRegisterName", finalName);
-            sessionStorage.setItem("scarRegisterEmail", email);
+      if (account.password !== passwordInput.value) {
+        passwordInput.value = "";
+        showError(passwordInput);
+        showToast("Wrong password! Please try again.");
+        return;
+      }
 
-            showToast("Account created! Redirecting...");
-            setTimeout(() => {
-                window.location.href = "register-success.html";
-            }, 600);
-        });
-    }
+      // remember the email to show on login-success.html
+      sessionStorage.setItem("scarLoginEmail", account.email);
 
-    // D. 登录表单提交（校验邮箱是否存在 + 密码是否正确）
-    if (loginForm) {
-        const loginEmailInput = loginForm.querySelector('input[type="email"]');
-        const loginPwdInput = loginForm.querySelector('input[type="password"]');
+      showToast("Login successful! Redirecting...");
+      setTimeout(function () {
+        window.location.href = "login-success.html";
+      }, 600);
+    });
+  }
 
-        if (loginEmailInput) {
-            loginEmailInput.addEventListener("input", () => loginEmailInput.classList.remove("is-error"));
-        }
-        if (loginPwdInput) {
-            loginPwdInput.addEventListener("input", () => loginPwdInput.classList.remove("is-error"));
-        }
 
-        loginForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const email = loginEmailInput?.value.trim() || "";
-            const pwd = loginPwdInput ? loginPwdInput.value : "";
+  // ---------- reset password form ----------
+  const resetForm = document.getElementById("resetForm");
 
-            const accounts = getRegisteredAccounts();
-            const matchedAccount = accounts.find(
-                (acc) => acc.email.toLowerCase() === email.toLowerCase()
-            );
+  if (resetForm) {
+    resetForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-            if (!matchedAccount) {
-                triggerInputError(loginEmailInput);
-                showToast("Account not found! Please create an account first.");
-                return;
-            }
+      const emailInput = document.getElementById("resetEmail");
+      const email = emailInput.value.trim();
 
-            if (matchedAccount.password !== pwd) {
-                if (loginPwdInput) loginPwdInput.value = "";
-                triggerInputError(loginPwdInput);
-                showToast("Wrong password! Please try again.");
-                return;
-            }
+      if (findAccount(email) === null) {
+        showError(emailInput);
+        showToast("Email not found! Please check or create an account.");
+        return;
+      }
 
-            sessionStorage.setItem("scarLoginEmail", matchedAccount.email);
-            showToast("Login successful! Redirecting...");
-            setTimeout(() => {
-                window.location.href = "login-success.html";
-            }, 600);
-        });
-    }
+      // no real email is sent, we only show a message
+      emailInput.value = "";
+      showToast("Password reset link has been sent to " + email + "!");
+    });
+  }
 
-    // E. 重置密码表单提交（校验邮箱是否已注册）
-    if (resetForm) {
-        const resetEmailInput = resetForm.querySelector('input[type="email"]');
 
-        if (resetEmailInput) {
-            resetEmailInput.addEventListener("input", () => resetEmailInput.classList.remove("is-error"));
-        }
+  // ---------- login-success.html: show who logged in ----------
+  const userEmail = document.getElementById("userEmail");
+  const loginEmail = sessionStorage.getItem("scarLoginEmail");
 
-        resetForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const email = resetEmailInput?.value.trim() || "";
-            const accounts = getRegisteredAccounts();
-            const exists = accounts.some(
-                (acc) => acc.email.toLowerCase() === email.toLowerCase()
-            );
+  if (userEmail && loginEmail) {
+    userEmail.textContent = loginEmail;
+  }
 
-            if (!exists) {
-                triggerInputError(resetEmailInput);
-                showToast("Email not found! Please check or create an account.");
-                return;
-            }
 
-            if (resetEmailInput) resetEmailInput.value = "";
-            showToast(`Password reset link has been sent to ${email}!`);
-        });
-    }
+  // ---------- register-success.html: show the new member ----------
+  const newUser = document.getElementById("newUser");
+  const savedName = sessionStorage.getItem("scarRegisterName");
+  const savedEmail = sessionStorage.getItem("scarRegisterEmail");
 
-    // F. login-success.html 专属
-    const emailEl = document.getElementById("loggedInEmail");
-    if (emailEl) {
-        const savedEmail = sessionStorage.getItem("scarLoginEmail");
-        if (savedEmail) {
-            emailEl.textContent = savedEmail;
-        }
-    }
+  if (newUser && savedName) {
+    newUser.textContent = savedName + " (" + savedEmail + ")";
+  }
 
-    // G. register-success.html 专属
-    const infoEl = document.getElementById("registeredUserInfo");
-    if (infoEl) {
-        const savedName = sessionStorage.getItem("scarRegisterName");
-        const savedEmail = sessionStorage.getItem("scarRegisterEmail");
 
-        if (savedName && savedEmail) {
-            infoEl.textContent = `${savedName} (${savedEmail})`;
-        } else if (savedName) {
-            infoEl.textContent = savedName;
-        } else if (savedEmail) {
-            infoEl.textContent = savedEmail;
-        }
-    }
+  // ---------- success pages: box fades in ----------
+  if (document.querySelector(".success-box") && hasGsap) {
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-    // H. 成功页共用入场动画（适配 .success-card）
-    if (document.querySelector(".success-card") && hasGsap) {
-        const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-        tl.fromTo(".success-card",
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.65 }
-        )
-        .fromTo(".status-badge",
-            { scale: 0.5, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.45 },
-            "-=0.35"
-        );
-    }
+    tl.from(".success-box", { opacity: 0, y: 24, duration: 0.65 })
+      .from(".tick", { opacity: 0, scale: 0.5, duration: 0.45 }, "-=0.35");
+  }
+
 });

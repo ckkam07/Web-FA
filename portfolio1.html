@@ -3,125 +3,119 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio | Lee Jun Lin</title>
+  <title>Lee Jun Lin | CV</title>
   <link rel="stylesheet" href="portfolio1.css">
   <script src="portfolio1.js" defer></script>
 </head>
 <body>
-  <!-- 新增：右上角下载 PDF 按钮 -->
-  <div class="page-actions">
-    <button type="button" class="print-btn" id="downloadPdfBtn">Download CV (PDF)</button>
+
+  <!-- button to print the CV or save it as PDF -->
+  <div class="btn-bar">
+    <button type="button" id="printBtn">Print / Save as PDF</button>
   </div>
 
-  <article class="resume-sheet">
-    <header class="resume-header">
-      <div class="header-left">
-        <div class="avatar-wrap">
-          <img src="IMG_1985.JPG" alt="Profile portrait" class="avatar-img">
-        </div>
-        <h1 class="candidate-name">Lee Jun Lin</h1>
+  <!-- the CV page -->
+  <div class="cv">
+    <!-- top part: photo, name, intro and contact -->
+    <header>
+      <div class="top-left">
+        <img src="IMG_1985.JPG" alt="Lee Jun Lin" class="photo">
+        <h1>Lee Jun Lin</h1>
       </div>
 
-      <div class="header-right">
-        <p class="candidate-headline">Computer Science Student | Aspiring Front-End Developer</p>
-        <p class="candidate-summary">
-          Computer Science student with hands-on experience in front-end development through academic and group projects. Skilled in HTML, CSS, and JavaScript, with experience building responsive websites, implementing form validation, and using Git and GitHub for team collaboration. Also familiar with Python and Java.
+      <div class="top-right">
+        <p class="title">Computer Science Student | Front-End Developer</p>
+        <p class="about">
+          First-year Computer Science student at Sunway University. In group projects I built the
+          login, registration and password reset pages for a car dealer website, and a Python
+          playlist manager. I work mainly with HTML, CSS and JavaScript, use Git and GitHub with
+          my team, and also know some Python and Java.
         </p>
-
-        <div class="contact-row">
-          <span class="contact-item">Subang Jaya, Selangor</span>
-          <span class="contact-item">+60 16-267-0517</span>
-          <a href="mailto:25074048@imail.sunway.edu.my" class="contact-item">25074048@imail.sunway.edu.my</a>
+        <div class="contact">
+          <span>Subang Jaya, Selangor</span>
+          <span>+60 16-267-0517</span>
+          <a href="mailto:25074048@imail.sunway.edu.my">25074048@imail.sunway.edu.my</a>
         </div>
       </div>
     </header>
 
-    <main class="resume-body">
-      <section class="resume-section">
-        <h2 class="section-heading">Skills</h2>
-        <div class="skills-two-col">
-          <div class="skill-col">
-            <h3 class="sub-heading">Technical Skills</h3>
-            <ul class="bullet-list">
-              <li>HTML5 &amp; Semantic Markup</li>
-              <li>CSS3 (Flexbox, Grid, Media Queries)</li>
-              <li>JavaScript (DOM, Validation, localStorage)</li>
-              <li>Python / Java</li>
-              <li>Git &amp; GitHub</li>
+    <main>
+      <!-- Skills section -->
+      <section>
+        <h2>Skills</h2>
+        <!-- two columns: technical and soft skills -->
+        <div class="skills">
+          <div>
+            <h3>Technical</h3>
+            <ul>
+              <li>HTML5 (semantic tags, forms)</li>
+              <li>CSS3 (Flexbox, Grid, media queries)</li>
+              <li>JavaScript (DOM, form validation, localStorage)</li>
+              <li>Python, Java</li>
+              <li>Git and GitHub</li>
             </ul>
           </div>
-
-          <div class="skill-col">
-            <h3 class="sub-heading">Soft Skills</h3>
-            <ul class="bullet-list">
-              <li>Time management</li>
-              <li>Attention to detail</li>
-              <li>Willingness to learn</li>
+          <div>
+            <h3>Soft Skills</h3>
+            <ul>
+              <li>Teamwork in group projects</li>
               <li>Problem solving</li>
-              <li>Teamwork</li>
+              <li>Time management</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="resume-section">
-        <h2 class="section-heading">Projects &amp; Experience</h2>
-
-        <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <h3 class="item-title">SCAR — Premium Reconditioned Cars Website</h3>
-            <p class="item-meta">Group Project &bull; 2026</p>
-            <ul class="bullet-list">
-              <li>Developed member login, registration, and password reset pages with separated HTML, CSS, and JS files</li>
-              <li>Built responsive navigation and cross-device media queries for desktop and mobile views</li>
+      <!-- Projects section -->
+      <section>
+        <h2>Projects</h2>
+        <div class="projects">
+          <div class="project">
+            <!-- the dot on the left line -->
+            <span class="dot"></span>
+            <h3>SCAR: Reconditioned Car Dealer Website</h3>
+            <p class="date">Group project, 2026</p>
+            <ul>
+              <li>Built the member login, registration and password reset pages, with HTML, CSS and JS in separate files</li>
+              <li>Wrote the navigation bar and media queries so the site works on desktop and mobile</li>
             </ul>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <h3 class="item-title">MOODIFY – Music Playlist Manager</h3>
-            <p class="item-meta">Group Project &bull; 2026</p>
-            <ul class="bullet-list">
-              <li>Developed a menu-driven music playlist management application using Python</li>
-              <li>Implemented features to add and remove songs and manage playlist information</li>
-              <li>Used text-file handling to store and manage song and listening records</li>
-              <li>Worked with team members to develop and test the application</li>
+          <div class="project">
+            <span class="dot"></span>
+            <h3>MOODIFY: Music Playlist Manager</h3>
+            <p class="date">Group project, 2026</p>
+            <ul>
+              <li>Menu-driven Python program for managing music playlists</li>
+              <li>Users can add and remove songs and edit playlist details</li>
+              <li>Song and listening records are saved in text files</li>
+              <li>Tested the program together with my teammates</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section class="resume-section">
-        <h2 class="section-heading">Education</h2>
-
-        <div class="edu-block">
-          <h3 class="item-title">Sunway University &bull; 2026 – Present</h3>
-          <ul class="bullet-list">
+      <!-- Education section -->
+      <section>
+        <h2>Education</h2>
+        <div class="school">
+          <h3>Sunway University, 2026 to present</h3>
+          <ul>
             <li>Bachelor of Computer Science (Hons)</li>
-            <li>Relevant coursework: Web Development, Computer Mathematics, Programming Principles, Computer Organisation</li>
+            <li>Courses: Web Development, Computer Mathematics, Programming Principles, Computer Organisation</li>
           </ul>
         </div>
 
-        <div class="edu-block">
-          <h3 class="item-title">Sunway College &bull; 2025 – 2026</h3>
-          <ul class="bullet-list">
-            <li>Result / CGPA: 3.5</li>
-            <li>Awards and honors
-              <ul class="nested-list">
-                <li>Academic Achievement and Continuous Learning</li>
-              </ul>
-            </li>
-            <li>Extra-curricular activities
-              <ul class="nested-list">
-                <li>Participated in collaborative programming and website development projects</li>
-                <li>Engaged in independent learning to improve technical and problem-solving skills</li>
-              </ul>
-            </li>
+        <div class="school">
+          <h3>Sunway College, 2025 to 2026</h3>
+          <ul>
+            <li>CGPA: 3.5</li>
+            <li>Award: Academic Achievement and Continuous Learning</li>
           </ul>
         </div>
       </section>
     </main>
-  </article>
+  </div>
+
 </body>
 </html>
