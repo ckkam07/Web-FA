@@ -1,210 +1,211 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const STORAGE_KEY = "scar_buyer_reviews_v1";
-    const MAX_CHARS = 250;
+// about.js
+// Customer reviews on about.html: show the reviews, the average rating,
+// the star picker, the character counter, and the form to add a review.
+// New reviews are saved in localStorage so they stay after refreshing.
 
-    const defaultReviews = [
-        {
-            name: "Daniel Tan",
-            car: "Purchased 2025 Porsche 911 GT3 Coupe",
-            rating: 5,
-            comment: "The Japan auction sheet transparency gave me complete confidence. The 2025 Porsche 911 GT3 was delivered exactly as graded with zero hidden costs."
-        },
-        {
-            name: "Ahmad Faris",
-            car: "Purchased 2022 BMW M4 Competition",
-            rating: 5,
-            comment: "Seamless service from port customs clearance to doorstep delivery. The sourcing team gave weekly updates throughout shipment. Highly recommended!"
-        },
-        {
-            name: "Jason Lim",
-            car: "Purchased 2025 Cadillac 2.0 CT5",
-            rating: 5,
-            comment: "SCAR handled the entire JPJ registration and PUSPAKOM check with total transparency. The car arrived in pristine condition. Truly premium service!"
-        }
-    ];
+document.addEventListener("DOMContentLoaded", function () {
 
-    const reviewsGrid = document.getElementById("reviewsGrid");
-    const averageRatingText = document.getElementById("averageRatingText");
-    const reviewCountText = document.getElementById("reviewCountText");
+  const maxChars = 250;
 
-    const reviewForm = document.getElementById("reviewForm");
-    const nameInput = document.getElementById("reviewerName");
-    const carInput = document.getElementById("purchasedCar");
-    const ratingInput = document.getElementById("reviewRating");
-    const commentInput = document.getElementById("reviewComment");
-    const charCountDisplay = document.getElementById("charCountDisplay");
-    const feedbackEl = document.getElementById("reviewFormFeedback");
-    const starButtons = document.querySelectorAll("#starRatingInput .star-btn");
-    const selectedRatingLabel = document.getElementById("selectedRatingLabel");
-
-    function loadReviews() {
-        try {
-            const saved = localStorage.getItem(STORAGE_KEY);
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    return parsed;
-                }
-            }
-        } catch (err) {
-            console.warn("Unable to read saved reviews:", err);
-        }
-        return [...defaultReviews];
+  // reviews that are shown the first time (before anyone adds one)
+  const startReviews = [
+    {
+      name: "Daniel Tan",
+      car: "Purchased 2025 Porsche 911 GT3 Coupe",
+      rating: 5,
+      comment: "The Japan auction sheet transparency gave me complete confidence. The 2025 Porsche 911 GT3 was delivered exactly as graded with zero hidden costs."
+    },
+    {
+      name: "Ahmad Faris",
+      car: "Purchased 2022 BMW M4 Competition",
+      rating: 5,
+      comment: "Seamless service from port customs clearance to doorstep delivery. The sourcing team gave weekly updates throughout shipment. Highly recommended!"
+    },
+    {
+      name: "Jason Lim",
+      car: "Purchased 2025 Cadillac 2.0 CT5",
+      rating: 5,
+      comment: "SCAR handled the entire JPJ registration and PUSPAKOM check with total transparency. The car arrived in pristine condition. Truly premium service!"
     }
+  ];
 
-    function saveReviews(reviews) {
-        try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews));
-        } catch (err) {
-            console.warn("Unable to save reviews:", err);
-        }
+
+  // ---------- get the elements from the page ----------
+  const reviewList = document.getElementById("reviewList");
+  const averageText = document.getElementById("averageText");
+  const countText = document.getElementById("countText");
+  const form = document.getElementById("reviewForm");
+  const nameInput = document.getElementById("reviewName");
+  const carInput = document.getElementById("reviewCar");
+  const textInput = document.getElementById("reviewText");
+  const charCount = document.getElementById("charCount");
+  const message = document.getElementById("formMessage");
+  const starButtons = document.querySelectorAll(".star-btn");
+  const starText = document.getElementById("starText");
+
+  let rating = 5; // the star rating chosen in the form
+
+
+  // ---------- small helper functions ----------
+
+  // "Daniel Tan" -> "DT", "Daniel" -> "DA"
+  function getInitials(name) {
+    const words = name.trim().split(" ");
+    if (words.length === 1) {
+      return words[0].slice(0, 2).toUpperCase();
     }
+    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+  }
 
-    function getInitials(name) {
-        const parts = name.trim().split(/\s+/);
-        if (parts.length === 1) {
-            return parts[0].slice(0, 2).toUpperCase();
-        }
-        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  // change < and > so that if someone types HTML code in a review,
+  // it is shown as text and does not change the page
+  function safeText(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  // 4 -> four gold stars and one grey star
+  function makeStars(number) {
+    let html = "";
+    for (let i = 1; i <= 5; i++) {
+      if (i <= number) {
+        html += "&#9733;";
+      } else {
+        html += '<span class="grey-star">&#9733;</span>';
+      }
     }
+    return html;
+  }
 
-    function escapeHTML(str) {
-        const div = document.createElement("div");
-        div.textContent = str;
-        return div.innerHTML;
-    }
 
-    function buildStarsHTML(rating) {
-        let html = "";
-        for (let i = 1; i <= 5; i++) {
-            if (i <= rating) {
-                html += "&#9733;";
-            } else {
-                html += '<span class="star-empty">&#9733;</span>';
-            }
-        }
-        return html;
-    }
+  // ---------- show all the reviews ----------
+  function showReviews(reviews) {
+    let html = "";
+    let total = 0;
 
-    function renderReviews(reviews) {
-        if (!reviewsGrid) return;
+    reviews.forEach(function (review) {
+      total += review.rating;
 
-        reviewsGrid.innerHTML = reviews.map((item) => {
-            const safeName = escapeHTML(item.name);
-            const safeCar = escapeHTML(item.car || "Verified SCAR Member");
-            const safeComment = escapeHTML(item.comment);
-            const initials = escapeHTML(getInitials(item.name));
-
-            return `
-                <article class="content-card review-card">
-                    <div>
-                        <div class="review-stars" aria-label="${item.rating} out of 5 stars">${buildStarsHTML(item.rating)}</div>
-                        <span class="review-tag">Verified Purchase</span>
-                        <p class="review-quote">&ldquo;${safeComment}&rdquo;</p>
-                    </div>
-                    <div class="review-author">
-                        <div class="author-avatar" aria-hidden="true">${initials}</div>
-                        <div class="author-info">
-                            <strong class="author-name">${safeName}</strong>
-                            <span class="author-car">${safeCar}</span>
-                            <span class="verified-pill">&#10003; Verified Sourced</span>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }).join("");
-
-        const total = reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0);
-        const avg = (total / reviews.length).toFixed(1);
-
-        if (averageRatingText) {
-            averageRatingText.textContent = `${avg} out of 5`;
-        }
-        if (reviewCountText) {
-            reviewCountText.textContent = `Based on ${reviews.length} verified review${reviews.length > 1 ? "s" : ""}`;
-        }
-    }
-
-    function updateStarSelection(value) {
-        const numericVal = Number(value);
-        ratingInput.value = numericVal;
-        if (selectedRatingLabel) {
-            selectedRatingLabel.textContent = `${numericVal} / 5`;
-        }
-        starButtons.forEach((btn) => {
-            const btnVal = Number(btn.dataset.value);
-            btn.classList.toggle("active", btnVal <= numericVal);
-        });
-    }
-
-    function updateCharCounter() {
-        const len = commentInput.value.length;
-        charCountDisplay.textContent = `${len} / ${MAX_CHARS} characters`;
-        charCountDisplay.classList.remove("is-near-limit", "is-at-limit");
-
-        if (len >= MAX_CHARS) {
-            charCountDisplay.classList.add("is-at-limit");
-        } else if (len >= MAX_CHARS - 40) {
-            charCountDisplay.classList.add("is-near-limit");
-        }
-    }
-
-    starButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            updateStarSelection(btn.dataset.value);
-        });
+      html +=
+        '<div class="card review">' +
+          '<div>' +
+            '<div class="stars">' + makeStars(review.rating) + '</div>' +
+            '<span class="bought-tag">Verified Purchase</span>' +
+            '<p class="quote">&ldquo;' + safeText(review.comment) + '&rdquo;</p>' +
+          '</div>' +
+          '<div class="reviewer">' +
+            '<div class="initials">' + safeText(getInitials(review.name)) + '</div>' +
+            '<div class="reviewer-info">' +
+              '<strong class="reviewer-name">' + safeText(review.name) + '</strong>' +
+              '<span class="reviewer-car">' + safeText(review.car) + '</span>' +
+              '<span class="verified">&#10003; Verified Sourced</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
     });
 
-    if (commentInput) {
-        commentInput.addEventListener("input", updateCharCounter);
-        updateCharCounter();
+    reviewList.innerHTML = html;
+
+    // average rating with 1 decimal place, e.g. 4.7
+    const average = (total / reviews.length).toFixed(1);
+    averageText.textContent = average + " out of 5";
+
+    // "review" or "reviews"
+    if (reviews.length === 1) {
+      countText.textContent = "Based on 1 verified review";
+    } else {
+      countText.textContent = "Based on " + reviews.length + " verified reviews";
+    }
+  }
+
+
+  // ---------- star picker ----------
+  function setRating(number) {
+    rating = number;
+    starText.textContent = number + " / 5";
+
+    // gold for the clicked star and all stars before it
+    starButtons.forEach(function (button) {
+      if (Number(button.dataset.value) <= number) {
+        button.classList.add("on");
+      } else {
+        button.classList.remove("on");
+      }
+    });
+  }
+
+  starButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setRating(Number(button.dataset.value));
+    });
+  });
+
+
+  // ---------- character counter ----------
+  function updateCount() {
+    const length = textInput.value.length;
+    charCount.textContent = length + " / " + maxChars + " characters";
+
+    charCount.classList.remove("near-limit", "full");
+    if (length >= maxChars) {
+      charCount.classList.add("full");
+    } else if (length >= maxChars - 40) {
+      charCount.classList.add("near-limit"); // last 40 characters
+    }
+  }
+
+  textInput.addEventListener("input", updateCount);
+
+
+  // ---------- load the reviews ----------
+  // use the saved reviews if there are any, if not use the start reviews
+  let reviews = JSON.parse(localStorage.getItem("scarReviews")) || startReviews;
+  showReviews(reviews);
+
+
+  // ---------- submit a new review ----------
+  form.addEventListener("submit", function (e) {
+    e.preventDefault(); // stop the page from reloading
+
+    const name = nameInput.value.trim();
+    const car = carInput.value.trim();
+    const comment = textInput.value.trim();
+
+    message.textContent = "";
+    message.className = "message";
+
+    // check the form
+    if (name === "") {
+      message.textContent = "Please enter your name.";
+      message.classList.add("error");
+      nameInput.focus();
+      return;
     }
 
-    let reviews = loadReviews();
-    renderReviews(reviews);
-
-    if (reviewForm) {
-        reviewForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            feedbackEl.textContent = "";
-            feedbackEl.className = "form-feedback";
-
-            const name = nameInput.value.trim();
-            const carRaw = carInput.value.trim();
-            const rating = Number(ratingInput.value) || 5;
-            const comment = commentInput.value.trim();
-
-            if (!name) {
-                feedbackEl.textContent = "Please enter your name.";
-                feedbackEl.classList.add("is-error");
-                nameInput.focus();
-                return;
-            }
-
-            if (comment.length < 10) {
-                feedbackEl.textContent = "Please write at least 10 characters for your review.";
-                feedbackEl.classList.add("is-error");
-                commentInput.focus();
-                return;
-            }
-
-            const newReview = {
-                name,
-                car: carRaw ? `Purchased ${carRaw}` : "Verified SCAR Buyer",
-                rating,
-                comment
-            };
-
-            reviews.unshift(newReview);
-            saveReviews(reviews);
-            renderReviews(reviews);
-
-            reviewForm.reset();
-            updateStarSelection(5);
-            updateCharCounter();
-
-            feedbackEl.textContent = "Thank you! Your review has been published.";
-            feedbackEl.classList.add("is-success");
-        });
+    if (comment.length < 10) {
+      message.textContent = "Please write at least 10 characters for your review.";
+      message.classList.add("error");
+      textInput.focus();
+      return;
     }
+
+    // car model is optional
+    let carText = "Verified SCAR Buyer";
+    if (car !== "") {
+      carText = "Purchased " + car;
+    }
+
+    // add the new review to the front of the list and save it
+    reviews.unshift({ name: name, car: carText, rating: rating, comment: comment });
+    localStorage.setItem("scarReviews", JSON.stringify(reviews));
+    showReviews(reviews);
+
+    // clear the form
+    form.reset();
+    setRating(5);
+    updateCount();
+
+    message.textContent = "Thank you! Your review has been published.";
+    message.classList.add("success");
+  });
+
 });

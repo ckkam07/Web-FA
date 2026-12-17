@@ -1,563 +1,399 @@
-:root {
-  --about-bg: #111317;
-  --about-surface: #181b20;
-  --about-border: rgba(255, 255, 255, 0.12);
-  --about-text: #f3f4f6;
-  --about-muted: #9ca3af;
-  --about-red: #e11d2e;
-  --about-red-hover: #be123c;
+/* =====================================
+   About Us page (about.css)
+   Header and footer styles are in style.css,
+   colours (--scar-...) also come from style.css
+   ===================================== */
 
-  /* 兼容全站/主题变量，确保暗色与 Light Mode 都能正常取值 */
-  --scar-bg: var(--about-bg);
-  --scar-surface: var(--about-surface);
-  --scar-border: var(--about-border);
-  --scar-text: var(--about-text);
-  --scar-muted: var(--about-muted);
-  --scar-red: #ED343B;
-  --scar-red-hover: #c9252c;
-}
+/* every rule starts with .about-page (the class on <body>)
+   so these styles only change this page */
 
-[data-theme="light"] {
-  --about-bg: #f8fafc;
-  --about-surface: #ffffff;
-  --about-border: rgba(15, 23, 42, 0.12);
-  --about-text: #0f172a;
-  --about-muted: #475569;
-
-  --scar-bg: var(--about-bg);
-  --scar-surface: var(--about-surface);
-  --scar-border: var(--about-border);
-  --scar-text: var(--about-text);
-  --scar-muted: var(--about-muted);
-  --scar-red: #d9262e;
-  --scar-red-hover: #b91c1c;
-}
-
-main.page-container,
-main.page-container * {
+.about-page main {
   box-sizing: border-box;
-}
-
-main.page-container {
-  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
   padding: 40px 60px 70px;
 }
 
-.section-block {
-  margin-bottom: 3.5rem;
+/* space under each part of the page */
+.about-page .part {
+  margin-bottom: 56px;
 }
 
-.page-intro {
-  max-width: 640px;
-}
-
-.section-eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #ff6b78;
-  background: rgba(237, 52, 59, 0.16);
-  border: 1px solid rgba(237, 52, 59, 0.38);
-  padding: 0.25rem 0.7rem;
-  border-radius: 999px;
-  margin-bottom: 0.75rem;
-}
-
-[data-theme="light"] .section-eyebrow {
-  color: var(--scar-red);
-  background: rgba(217, 38, 46, 0.1);
-}
-
-.section-lead {
-  color: var(--scar-muted);
-  line-height: 1.65;
-  margin-top: 0.65rem;
-}
-
-.about-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 16px;
-  border: 1px solid var(--scar-border);
-  background: radial-gradient(circle at 78% 45%, rgba(237, 52, 59, 0.24), transparent 55%),
-              linear-gradient(135deg, #171a20 0%, #0d0f12 100%);
-  padding: 3.25rem 2.75rem;
-  margin-bottom: 1.75rem;
-}
-
-[data-theme="light"] .about-hero {
-  background: radial-gradient(circle at 78% 45%, rgba(217, 38, 46, 0.12), transparent 55%),
-              linear-gradient(135deg, #ffffff 0%, #eef2f7 100%);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-}
-
-.about-hero-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.about-hero-img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 56%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.38;
-  mask-image: linear-gradient(to right, transparent 0%, #000000 45%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 45%);
-}
-
-[data-theme="light"] .about-hero-img {
-  opacity: 0.28;
-}
-
-.about-hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-.about-hero-content h1 {
-  margin: 0;
-  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
-  line-height: 1.18;
+.about-page .title {
+  margin: 0 0 20px;
+  font-size: 24px;
   color: var(--scar-text);
 }
 
-.about-hero-actions,
-.about-cta-actions {
+/* red "/" in front of some titles */
+.about-page .slash {
+  margin-right: 6px;
+  color: var(--scar-red);
+}
+
+
+/* ---------- buttons ---------- */
+.about-page .buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-top: 1.5rem;
+  gap: 14px;
+  margin-top: 24px;
 }
 
-.btn-about-primary,
-.btn-about-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.35rem;
+.about-page .red-btn,
+.about-page .outline-btn {
+  display: inline-block;
+  padding: 11px 22px;
   border-radius: 8px;
-  text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 14px;
   font-weight: 700;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
-.btn-about-primary {
-  background-color: var(--scar-red);
-  color: #ffffff;
-}
-
-.btn-about-primary:hover,
-.btn-about-primary:focus-visible {
-  background-color: var(--scar-red-hover);
+/* buttons move up a little on hover */
+.about-page .red-btn:hover,
+.about-page .outline-btn:hover {
   transform: translateY(-2px);
 }
 
-.btn-about-secondary {
+.about-page .red-btn {
+  background-color: var(--scar-red);
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.about-page .red-btn:hover {
+  background-color: var(--scar-red-hover);
+}
+
+/* see-through button with a thin border */
+.about-page .outline-btn {
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: var(--scar-text);
 }
 
-[data-theme="light"] .btn-about-secondary {
-  background-color: #ffffff;
-  border-color: #CBD5E1;
-  color: #111827;
-}
-
-.btn-about-secondary:hover,
-.btn-about-secondary:focus-visible {
+.about-page .outline-btn:hover {
   background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.35);
-  transform: translateY(-2px);
 }
 
-[data-theme="light"] .btn-about-secondary:hover,
-[data-theme="light"] .btn-about-secondary:focus-visible {
-  background-color: #F1F5F9;
-  border-color: var(--scar-red);
-}
 
-.content-card,
-.stat-box {
-  background: var(--scar-surface);
+/* ---------- 1. top banner ---------- */
+.about-page .top-banner {
+  position: relative; /* so the picture can sit behind the text */
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 52px 44px;
+  background: radial-gradient(circle at 78% 45%, rgba(237, 52, 59, 0.24), transparent 55%),
+              linear-gradient(135deg, #171a20, #0d0f12);
   border: 1px solid var(--scar-border);
-  border-radius: 12px;
-  padding: 1.5rem;
+  border-radius: 16px;
 }
 
-[data-theme="light"] .content-card {
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+/* picture on the right half, faded on the left side */
+.about-page .banner-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.38;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 45%);
+  mask-image: linear-gradient(to right, transparent 0%, black 45%);
 }
 
-.content-card h2,
-.content-card h3 {
-  margin-top: 0;
-  margin-bottom: 0.65rem;
+.about-page .banner-text {
+  position: relative; /* stays on top of the picture */
+  max-width: 640px;
+}
+
+/* small red rounded label */
+.about-page .small-tag {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 11px;
+  background-color: rgba(237, 52, 59, 0.16);
+  border: 1px solid rgba(237, 52, 59, 0.38);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ff6b78;
+}
+
+.about-page .top-banner h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.2;
   color: var(--scar-text);
 }
 
-.content-card p {
-  margin: 0;
-  line-height: 1.65;
+.about-page .intro {
+  margin-top: 10px;
+  line-height: 1.6;
   color: var(--scar-muted);
 }
 
-.kpi-strip {
+
+/* ---------- 2. numbers ---------- */
+/* three boxes in one row */
+.about-page .numbers {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: var(--scar-surface);
+  margin-bottom: 56px;
+  overflow: hidden;
+  background-color: var(--scar-surface);
   border: 1px solid var(--scar-border);
   border-radius: 12px;
-  margin-bottom: 3.5rem;
-  overflow: hidden;
 }
 
-[data-theme="light"] .kpi-strip {
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-}
-
-.kpi-strip .stat-box {
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  text-align: center;
-  padding: 1.6rem 1.25rem;
+.about-page .number-box {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 4px;
+  padding: 26px 20px;
+  text-align: center;
 }
 
-.kpi-strip .stat-box + .stat-box {
+/* line between the boxes (not before the first one) */
+.about-page .number-box + .number-box {
   border-left: 1px solid var(--scar-border);
 }
 
-.stat-number {
-  font-size: 1.9rem;
+.about-page .big-number {
+  font-size: 30px;
   font-weight: 800;
   color: var(--scar-red);
-  line-height: 1.15;
 }
 
-.stat-label {
-  font-size: 0.92rem;
+.about-page .number-title {
+  font-size: 15px;
   font-weight: 700;
   color: var(--scar-text);
 }
 
-.stat-sub {
-  font-size: 0.8rem;
+.about-page .number-text {
+  font-size: 13px;
   color: var(--scar-muted);
 }
 
-.section-title {
-  margin: 0 0 1.25rem;
-  font-size: 1.45rem;
-  color: var(--scar-text);
-}
 
-.heading-slash {
-  color: var(--scar-red);
-  margin-right: 0.35rem;
-}
-
-.about-history {
+/* ---------- 3. history ---------- */
+/* text on the left (a bit wider), photo on the right */
+.about-page .history {
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  gap: 2rem;
+  gap: 32px;
   align-items: center;
 }
 
-.history-content h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.45rem;
+.about-page .history h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
   color: var(--scar-text);
 }
 
-.history-content p {
+.about-page .history-text p {
+  margin: 0 0 14px;
   line-height: 1.7;
-  margin: 0 0 0.9rem;
   color: var(--scar-muted);
 }
 
-.history-content p:last-child {
-  margin-bottom: 0;
-}
-
-.history-media {
-  border-radius: 12px;
+.about-page .history-img {
   overflow: hidden;
   border: 1px solid var(--scar-border);
-  background: var(--scar-surface);
+  border-radius: 12px;
 }
 
-.history-photo {
+.about-page .history-img img {
   display: block;
   width: 100%;
   height: 270px;
   object-fit: cover;
-  object-position: center 55%;
 }
 
-.two-col-grid {
+
+/* ---------- cards (vision, mission, reasons, reviews, form) ---------- */
+.about-page .card {
+  box-sizing: border-box;
+  padding: 24px;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border);
+  border-radius: 12px;
+}
+
+.about-page .card h2,
+.about-page .card h3 {
+  margin: 0 0 10px;
+  color: var(--scar-text);
+}
+
+.about-page .card p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--scar-muted);
+}
+
+
+/* ---------- 4. vision and mission ---------- */
+.about-page .two-boxes {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
-.vm-card {
+/* red line on top of the card */
+.about-page .top-line {
   border-top: 2px solid var(--scar-red);
 }
 
-.vm-eyebrow {
-  font-size: 0.75rem;
+/* "01 / OUR VISION" */
+.about-page .card .card-tag {
+  margin-bottom: 8px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--scar-muted);
-  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
 }
 
-.vm-num {
+.about-page .num {
   color: var(--scar-red);
 }
 
-.three-col-grid {
+
+/* ---------- 5. why choose us ---------- */
+.about-page .three-boxes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 24px;
 }
 
-.why-card {
-  transition: transform 0.2s ease, border-color 0.2s ease;
+.about-page .reason {
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-.why-card:hover {
+/* card moves up and gets a red border on hover */
+.about-page .reason:hover {
   transform: translateY(-3px);
   border-color: rgba(237, 52, 59, 0.45);
 }
 
-.step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+/* red square with the number */
+.about-page .step-num {
+  display: inline-block;
   width: 30px;
   height: 30px;
-  border-radius: 7px;
+  margin-bottom: 14px;
   background-color: var(--scar-red);
-  color: #ffffff;
-  font-size: 0.78rem;
+  border-radius: 7px;
+  font-size: 12px;
   font-weight: 800;
-  margin-bottom: 0.9rem;
-}
-
-.about-cta {
-  position: relative;
-  overflow: hidden;
+  line-height: 30px;
   text-align: center;
-  padding: 2.75rem 1.75rem;
-  border-radius: 14px;
-  border: 1px solid var(--scar-border);
-  background: radial-gradient(circle at 50% 100%, rgba(237, 52, 59, 0.25), transparent 70%),
-              #12141a;
+  color: white;
 }
 
-[data-theme="light"] .about-cta {
-  background: radial-gradient(circle at 50% 100%, rgba(217, 38, 46, 0.12), transparent 70%),
-              #ffffff;
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
-}
 
-.about-cta-backdrop {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.about-cta-img {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 52%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 28% 45%;
-  opacity: 0.65;
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
-}
-
-[data-theme="light"] .about-cta-img {
-  opacity: 0.22;
-}
-
-.about-cta-content {
-  position: relative;
-  z-index: 1;
-}
-
-.about-cta h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.5rem;
-  color: var(--scar-text);
-}
-
-.about-cta p {
-  margin: 0 auto;
-  max-width: 540px;
-  color: var(--scar-muted);
-  line-height: 1.6;
-}
-
-.about-cta-actions {
-  justify-content: center;
-}
-
-@media (max-width: 900px) {
-  .about-hero-img {
-    width: 100%;
-    opacity: 0.22;
-    mask-image: none;
-    -webkit-mask-image: none;
-  }
-
-  .kpi-strip,
-  .about-history,
-  .three-col-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .kpi-strip .stat-box + .stat-box {
-    border-left: 0;
-    border-top: 1px solid var(--scar-border);
-  }
-}
-
-@media (max-width: 768px) {
-  main.page-container {
-    padding: 28px 20px 50px;
-  }
-
-  .about-hero {
-    padding: 2.25rem 1.5rem;
-  }
-}
-
-@media (max-width: 600px) {
-  .two-col-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ================= Customer Testimonials 买家评价与表单 ================= */
-.reviews-header {
+/* ---------- 6. reviews ---------- */
+/* title on the left, average rating on the right */
+.about-page .reviews-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
   margin-bottom: 24px;
-  flex-wrap: wrap;
 }
 
-.reviews-eyebrow {
+.about-page .reviews-top .title {
+  margin-bottom: 6px;
+}
+
+.about-page .reviews-tag {
   display: block;
-  color: var(--scar-red);
+  margin-bottom: 6px;
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
+  letter-spacing: 2px;
+  color: var(--scar-red);
 }
 
-.reviews-title-group .section-title {
-  margin-bottom: 6px;
-}
-
-.reviews-subtitle {
-  color: var(--scar-muted);
+.about-page .reviews-sub {
+  margin: 0;
   font-size: 14px;
   font-style: italic;
-  margin: 0;
+  color: var(--scar-muted);
 }
 
-.rating-summary-box {
+.about-page .rating-box {
+  padding: 12px 18px;
   background-color: var(--scar-surface);
   border: 1px solid var(--scar-border);
   border-radius: 10px;
-  padding: 12px 18px;
   text-align: right;
 }
 
-.rating-score {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 6px;
-  color: var(--scar-text);
+.about-page .rating-avg {
+  margin: 0 0 2px;
   font-size: 15px;
-  margin-bottom: 2px;
+  color: var(--scar-text);
 }
 
-.rating-star {
-  color: #E8B45B;
+.about-page .star {
+  margin-right: 6px;
   font-size: 17px;
+  color: #e8b45b;
 }
 
-.rating-count {
-  display: block;
-  color: var(--scar-muted);
+.about-page .rating-count {
   font-size: 12px;
+  color: var(--scar-muted);
 }
 
-.review-card {
+/* one review card: text on top, name at the bottom */
+.about-page .review {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: transform 0.25s ease, border-color 0.25s ease;
-  word-break: break-word;
+  word-break: break-word; /* long words go to the next line */
+  transition: transform 0.25s, border-color 0.25s;
 }
 
-.review-card:hover {
+.about-page .review:hover {
   transform: translateY(-3px);
   border-color: rgba(232, 180, 91, 0.45);
 }
 
-.review-stars {
-  color: #E8B45B;
+.about-page .stars {
+  margin-bottom: 8px;
   font-size: 16px;
   letter-spacing: 3px;
-  margin-bottom: 8px;
+  color: #e8b45b;
 }
 
-.review-stars .star-empty {
+/* stars that are not part of the rating */
+.about-page .grey-star {
   color: #4b5563;
 }
 
-.review-tag {
+.about-page .bought-tag {
   display: inline-block;
-  color: #d97706;
-  font-size: 12.5px;
-  font-weight: 700;
   margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #d97706;
 }
 
-.review-quote {
+.about-page .card .quote {
+  margin-bottom: 20px;
+  font-size: 14px;
   color: var(--scar-text);
-  font-size: 13.5px;
-  line-height: 1.65;
-  margin: 0 0 20px 0;
-  flex: 1;
 }
 
-.review-author {
+/* round letters + name and car */
+.about-page .reviewer {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -565,232 +401,362 @@ main.page-container {
   border-top: 1px solid var(--scar-border);
 }
 
-.author-avatar {
+.about-page .initials {
+  flex-shrink: 0;
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #272b33, #17191e);
+  background-color: #1f2228;
   border: 1px solid rgba(232, 180, 91, 0.45);
-  color: #E8B45B;
+  border-radius: 50%;
   font-size: 13px;
   font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  line-height: 38px;
+  text-align: center;
+  color: #e8b45b;
 }
 
-.author-info {
+.about-page .reviewer-info {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-width: 0;
 }
 
-.author-name {
-  color: var(--scar-text);
+.about-page .reviewer-name {
   font-size: 14px;
-  font-weight: 700;
+  color: var(--scar-text);
 }
 
-.author-car {
-  color: var(--scar-muted);
+.about-page .reviewer-car {
   font-size: 12px;
+  color: var(--scar-muted);
 }
 
-.verified-pill {
-  display: inline-block;
-  width: fit-content;
+/* small green "Verified Sourced" label */
+.about-page .verified {
+  align-self: flex-start;
   margin-top: 4px;
   padding: 2px 8px;
-  border-radius: 4px;
   background-color: rgba(34, 197, 94, 0.12);
   border: 1px solid rgba(34, 197, 94, 0.3);
-  color: #16a34a;
+  border-radius: 4px;
   font-size: 11px;
   font-weight: 600;
+  color: #16a34a;
 }
 
-/* 提交评价表单、星级选择与实时字数统计 */
-.review-form-card {
+
+/* ---------- review form ---------- */
+.about-page .form-card {
   margin-top: 24px;
   border-top: 2px solid var(--scar-red);
 }
 
-.review-form-header {
-  margin-bottom: 18px;
-}
-
-.review-form-header h3 {
-  margin: 0 0 6px 0;
-  color: var(--scar-text);
+.about-page .form-card h3 {
+  margin-bottom: 6px;
   font-size: 18px;
 }
 
-.review-form-header p {
-  margin: 0;
-  color: var(--scar-muted);
-  font-size: 13.5px;
+.about-page .card .form-sub {
+  margin-bottom: 18px;
+  font-size: 14px;
 }
 
-.review-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.review-form-row {
+/* name, car and stars side by side */
+.about-page .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr auto;
   gap: 16px;
   align-items: end;
+  margin-bottom: 16px;
 }
 
-.review-field {
+.about-page .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.review-field label {
-  color: var(--scar-text);
-  font-size: 12.5px;
+.about-page .field label {
+  font-size: 13px;
   font-weight: 600;
+  color: var(--scar-text);
 }
 
-.review-field input[type="text"],
-.review-field textarea {
+.about-page .field input,
+.about-page .field textarea {
+  box-sizing: border-box; /* width 100% includes the padding */
   width: 100%;
+  padding: 10px 12px;
   background-color: var(--scar-bg);
   border: 1px solid var(--scar-border);
   border-radius: 6px;
-  padding: 10px 12px;
-  color: var(--scar-text);
-  font-family: inherit;
-  font-size: 13.5px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--scar-text);
 }
 
-.review-field textarea {
-  resize: vertical;
+.about-page .field textarea {
   min-height: 84px;
+  resize: vertical; /* can only be made taller, not wider */
 }
 
-.review-field input[type="text"]:focus,
-.review-field textarea:focus {
+.about-page .field input:focus,
+.about-page .field textarea:focus {
   border-color: var(--scar-red);
-  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.16);
 }
 
-.star-rating-input {
-  display: inline-flex;
+/* box with the 5 star buttons */
+.about-page .star-picker {
+  display: flex;
   align-items: center;
   gap: 4px;
+  height: 40px;
+  padding: 0 12px;
   background-color: var(--scar-bg);
   border: 1px solid var(--scar-border);
   border-radius: 6px;
-  padding: 6px 12px;
-  height: 40px;
 }
 
-.star-btn {
+.about-page .star-btn {
+  padding: 0 2px;
   background: none;
   border: none;
-  padding: 0 2px;
   font-size: 20px;
-  line-height: 1;
   color: #6b7280;
   cursor: pointer;
-  transition: transform 0.15s ease, color 0.15s ease;
 }
 
-.star-btn.active {
-  color: #E8B45B;
+/* chosen stars are gold */
+.about-page .star-btn.on {
+  color: #e8b45b;
 }
 
-.star-btn:hover {
-  transform: scale(1.15);
-}
-
-.rating-label-text {
+.about-page .star-text {
   margin-left: 8px;
-  color: var(--scar-text);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  min-width: 34px;
+  color: var(--scar-text);
 }
 
-.char-counter-bar {
+/* message on the left, character count on the right */
+.about-page .form-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   gap: 12px;
   margin-top: 4px;
-  flex-wrap: wrap;
 }
 
-.char-count {
-  font-size: 12px;
-  color: var(--scar-muted);
-  margin-left: auto;
-}
-
-.char-count.is-near-limit {
-  color: #d97706;
+.about-page .message {
+  font-size: 13px;
   font-weight: 600;
 }
 
-.char-count.is-at-limit {
-  color: var(--scar-red);
-  font-weight: 700;
-}
-
-.form-feedback {
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.form-feedback.is-error {
+.about-page .message.error {
   color: var(--scar-red);
 }
 
-.form-feedback.is-success {
+.about-page .message.success {
   color: #16a34a;
 }
 
-.review-form-actions {
-  display: flex;
-  justify-content: flex-end;
+.about-page .char-count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--scar-muted);
 }
 
-.review-form-actions button {
-  cursor: pointer;
-  border: none;
+/* orange when almost full, red when full */
+.about-page .char-count.near-limit {
+  font-weight: 600;
+  color: #d97706;
 }
 
+.about-page .char-count.full {
+  font-weight: 700;
+  color: var(--scar-red);
+}
+
+.about-page .submit-row {
+  margin-top: 16px;
+  text-align: right;
+}
+
+
+/* ---------- 7. bottom banner ---------- */
+.about-page .bottom-banner {
+  position: relative;
+  overflow: hidden;
+  padding: 44px 28px;
+  background: radial-gradient(circle at 50% 100%, rgba(237, 52, 59, 0.25), transparent 70%), #12141a;
+  border: 1px solid var(--scar-border);
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* picture on the left half, faded on the right side */
+.about-page .bottom-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 58%, transparent 100%);
+}
+
+.about-page .bottom-text {
+  position: relative; /* stays on top of the picture */
+}
+
+.about-page .bottom-banner h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  color: var(--scar-text);
+}
+
+.about-page .bottom-banner p {
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: var(--scar-muted);
+}
+
+.about-page .bottom-banner .buttons {
+  justify-content: center;
+}
+
+
+/* ---------- light mode ---------- */
+[data-theme="light"] .about-page .top-banner {
+  background: radial-gradient(circle at 78% 45%, rgba(217, 38, 46, 0.12), transparent 55%),
+              linear-gradient(135deg, #ffffff, #eef2f7);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .about-page .banner-img {
+  opacity: 0.28;
+}
+
+[data-theme="light"] .about-page .small-tag {
+  background-color: rgba(217, 38, 46, 0.1);
+  color: var(--scar-red);
+}
+
+[data-theme="light"] .about-page .outline-btn {
+  background-color: white;
+  border-color: #cbd5e1;
+  color: #111827;
+}
+
+[data-theme="light"] .about-page .outline-btn:hover {
+  background-color: #f1f5f9;
+  border-color: var(--scar-red);
+}
+
+[data-theme="light"] .about-page .numbers,
+[data-theme="light"] .about-page .card {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme="light"] .about-page .bottom-banner {
+  background: radial-gradient(circle at 50% 100%, rgba(217, 38, 46, 0.12), transparent 70%), white;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .about-page .bottom-img {
+  opacity: 0.22;
+}
+
+
+/* ---------- tablet ---------- */
 @media (max-width: 900px) {
-  .review-form-row {
+  /* picture covers the whole banner, lighter so the text is easy to read */
+  .about-page .banner-img {
+    width: 100%;
+    opacity: 0.22;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  /* everything in one column */
+  .about-page .numbers,
+  .about-page .history,
+  .about-page .three-boxes,
+  .about-page .form-row {
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 768px) {
-  .reviews-header {
-    align-items: flex-start;
+  /* line between the number boxes goes on top instead of the left */
+  .about-page .number-box + .number-box {
+    border-left: none;
+    border-top: 1px solid var(--scar-border);
   }
 
-  .rating-summary-box {
+  .about-page .top-banner h1 {
+    font-size: 34px;
+  }
+}
+
+
+/* ---------- phone ---------- */
+@media (max-width: 768px) {
+  .about-page main {
+    padding: 28px 16px 50px;
+  }
+
+  .about-page .part {
+    margin-bottom: 40px;
+  }
+
+  .about-page .top-banner {
+    padding: 32px 20px;
+  }
+
+  .about-page .top-banner h1 {
+    font-size: 28px;
+  }
+
+  /* buttons full width so they are easy to tap */
+  .about-page .buttons a {
+    flex: 1;
+    text-align: center;
+  }
+
+  .about-page .two-boxes {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page .card {
+    padding: 18px;
+  }
+
+  .about-page .history-img img {
+    height: 220px;
+  }
+
+  /* rating box under the title, full width */
+  .about-page .rating-box {
     width: 100%;
+    box-sizing: border-box;
     text-align: left;
   }
 
-  .rating-score {
-    justify-content: flex-start;
+  /* picture covers the whole bottom banner */
+  .about-page .bottom-img {
+    width: 100%;
+    opacity: 0.3;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 
-  .review-form-actions button {
+  .about-page .bottom-banner {
+    padding: 32px 18px;
+  }
+
+  .about-page .submit-row .red-btn {
     width: 100%;
   }
 }
