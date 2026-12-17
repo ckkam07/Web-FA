@@ -45,16 +45,16 @@ function startTheme() {
     }
 
     // the button may not exist yet if the page is still loading
-    const btn = document.getElementById("themeToggleBtn");
+    const btn = document.getElementById("themeBtn");
     if (btn) {
       if (theme === "light") {
         btn.querySelector(".theme-icon").innerHTML = moonIcon;
-        btn.querySelector(".theme-label").textContent = "Dark";
+        btn.querySelector(".theme-text").textContent = "Dark";
         btn.title = "Switch to Dark Mode";
         btn.setAttribute("aria-label", "Switch to Dark Mode");
       } else {
         btn.querySelector(".theme-icon").innerHTML = sunIcon;
-        btn.querySelector(".theme-label").textContent = "Light";
+        btn.querySelector(".theme-text").textContent = "Light";
         btn.title = "Switch to Light Mode";
         btn.setAttribute("aria-label", "Switch to Light Mode");
       }
@@ -68,7 +68,7 @@ function startTheme() {
   document.addEventListener("DOMContentLoaded", function () {
     setTheme(getSavedTheme());
 
-    document.getElementById("themeToggleBtn").addEventListener("click", function () {
+    document.getElementById("themeBtn").addEventListener("click", function () {
       let next = "light";
       if (getSavedTheme() === "light") {
         next = "dark";
