@@ -1,174 +1,169 @@
-/* =========================================================
-   SCAR — All Cars Inventory Styles (allcar.css)
-   Shared Header & Footer: style.css
-   ========================================================= */
+/* =====================================
+   All Cars page (allcar.css)
+   Header and footer styles are in style.css
+   ===================================== */
 
 body {
   background-color: var(--scar-bg-elevated);
 }
 
-/* Fullscreen Background Video */
+
+/* ---------- background video ---------- */
 .bg-video {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  background-color: #16191D;
+  object-fit: cover; /* fill the screen without stretching */
+  background-color: #16191d;
   z-index: -2;
 }
 
-.video-overlay {
+/* dark layer on top of the video */
+.dark-layer {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle at center, rgba(20, 24, 30, 0.48) 0%, rgba(12, 15, 19, 0.82) 100%);
+  background: radial-gradient(circle, rgba(20, 24, 30, 0.5) 0%, rgba(12, 15, 19, 0.8) 100%);
   z-index: -1;
-  pointer-events: none;
-  transition: background 0.25s ease;
 }
 
-[data-theme="light"] .video-overlay {
-  background: radial-gradient(circle at center, rgba(244, 246, 249, 0.80) 0%, rgba(232, 237, 244, 0.94) 100%);
+/* light mode: white layer instead */
+[data-theme="light"] .dark-layer {
+  background: radial-gradient(circle, rgba(244, 246, 249, 0.8) 0%, rgba(232, 237, 244, 0.95) 100%);
 }
 
+/* header is a bit see-through on this page so the video shows */
 .site-header {
   background-color: rgba(32, 37, 43, 0.92);
   backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 [data-theme="light"] .site-header {
   background-color: rgba(255, 255, 255, 0.94);
 }
 
-/* Two-Column Catalog Layout */
-.cars-wrapper {
-  width: 100%;
+
+/* ---------- page layout: filter on the left, cars on the right ---------- */
+.cars-area {
   max-width: 1220px;
   margin: 42px auto 70px;
   padding: 0 24px;
-  position: relative;
-  z-index: 1;
 }
 
-.catalog-layout {
+.cars-layout {
   display: flex;
   align-items: flex-start;
   gap: 28px;
 }
 
-/* Left Filter Sidebar */
-.filter-sidebar {
+
+/* ---------- filter box ---------- */
+.filter-box {
   width: 260px;
   flex-shrink: 0;
-  position: sticky;
+  position: sticky; /* stays on screen when scrolling */
   top: 24px;
-  background: linear-gradient(135deg, rgba(22, 26, 32, 0.62) 0%, rgba(30, 36, 44, 0.72) 100%);
+  padding: 20px 18px;
+  background-color: rgba(26, 31, 38, 0.7);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-top: 3px solid var(--scar-red);
   border-radius: 10px;
-  padding: 20px 18px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
-[data-theme="light"] .filter-sidebar {
-  background: rgba(255, 255, 255, 0.94);
-  border-color: rgba(15, 23, 42, 0.12);
-  border-top: 3px solid var(--scar-red);
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-}
-
-.filter-group {
+.filter-item {
   margin-bottom: 20px;
 }
 
-.filter-label {
+.filter-title {
   display: block;
-  color: var(--scar-accent-text);
-  font-size: 12.5px;
+  margin-bottom: 8px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
-  margin-bottom: 8px;
+  color: var(--scar-accent-text);
 }
 
-.filter-input,
-.filter-select {
+/* search box and sort dropdown */
+.filter-box input[type="text"],
+.filter-box select {
+  box-sizing: border-box; /* width 100% includes the padding */
   width: 100%;
   padding: 9px 12px;
-  background: rgba(15, 18, 23, 0.85);
+  background-color: rgba(15, 18, 23, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 6px;
-  color: #F2F4F8;
-  font-size: 13.5px;
   outline: none;
-  transition: border-color 0.2s ease;
+  font-size: 14px;
+  color: #f2f4f8;
 }
 
-[data-theme="light"] .filter-input,
-[data-theme="light"] .filter-select {
-  background: #F8FAFC;
-  border-color: #CBD5E1;
-  color: #111827;
+/* sort dropdown: hide the browser's own arrow and draw our own,
+   so we can move it away from the right edge */
+.filter-box select {
+  appearance: none;
+  -webkit-appearance: none; /* Safari */
+  padding-right: 36px; /* space for the arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23b4becc' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center; /* 14px from the right edge */
+  cursor: pointer;
 }
 
-.filter-input:focus,
-.filter-select:focus {
+.filter-box input[type="text"]:focus,
+.filter-box select:focus {
   border-color: var(--scar-gold);
 }
 
+/* brand checkboxes, one per line */
 .brand-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.brand-item {
+.brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
-  color: #D2DAE6;
+  font-size: 14px;
+  color: #d2dae6;
   cursor: pointer;
-  user-select: none;
 }
 
-[data-theme="light"] .brand-item {
-  color: #374151;
-}
-
-.brand-item input[type="checkbox"] {
-  accent-color: var(--scar-red);
+.brand input {
   width: 15px;
   height: 15px;
+  accent-color: var(--scar-red); /* red tick box */
   cursor: pointer;
 }
 
-.reset-filter-btn {
+.reset-btn {
   width: 100%;
   padding: 9px 12px;
-  background: transparent;
+  background: none;
   border: 1px solid var(--scar-red);
-  color: var(--scar-red);
-  font-size: 12.5px;
+  border-radius: 6px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 1px;
-  border-radius: 6px;
+  color: var(--scar-red);
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s, color 0.2s;
 }
 
-.reset-filter-btn:hover {
-  background: var(--scar-red);
-  color: #FFFFFF;
+.reset-btn:hover {
+  background-color: var(--scar-red);
+  color: white;
 }
 
-/* Right Vehicle Cards */
+
+/* ---------- car cards ---------- */
 .car-list {
   flex: 1;
   display: flex;
@@ -176,186 +171,201 @@ body {
   gap: 20px;
 }
 
+/* the whole card is a link to the car page */
 .car-card {
-  position: relative;
-  background: linear-gradient(135deg, rgba(22, 26, 32, 0.52) 0%, rgba(30, 36, 44, 0.62) 100%);
+  display: flex;
+  gap: 24px;
+  padding: 18px;
+  background-color: rgba(26, 31, 38, 0.6);
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-left: 4px solid var(--scar-red);
   border-radius: 10px;
-  padding: 18px;
-  display: flex;
-  gap: 24px;
-  color: #F2F4F8;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-  overflow: hidden;
+  color: #f2f4f8;
+  text-decoration: none;
+  transition: transform 0.25s, border-color 0.25s;
 }
 
-[data-theme="light"] .car-card {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(15, 23, 42, 0.12);
-  border-left: 4px solid var(--scar-red);
-  color: #111827;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-}
-
+/* card moves up a little and the border turns gold */
 .car-card:hover {
   transform: translateY(-3px);
-  background: linear-gradient(135deg, rgba(22, 26, 32, 0.72) 0%, rgba(30, 36, 44, 0.80) 100%);
   border-color: rgba(232, 180, 91, 0.65);
   border-left-color: var(--scar-gold);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), 0 0 20px rgba(232, 180, 91, 0.18);
 }
 
-[data-theme="light"] .car-card:hover {
-  background: #ffffff;
-  border-color: #D49B3B;
-  border-left-color: #D49B3B;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
-}
-
-.card-left {
-  width: 290px;
-  flex-shrink: 0;
-}
-
-.image-wrapper {
+/* picture on the left of the card */
+.img-box {
   position: relative;
-  width: 100%;
+  width: 290px;
   height: 188px;
-  background-color: #15181D;
-  border-radius: 7px;
+  flex-shrink: 0;
   overflow: hidden;
+  background-color: #15181d;
   border: 1px solid var(--scar-border);
+  border-radius: 7px;
 }
 
-.image-wrapper img {
+.img-box img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.4s;
 }
 
-.car-card:hover .image-wrapper img {
+/* zoom the picture a little on hover */
+.car-card:hover .img-box img {
   transform: scale(1.04);
 }
 
+/* number of photos, bottom left of the picture */
 .photo-count {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  background: rgba(18, 21, 26, 0.72);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  font-size: 12.5px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 5px;
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 4px 10px;
+  background-color: rgba(18, 21, 26, 0.75);
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
 }
 
-.condition-badge {
+/* "Recon" label, bottom right of the picture */
+.tag {
   position: absolute;
   bottom: 10px;
   right: 10px;
-  background: linear-gradient(135deg, #181C22, #262C35);
-  border: 1px solid var(--scar-gold);
-  color: var(--scar-gold);
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
   padding: 4px 12px;
+  background-color: #1c2028;
+  border: 1px solid var(--scar-gold);
   border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--scar-gold);
 }
 
-.card-right {
+/* text on the right of the card */
+.car-info {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 4px 4px 4px 0;
 }
 
-/* Car Name: Red by default, Yellow/Gold when hovered or selected */
-.car-title {
-  color: var(--scar-red);
+/* car name: same colour as the card text (white in dark mode,
+   dark in light mode), turns gold on hover */
+.car-name {
+  margin-bottom: 8px;
   font-size: 20px;
   font-weight: 800;
-  line-height: 1.38;
-  letter-spacing: 0.3px;
-  text-decoration: none;
-  margin-bottom: 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  transition: color 0.2s ease;
+  line-height: 1.4;
+  color: inherit;
+  transition: color 0.2s;
 }
 
-.car-card:hover .car-title,
-.car-title:hover,
-.car-title:focus {
+.car-card:hover .car-name {
   color: var(--scar-gold);
 }
 
-[data-theme="light"] .car-card:hover .car-title,
-[data-theme="light"] .car-title:hover,
-[data-theme="light"] .car-title:focus {
+/* same colour as the price on the car detail pages */
+.car-price {
+  margin-bottom: 10px;
+  font-size: 17px;
+  font-weight: 700;
   color: var(--scar-accent-text);
 }
 
-.dealer-desc {
-  font-size: 13.5px;
-  color: #B4BECC;
-  line-height: 1.6;
+.car-desc {
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b4becc;
 }
 
-[data-theme="light"] .dealer-desc {
-  color: #4B5563;
-  border-bottom-color: rgba(15, 23, 42, 0.1);
-}
-
-.card-right::after {
-  content: "★ SCAR CERTIFIED • PLATINUM BANK DEALER • VIEW DETAILS →";
-  display: block;
+/* small grey line at the bottom of the card */
+.car-note {
   margin-top: 12px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
-  color: #8C96A6;
-  transition: color 0.25s ease;
+  color: #8c96a6;
+  transition: color 0.25s;
 }
 
-[data-theme="light"] .card-right::after {
-  color: #64748B;
-}
-
-.car-card:hover .card-right::after {
+.car-card:hover .car-note {
   color: var(--scar-accent-text);
 }
 
+
+/* ---------- light mode ---------- */
+[data-theme="light"] .filter-box {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  border-top-color: var(--scar-red);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .filter-box input[type="text"],
+[data-theme="light"] .filter-box select {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #111827;
+}
+
+/* darker arrow in light mode */
+[data-theme="light"] .filter-box select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+[data-theme="light"] .brand {
+  color: #374151;
+}
+
+[data-theme="light"] .car-card {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.12);
+  border-left-color: var(--scar-red);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  color: #111827;
+}
+
+[data-theme="light"] .car-card:hover {
+  background-color: white;
+  border-color: #d49b3b;
+}
+
+/* gold is hard to read on white, use the darker accent colour */
+[data-theme="light"] .car-card:hover .car-name {
+  color: var(--scar-accent-text);
+}
+
+[data-theme="light"] .car-desc {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+  color: #4b5563;
+}
+
+[data-theme="light"] .car-note {
+  color: #64748b;
+}
+
+
+/* ---------- tablet: filter box goes on top ---------- */
 @media (max-width: 900px) {
-  .catalog-layout {
+  .cars-layout {
     flex-direction: column;
   }
 
-  .filter-sidebar {
+  .filter-box {
     width: 100%;
     position: static;
   }
 
+  /* brands side by side instead of one per line */
   .brand-list {
     flex-direction: row;
     flex-wrap: wrap;
@@ -363,8 +373,10 @@ body {
   }
 }
 
+
+/* ---------- phone: picture on top of the text ---------- */
 @media (max-width: 700px) {
-  .cars-wrapper {
+  .cars-area {
     margin: 28px auto 50px;
     padding: 0 20px;
   }
@@ -375,36 +387,27 @@ body {
 
   .car-card {
     flex-direction: column;
-    padding: 14px;
     gap: 14px;
+    padding: 14px;
   }
 
-  .card-left {
+  .img-box {
     width: 100%;
-  }
-
-  .image-wrapper {
     height: 200px;
   }
 
-  .card-right {
-    padding: 0;
-  }
-
-  .car-title {
+  .car-name {
     font-size: 17px;
-    margin-bottom: 8px;
   }
 
-  .dealer-desc {
-    font-size: 12.5px;
+  .car-desc {
     padding-bottom: 10px;
+    font-size: 13px;
   }
 
-  .card-right::after {
+  .car-note {
+    margin-top: 10px;
     font-size: 10px;
     letter-spacing: 0.5px;
-    margin-top: 10px;
-    line-height: 1.4;
   }
 }

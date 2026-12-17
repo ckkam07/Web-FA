@@ -1,192 +1,144 @@
-const carsData = [
-    {
-        id: 1,
-        page: "car8.html",
-        image: "911f.png",
-        photoCount: 5,
-        condition: "Recon",
-        price: "RM 1,850,000",
-        title: "2025 Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 2,
-        page: "car1.html",
-        image: "bmw-front.png",
-        photoCount: 5,
-        condition: "Recon",
-        price: "RM 568,000",
-        title: "2022 BMW M4 3.0 Competition - BMW PREMIUM SELECTION",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 3,
-        page: "car7.html",
-        image: "CT5F.png",
-        photoCount: 5,
-        condition: "Recon",
-        price: "RM 318,000",
-        title: "2025 Cadillac 2.0 CT5 - RARE UNIT, BOSE",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 4,
-        page: "car4.html",
-        image: "IS-f.png",
-        photoCount: 6,
-        condition: "Recon",
-        price: "RM 258,000",
-        title: "2022 Lexus IS350 2.0 F Sport - 5 YEARS WARRANTY, LOW MILEAGE",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 5,
-        page: "car2.html",
-        image: "LC-f.png",
-        photoCount: 6,
-        condition: "Recon",
-        price: "RM 688,000",
-        title: "2023 Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 6,
-        page: "car6.html",
-        image: "Q8F.jpg",
-        photoCount: 19,
-        condition: "Recon",
-        price: "RM 1,180,000",
-        title: "2025 Audi RS Q8 4.0 - CERAMIC BRAKE - B&O SOUND",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 7,
-        page: "car3.html",
-        image: "RRD-f.png",
-        photoCount: 5,
-        condition: "Recon",
-        price: "RM 458,000",
-        title: "2023 Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    },
-    {
-        id: 8,
-        page: "car5.html",
-        image: "SF.png",
-        photoCount: 5,
-        condition: "Recon",
-        price: "RM 798,000",
-        title: "2025 Mercedes-Benz S 450 3.0 L AMG Line - REAR EXECUTIVE SEAT",
-        dealerText: "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER..."
-    }
+// allcar.js
+// Shows all the cars on allcar.html, and does the search, sort and brand filter.
+
+
+// ---------- car data ----------
+// page = the detail page to open, photos = number of photos on that page
+const cars = [
+  { year: 2025, brand: "Porsche", name: "Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON", price: "RM 1,150,000", image: "911f.png", photos: 5, page: "car8.html" },
+  { year: 2022, brand: "BMW", name: "BMW M4 3.0 Competition - BMW PREMIUM SELECTION", price: "RM 488,800", image: "bmw-front.png", photos: 5, page: "car1.html" },
+  { year: 2025, brand: "Cadillac", name: "Cadillac 2.0 CT5 - RARE UNIT, BOSE", price: "RM 275,000", image: "CT5F.png", photos: 5, page: "car7.html" },
+  { year: 2022, brand: "Lexus", name: "Lexus IS350 2.0 F Sport - 5 YEARS WARRANTY, LOW MILEAGE", price: "RM 300,000", image: "IS-f.png", photos: 6, page: "car4.html" },
+  { year: 2023, brand: "Toyota", name: "Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM", price: "RM 450,000", image: "LC-f.png", photos: 6, page: "car2.html" },
+  { year: 2025, brand: "Audi", name: "Audi RS Q8 4.0 - CERAMIC BRAKE - B&O SOUND", price: "RM 1,000,000", image: "Q8F.jpg", photos: 19, page: "car6.html" },
+  { year: 2023, brand: "Land Rover", name: "Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS", price: "RM 380,000", image: "RRD-f.png", photos: 5, page: "car3.html" },
+  { year: 2025, brand: "Mercedes-Benz", name: "Mercedes-Benz S 450 3.0 L AMG Line - REAR EXECUTIVE SEAT", price: "RM 820,000", image: "SF.png", photos: 5, page: "car5.html" }
 ];
 
-const carListEl = document.getElementById("car-list");
-const searchInputEl = document.getElementById("car-search");
-const sortSelectEl = document.getElementById("car-sort");
-const brandListEl = document.getElementById("brand-filter-list");
-const resetBtnEl = document.getElementById("reset-filter-btn");
+// same text on every card
+const dealerText = "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER...";
 
-const brandKeywords = [
-    "Porsche",
-    "BMW",
-    "Cadillac",
-    "Lexus",
-    "Toyota",
-    "Audi",
-    "Land Rover",
-    "Mercedes-Benz"
-];
+// camera icon for the photo count
+const cameraIcon =
+  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' +
+  '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>' +
+  '<circle cx="12" cy="13" r="4"></circle></svg>';
 
-function getCarBrand(title) {
-    return brandKeywords.find(brand => title.toLowerCase().includes(brand.toLowerCase())) || "Other";
+
+// ---------- get the elements from the page ----------
+const carList = document.getElementById("carList");
+const searchBox = document.getElementById("searchBox");
+const sortBox = document.getElementById("sortBox");
+const brandList = document.getElementById("brandList");
+const resetBtn = document.getElementById("resetBtn");
+
+
+// ---------- show the cars ----------
+function showCars(list) {
+  let html = "";
+
+  for (let i = 0; i < list.length; i++) {
+    const car = list[i];
+    const title = car.year + " " + car.name;
+
+    // the whole card is a link, so clicking anywhere opens the car page
+    html +=
+      '<a href="' + car.page + '" class="car-card">' +
+        '<div class="img-box">' +
+          '<img src="' + car.image + '" alt="' + title + '">' +
+          '<span class="photo-count">' + cameraIcon + car.photos + '</span>' +
+          '<span class="tag">Recon</span>' +
+        '</div>' +
+        '<div class="car-info">' +
+          '<h2 class="car-name">' + title + '</h2>' +
+          '<p class="car-price">' + car.price + '</p>' +
+          '<p class="car-desc">' + dealerText + '</p>' +
+          '<p class="car-note">★ SCAR CERTIFIED • PLATINUM BANK DEALER • VIEW DETAILS →</p>' +
+        '</div>' +
+      '</a>';
+  }
+
+  if (list.length === 0) {
+    html = '<p class="car-desc">No cars found.</p>';
+  }
+
+  carList.innerHTML = html;
 }
 
-function getCarModelName(title) {
-    // 去掉开头的 4 位年份，让 A-Z 按车名排序而不是按年份排
-    return title.replace(/^\d{4}\s+/, "");
-}
 
-function renderCars(list) {
-    if (!carListEl) return;
-
-    carListEl.innerHTML = list.map(car => `
-        <div class="car-card" onclick="window.location.href='${car.page}'" style="cursor: pointer;">
-            <div class="card-left">
-                <div class="image-wrapper">
-                    <img src="${car.image}" alt="${car.title}">
-                    <div class="photo-count">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                            <circle cx="12" cy="13" r="4"></circle>
-                        </svg>
-                        <span>${car.photoCount}</span>
-                    </div>
-                    <div class="condition-badge">${car.condition}</div>
-                </div>
-            </div>
-
-            <div class="card-right">
-                <a href="${car.page}" class="car-title" onclick="event.stopPropagation();">${car.title}</a>
-                <p class="dealer-desc">${car.dealerText}</p>
-            </div>
-        </div>
-    `).join("");
-}
-
-function initBrandCheckboxes() {
-    if (!brandListEl) return;
-
-    const availableBrands = [...new Set(carsData.map(car => getCarBrand(car.title)))].sort();
-    brandListEl.innerHTML = availableBrands.map(brand => `
-        <label class="brand-item">
-            <input type="checkbox" class="brand-checkbox" value="${brand}">
-            <span>${brand}</span>
-        </label>
-    `).join("");
-}
-
-function applyFilters() {
-    const keyword = searchInputEl ? searchInputEl.value.trim().toLowerCase() : "";
-    const sortOrder = sortSelectEl ? sortSelectEl.value : "default";
-    const selectedBrands = Array.from(document.querySelectorAll(".brand-checkbox:checked"))
-        .map(cb => cb.value);
-
-    let result = carsData.filter(car => {
-        const matchesSearch = car.title.toLowerCase().includes(keyword);
-        const matchesBrand = selectedBrands.length === 0 || selectedBrands.includes(getCarBrand(car.title));
-        return matchesSearch && matchesBrand;
-    });
-
-    if (sortOrder === "az") {
-        result = [...result].sort((a, b) => getCarModelName(a.title).localeCompare(getCarModelName(b.title)));
-    } else if (sortOrder === "za") {
-        result = [...result].sort((a, b) => getCarModelName(b.title).localeCompare(getCarModelName(a.title)));
+// ---------- make one checkbox for each brand ----------
+function showBrands() {
+  // get each brand only once
+  const brands = [];
+  cars.forEach(function (car) {
+    if (!brands.includes(car.brand)) {
+      brands.push(car.brand);
     }
+  });
+  brands.sort();
 
-    renderCars(result);
+  let html = "";
+  brands.forEach(function (brand) {
+    html +=
+      '<label class="brand">' +
+        '<input type="checkbox" value="' + brand + '">' +
+        brand +
+      '</label>';
+  });
+
+  brandList.innerHTML = html;
 }
 
-initBrandCheckboxes();
-renderCars(carsData);
 
-if (searchInputEl) {
-    searchInputEl.addEventListener("input", applyFilters);
-}
+// ---------- search + brand filter + sort ----------
+function updateList() {
+  const keyword = searchBox.value.trim().toLowerCase();
 
-if (sortSelectEl) {
-    sortSelectEl.addEventListener("change", applyFilters);
-}
+  // brands that are ticked
+  const ticked = [];
+  brandList.querySelectorAll("input:checked").forEach(function (box) {
+    ticked.push(box.value);
+  });
 
-if (brandListEl) {
-    brandListEl.addEventListener("change", applyFilters);
-}
+  // keep the cars that match the search and the ticked brands
+  // (no brand ticked = show all brands)
+  const result = cars.filter(function (car) {
+    const title = (car.year + " " + car.name).toLowerCase();
+    const matchSearch = title.includes(keyword);
+    const matchBrand = ticked.length === 0 || ticked.includes(car.brand);
+    return matchSearch && matchBrand;
+  });
 
-if (resetBtnEl) {
-    resetBtnEl.addEventListener("click", () => {
-        if (searchInputEl) searchInputEl.value = "";
-        if (sortSelectEl) sortSelectEl.value = "default";
-        document.querySelectorAll(".brand-checkbox").forEach(cb => cb.checked = false);
-        renderCars(carsData);
+  // sort by name (the year is not part of the name, so it is not sorted by year)
+  if (sortBox.value === "az") {
+    result.sort(function (a, b) {
+      return a.name.localeCompare(b.name);
     });
+  } else if (sortBox.value === "za") {
+    result.sort(function (a, b) {
+      return b.name.localeCompare(a.name);
+    });
+  }
+
+  showCars(result);
 }
+
+
+// ---------- start ----------
+showBrands();
+showCars(cars);
+
+// update the list every time the user types, changes sort, or ticks a brand
+searchBox.addEventListener("input", updateList);
+sortBox.addEventListener("change", updateList);
+brandList.addEventListener("change", updateList);
+
+// reset button: clear everything and show all cars again
+resetBtn.addEventListener("click", function () {
+  searchBox.value = "";
+  sortBox.value = "default";
+  brandList.querySelectorAll("input").forEach(function (box) {
+    box.checked = false;
+  });
+  showCars(cars);
+});
