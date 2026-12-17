@@ -1,53 +1,58 @@
-/* =========================================================
-   SCAR — Shared Brand Tokens, Light/Dark Theme, Header & Footer (style.css)
-   ========================================================= */
+/* =====================================
+   SCAR shared styles (style.css)
+   Used on every page: colours, light / dark mode, header and footer
+   ===================================== */
 
+
+/* ---------- colours ---------- */
+/* dark mode is the default */
 :root {
   --scar-bg: #080808;
   --scar-bg-elevated: #14171c;
   --scar-surface: #1b1f25;
   --scar-surface-alt: #242a32;
-  --scar-header-bg: #20252B;
+  --scar-header-bg: #20252b;
   --scar-header-border: #ffffff;
   --scar-border: rgba(255, 255, 255, 0.12);
-  --scar-border-strong: #38404B;
-  --scar-red: #ED343B;
+  --scar-border-strong: #38404b;
+  --scar-red: #ed343b;
   --scar-red-hover: #c9252c;
-  --scar-gold: #E8B45B;
+  --scar-gold: #e8b45b;
   --scar-gold-hover: #f3c674;
-  --scar-accent-text: #E8B45B;
+  --scar-accent-text: #e8b45b;
   --scar-text: #ffffff;
   --scar-text-soft: #d1d5db;
   --scar-muted: #9ca3af;
-  --scar-nav-muted: #9696A7;
+  --scar-nav-muted: #9696a7;
   --scar-footer-box-bg: rgba(8, 8, 8, 0.35);
   --scar-font: Arial, Helvetica, sans-serif;
 }
 
+/* light mode: theme.js adds data-theme="light" to <html> */
 [data-theme="light"] {
-  --scar-bg: #F4F6F9;
-  --scar-bg-elevated: #FFFFFF;
-  --scar-surface: #FFFFFF;
-  --scar-surface-alt: #E9EDF3;
-  --scar-header-bg: #FFFFFF;
-  --scar-header-border: #D5DCE6;
+  --scar-bg: #f4f6f9;
+  --scar-bg-elevated: #ffffff;
+  --scar-surface: #ffffff;
+  --scar-surface-alt: #e9edf3;
+  --scar-header-bg: #ffffff;
+  --scar-header-border: #d5dce6;
   --scar-border: rgba(15, 23, 42, 0.12);
-  --scar-border-strong: #CBD5E1;
-  --scar-red: #D9262E;
-  --scar-red-hover: #B81D24;
-  --scar-gold: #E8B45B;
-  --scar-gold-hover: #D49B3B;
-  --scar-accent-text: #B87B14;
+  --scar-border-strong: #cbd5e1;
+  --scar-red: #d9262e;
+  --scar-red-hover: #b81d24;
+  --scar-gold-hover: #d49b3b;
+  --scar-accent-text: #b87b14;
   --scar-text: #111827;
   --scar-text-soft: #374151;
-  --scar-muted: #4B5563;
+  --scar-muted: #4b5563;
   --scar-nav-muted: #475569;
-  --scar-footer-box-bg: #F8FAFC;
+  --scar-footer-box-bg: #f8fafc;
 }
 
-*,
-*::before,
-*::after {
+
+/* ---------- basic page ---------- */
+/* remove default spacing, width includes padding and border */
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -62,354 +67,355 @@ body {
   background-color: var(--scar-bg);
   color: var(--scar-text);
   line-height: 1.6;
-  overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden; /* no sideways scrolling */
+  transition: background-color 0.25s, color 0.25s; /* smooth change between light and dark */
 }
 
-/* ================= SHARED NAVIGATION BAR ================= */
-.site-header {
-  background-color: var(--scar-header-bg);
-  padding: 10px 4%;
-  border-bottom: 2px solid var(--scar-header-border);
-  width: 100%;
+
+/* ---------- header ---------- */
+.main-header {
   position: relative;
-  z-index: 20;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  z-index: 20; /* stays on top of the page content */
+  width: 100%;
+  padding: 10px 4%;
+  background-color: var(--scar-header-bg);
+  border-bottom: 2px solid var(--scar-header-border);
 }
 
-[data-theme="light"] .site-header {
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-}
-
-.header-container {
+/* logo on the left, links in the middle, buttons on the right */
+.header-inner {
   max-width: 1600px;
+  min-height: 75px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: clamp(12px, 2vw, 30px);
-  min-height: 75px;
+  gap: 30px;
 }
 
-/* SCAR Logo */
+/* SCAR logo */
 .logo {
   display: flex;
   align-items: center;
-  text-decoration: none;
   gap: 3px;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
+/* big red S */
 .logo-s {
-  color: var(--scar-red);
-  font-size: clamp(42px, 4.5vw, 66px);
+  font-size: 66px;
   font-weight: 900;
   font-style: italic;
   line-height: 1;
-  font-family: var(--scar-font);
+  color: var(--scar-red);
 }
 
+/* gold CAR */
 .logo-car {
-  color: var(--scar-gold);
-  font-size: clamp(24px, 2.5vw, 37px);
+  font-size: 37px;
   font-weight: 900;
   font-style: italic;
   letter-spacing: 1px;
+  color: var(--scar-gold);
 }
 
-[data-theme="light"] .logo-car {
-  color: #C98A1E;
-}
-
-.logo-tagline {
-  color: #ffffff;
+/* "PREMIUM RECONDITIONED CARS" next to the logo */
+.logo-text {
+  margin-left: 10px;
+  padding-left: 12px;
+  border-left: 1px solid #777777;
   font-size: 10px;
   font-weight: bold;
   line-height: 1.4;
   white-space: nowrap;
-  border-left: 1px solid #777777;
-  padding-left: 12px;
-  margin-left: 10px;
+  color: white;
 }
 
-[data-theme="light"] .logo-tagline {
-  color: #334155;
-  border-left-color: #CBD5E1;
-}
-
-/* Navigation Links */
-.navbar {
+/* page links */
+.nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(20px, 3.2vw, 50px);
+  gap: 50px;
 }
 
-.navbar a {
-  color: var(--scar-nav-muted);
-  text-decoration: none;
+.nav-links a {
   font-size: 21px;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color 0.3s ease;
+  text-decoration: none;
+  color: var(--scar-nav-muted);
+  transition: color 0.3s;
 }
 
-.navbar a.active {
+/* the page you are on is gold */
+.nav-links a.active {
   color: var(--scar-accent-text);
 }
 
-.navbar a:hover,
-.navbar a.active:hover {
+.nav-links a:hover {
   color: var(--scar-gold-hover);
 }
 
-/* Header Right Actions (Small Theme Toggle + Login Button) */
-.header-actions {
+/* light / dark button and login button */
+.header-right {
   display: flex;
   align-items: center;
   gap: 14px;
   flex-shrink: 0;
 }
 
-.theme-toggle-btn {
-  display: inline-flex;
+.theme-btn {
+  display: flex;
   align-items: center;
-  justify-content: center;
   gap: 6px;
   height: 36px;
   padding: 0 11px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
   background-color: rgba(255, 255, 255, 0.08);
-  color: #F8FAFC;
-  font-family: var(--scar-font);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 6px;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.3px;
-  cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  color: #f8fafc;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.theme-toggle-btn:hover {
+.theme-btn:hover {
   background-color: rgba(232, 180, 91, 0.18);
   border-color: var(--scar-gold);
   color: var(--scar-gold);
-  transform: translateY(-1px);
 }
 
-.theme-toggle-btn:focus-visible {
-  outline: 2px solid var(--scar-gold);
-  outline-offset: 2px;
-}
-
+/* keeps the sun / moon icon in the middle */
 .theme-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
+  display: flex;
 }
 
-[data-theme="light"] .theme-toggle-btn {
-  background-color: #F1F5F9;
-  border-color: #CBD5E1;
-  color: #1E293B;
-}
-
-[data-theme="light"] .theme-toggle-btn:hover {
-  background-color: #E2E8F0;
-  border-color: var(--scar-red);
-  color: var(--scar-red);
-}
-
-/* Login Button */
+/* login button with a moving border */
 .login-btn {
   position: relative;
-  isolation: isolate;
+  isolation: isolate; /* keeps the ::before and ::after layers inside the button */
   overflow: hidden;
   flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #F5F5F5;
-  color: #252A30;
-  border: 1px solid #BFC5CC;
-  border-radius: 6px;
   padding: 11px 20px;
+  background-color: #f5f5f5;
+  border: 1px solid #bfc5cc;
+  border-radius: 6px;
   font-size: 14px;
   font-weight: bold;
-  text-decoration: none;
   white-space: nowrap;
+  text-decoration: none;
+  color: #252a30;
 }
 
+/* a big spinning gradient behind the button, only the edge can be seen */
 .login-btn::before {
   content: "";
   position: absolute;
   z-index: -2;
   inset: -150%;
-  background: conic-gradient(
-    transparent 0deg 300deg,
-    #000000 320deg,
-    #BFC5CC 340deg,
-    transparent 360deg
-  );
-  animation: rotateBorder 3s linear infinite;
+  background: conic-gradient(transparent 0deg 300deg, black 320deg, #bfc5cc 340deg, transparent 360deg);
+  animation: spin 3s linear infinite;
 }
 
+/* inside of the button covers the middle of the gradient */
 .login-btn::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 2px;
   border-radius: 4px;
-  background-color: #F5F5F5;
+  background-color: #f5f5f5;
 }
 
 .login-btn:hover::after {
-  background-color: #E1E4E8;
+  background-color: #e1e4e8;
 }
 
-@keyframes rotateBorder {
+@keyframes spin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-/* ================= SHARED 3-COLUMN FOOTER ================= */
-.site-footer {
-  background-color: var(--scar-header-bg);
-  padding: 36px 4% 40px;
-  border-top: 2px solid var(--scar-header-border);
-  color: var(--scar-text-soft);
+
+/* ---------- footer ---------- */
+.main-footer {
   position: relative;
   z-index: 10;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  padding: 36px 4% 40px;
+  background-color: var(--scar-header-bg);
+  border-top: 2px solid var(--scar-header-border);
+  color: var(--scar-text-soft);
 }
 
-.footer-container {
+.footer-inner {
   max-width: 1600px;
   margin: 0 auto;
 }
 
-.footer-brand {
+.footer-logo {
   margin-bottom: 18px;
 }
 
-.footer-content {
-  width: 100%;
+/* 3 columns: about us, showrooms, contact box */
+.footer-cols {
   display: grid;
   grid-template-columns: 1.1fr 1fr auto;
   gap: 36px;
   align-items: start;
 }
 
-.footer-middle {
+/* the middle column has two parts on top of each other */
+.footer-mid {
   display: flex;
   flex-direction: column;
   gap: 22px;
 }
 
-.rspace h3 {
-  color: var(--scar-text);
-  font-size: 1.15rem;
+.footer-col h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
   font-weight: 800;
   text-decoration: underline;
-  text-underline-offset: 4px;
-  margin: 0 0 10px 0;
+  text-underline-offset: 4px; /* space between the text and the underline */
+  color: var(--scar-text);
 }
 
-.rspace p {
-  margin: 0;
-  color: var(--scar-text-soft);
-  font-size: 0.92rem;
+.footer-col p {
+  font-size: 15px;
   line-height: 1.65;
+  color: var(--scar-text-soft);
 }
 
-.footer-motto {
-  margin-top: 14px !important;
-  color: var(--scar-accent-text) !important;
+/* "Living The Dream" */
+.footer-col .motto {
+  margin-top: 14px;
+  color: var(--scar-accent-text);
 }
 
-.footer-copy {
-  margin-top: 8px !important;
-  color: var(--scar-muted) !important;
-  font-size: 0.84rem !important;
+.footer-col .copyright {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--scar-muted);
 }
 
-.ul-in-footer {
+/* showroom links */
+.showroom-list {
   list-style: none;
-  padding-left: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 7px;
 }
 
-.ul-in-footer li a {
-  color: var(--scar-red);
-  text-decoration: none;
-  font-size: 0.92rem;
+.showroom-list a {
+  font-size: 15px;
   font-weight: 600;
-  transition: color 0.2s ease;
+  text-decoration: none;
+  color: var(--scar-red);
+  transition: color 0.2s;
 }
 
-.ul-in-footer li a:hover {
-  color: var(--scar-accent-text);
+.showroom-list a:hover {
   text-decoration: underline;
+  color: var(--scar-accent-text);
 }
 
-.red-box {
-  background-color: var(--scar-footer-box-bg);
-  border: 2px solid var(--scar-red);
-  border-radius: 12px;
-  padding: 20px 22px;
-  color: var(--scar-text);
-  width: 100%;
-  max-width: 320px;
+/* box with a red border on the right */
+.contact-box {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  width: 100%;
+  max-width: 320px;
+  padding: 20px 22px;
+  background-color: var(--scar-footer-box-bg);
+  border: 2px solid var(--scar-red);
+  border-radius: 12px;
 }
 
-.red-box h3 {
-  color: var(--scar-text);
-  font-size: 1.02rem;
+.contact-box h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
   font-weight: 800;
-  margin: 0 0 4px 0;
+  color: var(--scar-text);
 }
 
-.red-box p {
-  margin: 0;
-  font-size: 0.92rem;
+.contact-box p {
+  font-size: 15px;
   color: var(--scar-text-soft);
 }
 
-.red-box a {
-  color: var(--scar-accent-text);
-  text-decoration: none;
+.contact-box a {
   font-weight: 600;
+  text-decoration: none;
+  color: var(--scar-accent-text);
 }
 
-.red-box a:hover {
+.contact-box a:hover {
   text-decoration: underline;
 }
 
-/* ================= RESPONSIVE HEADER & FOOTER ================= */
+
+/* ---------- light mode ---------- */
+[data-theme="light"] .main-header {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* darker gold so it is easy to read on white */
+[data-theme="light"] .logo-car {
+  color: #c98a1e;
+}
+
+[data-theme="light"] .logo-text {
+  border-left-color: #cbd5e1;
+  color: #334155;
+}
+
+[data-theme="light"] .theme-btn {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+[data-theme="light"] .theme-btn:hover {
+  background-color: #e2e8f0;
+  border-color: var(--scar-red);
+  color: var(--scar-red);
+}
+
+
+/* ---------- smaller laptop ---------- */
+@media (max-width: 1300px) {
+  .nav-links {
+    gap: 30px;
+  }
+
+  .nav-links a {
+    font-size: 18px;
+  }
+}
+
+
+/* ---------- tablet: links go to a second row under the logo ---------- */
 @media (max-width: 1120px) {
-  .logo-tagline {
+  .logo-text {
     display: none;
   }
 
-  .header-container {
+  .header-inner {
     flex-wrap: wrap;
-    justify-content: space-between;
-    padding: 8px 0;
     gap: 12px;
+    padding: 8px 0;
   }
 
-  .navbar {
-    order: 3;
+  .nav-links {
+    order: 3; /* after the logo and the buttons */
     width: 100%;
     justify-content: center;
     flex-wrap: wrap;
@@ -418,54 +424,31 @@ body {
     border-top: 1px solid var(--scar-border);
   }
 
-  .navbar a {
+  .nav-links a {
     font-size: 16px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
   }
 }
 
+/* footer in one column */
 @media (max-width: 900px) {
-  .footer-content {
+  .footer-cols {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  .red-box {
+  .contact-box {
     max-width: 100%;
   }
 }
 
+
+/* ---------- phone ---------- */
 @media (max-width: 600px) {
-  .site-header {
+  .main-header {
     padding: 10px 14px;
   }
 
-  .header-actions {
-    gap: 10px;
-  }
-
-  .theme-toggle-btn {
-    height: 32px;
-    padding: 0 9px;
-    font-size: 11.5px;
-  }
-
-  .login-btn {
-    padding: 8px 14px;
-    font-size: 12px;
-  }
-
-  .navbar {
-    gap: 8px 10px;
-  }
-
-  .navbar a {
-    font-size: 12px;
-    letter-spacing: 0.4px;
-  }
-}
-
-@media (max-width: 480px) {
   .logo-s {
     font-size: 42px;
   }
@@ -474,19 +457,38 @@ body {
     font-size: 24px;
   }
 
-  .navbar {
-    flex-wrap: nowrap;
-    gap: 6px 8px;
+  .header-right {
+    gap: 10px;
   }
 
-  .navbar a {
-    font-size: 11px;
-    letter-spacing: 0.2px;
+  .theme-btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .login-btn {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .nav-links {
+    gap: 8px 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0;
   }
 }
 
+/* very small phone: only the icon on the light / dark button */
 @media (max-width: 400px) {
-  .theme-label {
+  .theme-text {
     display: none;
+  }
+
+  .nav-links a {
+    font-size: 11px;
   }
 }

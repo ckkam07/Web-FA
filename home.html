@@ -5,26 +5,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCAR | Premium Reconditioned Cars</title>
+  <!-- style.css = header, footer and colours shared by every page -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
+  <!-- theme.js is loaded early so the saved light / dark mode shows straight away -->
   <script src="theme.js"></script>
   <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-<header class="site-header">
-  <div class="header-container">
+<!-- header (same on every page, styles in style.css) -->
+<!-- top bar: logo, menu, theme button, login -->
+<header class="main-header">
+  <div class="header-inner">
     <a href="home.html" class="logo">
       <span class="logo-s">S</span>
       <span class="logo-car">CAR</span>
-      <span class="logo-tagline">
+      <span class="logo-text">
         PREMIUM<br>
         RECONDITIONED CARS
       </span>
     </a>
 
-    <nav class="navbar" aria-label="Main Navigation">
+    <nav class="nav-links">
       <a href="home.html" class="active">Home</a>
       <a href="allcar.html">Cars</a>
       <a href="about.html">About Us</a>
@@ -32,9 +36,10 @@
       <a href="contact.html">Contact</a>
     </nav>
 
-    <div class="header-actions">
-      <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">
+    <div class="header-right">
+      <!-- the icon and text inside are changed by theme.js -->
+      <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
+        <span class="theme-icon">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <line x1="12" y1="2" x2="12" y2="4"></line>
@@ -47,17 +52,15 @@
             <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
           </svg>
         </span>
-        <span class="theme-label">Light</span>
+        <span class="theme-text">Light</span>
       </button>
-
-      <a href="login.html" class="login-btn">
-        Login / Register
-      </a>
+      <a href="login.html" class="login-btn">Login / Register</a>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- big banner at the top of the home page -->
   <div class="banner">
     <div class="banner-content">
       <h1>PREMIUM RECONDITION CAR</h1>
@@ -66,20 +69,21 @@
     </div>
   </div>
 
-  <section class="import-section" aria-labelledby="direct-import-heading">
+  <!-- the 3 countries we import from, each picture links to the auction / sale site -->
+  <section class="import-section">
     <h2 id="direct-import-heading" class="section-box section-box-title">Direct Import Cars (Japan / UK / Australia)</h2>
 
     <div class="section-box">
       <div class="image-row">
-        <a href="https://jpauc.com/" target="_blank" rel="noopener noreferrer">
+        <a href="https://jpauc.com/" target="_blank">
           <img src="lexus.jpeg" alt="Lexus Japan Import">
           <p>&#127471;&#127477; Japan Import (JPAuc)</p>
         </a>
-        <a href="https://www.autotrader.co.uk/?postcode=LS19+6LW&refresh=true" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.autotrader.co.uk/?postcode=LS19+6LW&refresh=true" target="_blank">
           <img src="range.jpeg" alt="Range Rover UK Import">
           <p>&#127468;&#127463; UK Import (Autotrader UK)</p>
         </a>
-        <a href="https://www.autotrader.com.au/" target="_blank" rel="noopener noreferrer">
+        <a href="https://www.autotrader.com.au/" target="_blank">
           <img src="mercedes.jpeg" alt="Mercedes-Benz Australia Import">
           <p>&#127462;&#127482; Australia Import (Autotrader AU)</p>
         </a>
@@ -87,7 +91,8 @@
     </div>
   </section>
 
-  <section class="flow-section" aria-labelledby="purchase-flow-heading">
+  <!-- 6 steps of buying a car from us -->
+  <section class="flow-section">
     <div class="section-header">
       <span class="tag-badge">A</span>
       <span class="header-line"></span>
@@ -95,6 +100,7 @@
     </div>
 
     <div class="flow-grid">
+      <!-- step 1 -->
       <div class="flow-card">
         <div class="flow-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -105,6 +111,7 @@
         <p>Browse our live inventory online and lock in your chosen unit with a refundable booking fee.</p>
       </div>
 
+      <!-- step 2 -->
       <div class="flow-card">
         <div class="flow-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -117,6 +124,7 @@
         <p>Once the contract &amp; auction report are verified, we secure your vehicle immediately.</p>
       </div>
 
+      <!-- step 3 -->
       <div class="flow-card">
         <div class="flow-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -130,6 +138,7 @@
         <p>Insured Ro-Ro or containerized marine freight directly from Japan, UK, or Australia to Port Klang.</p>
       </div>
 
+      <!-- step 4 -->
       <div class="flow-card">
         <div class="flow-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -141,6 +150,7 @@
         <p>We handle all Royal Malaysian Customs Department duties, AP documentation, and excise clearance.</p>
       </div>
 
+      <!-- step 5 -->
       <div class="flow-card">
         <div class="flow-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -153,6 +163,7 @@
         <p>180-point Puspakom B2/B7 inspection, full detailing, and major service before registration.</p>
       </div>
 
+      <!-- step 6 -->
       <div class="flow-card">
         <div class="flow-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -167,40 +178,43 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="footer-container">
-    <div class="footer-brand">
+<!-- footer (same on every page, styles in style.css) -->
+<!-- footer: logo, about, showrooms, contact -->
+<footer class="main-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
       <a href="home.html" class="logo">
         <span class="logo-s">S</span>
         <span class="logo-car">CAR</span>
-        <span class="logo-tagline">
+        <span class="logo-text">
           PREMIUM<br>
           RECONDITIONED CARS
         </span>
       </a>
     </div>
 
-    <div class="footer-content">
-      <div class="rspace">
+    <div class="footer-cols">
+      <!-- column 1: about -->
+      <div class="footer-col">
         <h3>About Us</h3>
         <p>
           Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.
         </p>
-        <p class="footer-motto"><em><strong>Living The Dream</strong></em></p>
-        <p class="footer-copy"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
+        <p class="motto"><em><strong>Living The Dream</strong></em></p>
+        <p class="copyright"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
       </div>
 
-      <div class="footer-middle">
-        <div class="rspace">
+      <!-- column 2: showrooms and guarantee -->
+      <div class="footer-mid">
+        <div class="footer-col">
           <h3>Showrooms Around Here</h3>
-          <ul class="ul-in-footer">
-            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank" rel="noopener noreferrer">Shah Alam, Selangor</a></li>
-            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank" rel="noopener noreferrer">Puchong, Selangor</a></li>
-            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank" rel="noopener noreferrer">Subang Jaya, Selangor</a></li>
+          <ul class="showroom-list">
+            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank">Shah Alam, Selangor</a></li>
+            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank">Puchong, Selangor</a></li>
+            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank">Subang Jaya, Selangor</a></li>
           </ul>
         </div>
-
-        <div class="rspace">
+        <div class="footer-col">
           <h3>Direct Import Guarantee</h3>
           <p>
             Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.
@@ -208,10 +222,11 @@
         </div>
       </div>
 
-      <div class="red-box">
+      <!-- column 3: contact box -->
+      <div class="contact-box">
         <h3>For More Info Please Contact:</h3>
         <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
-        <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank" rel="noopener noreferrer">+60 12-278 5972</a></p>
+        <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
         <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
       </div>
     </div>

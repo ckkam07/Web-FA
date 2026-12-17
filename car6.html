@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Audi RS Q8 | SCAR</title>
+  <title>Mercedes-Benz S 450 | SCAR</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="car-detail.css">
   <script src="theme.js"></script>
@@ -13,26 +13,29 @@
 <body>
 
   <!-- header (same on every page, styles in style.css) -->
-  <header class="site-header">
-    <div class="header-container">
+  <header class="main-header">
+    <div class="header-inner">
       <a href="home.html" class="logo">
         <span class="logo-s">S</span>
         <span class="logo-car">CAR</span>
-        <span class="logo-tagline">
+        <span class="logo-text">
           PREMIUM<br>
           RECONDITIONED CARS
         </span>
       </a>
-      <nav class="navbar" aria-label="Main Navigation">
+
+      <nav class="nav-links">
         <a href="home.html">Home</a>
         <a href="allcar.html" class="active">Cars</a>
         <a href="about.html">About Us</a>
         <a href="team.html">Team</a>
         <a href="contact.html">Contact</a>
       </nav>
-      <div class="header-actions">
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Switch to Light Mode" title="Switch to Light Mode" aria-pressed="false">
-          <span class="theme-icon" aria-hidden="true">
+
+      <div class="header-right">
+        <!-- the icon and text inside are changed by theme.js -->
+        <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
+          <span class="theme-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"></circle>
               <line x1="12" y1="2" x2="12" y2="4"></line>
@@ -45,17 +48,15 @@
               <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
             </svg>
           </span>
-          <span class="theme-label">Light</span>
+          <span class="theme-text">Light</span>
         </button>
-        <a href="login.html" class="login-btn">
-          Login / Register
-        </a>
+        <a href="login.html" class="login-btn">Login / Register</a>
       </div>
     </div>
   </header>
 
   <main class="detail-page">
-    <p class="page-path">Home &rsaquo; Cars &rsaquo; Audi &rsaquo; <span>Audi RS Q8</span></p>
+    <p class="page-path">Home &rsaquo; Cars &rsaquo; Mercedes &rsaquo; <span>Mercedes-Benz S 450</span></p>
 
     <div class="two-cols">
 
@@ -65,17 +66,17 @@
         <!-- big picture with left / right arrows -->
         <div class="big-img">
           <button type="button" class="arrow left-arrow" onclick="changeSlide(-1)">&#10094;</button>
-          <img id="mainImg" src="Q8F.jpg" alt="Audi RS Q8">
+          <img id="mainImg" src="SF.png" alt="Mercedes-Benz S 450">
           <button type="button" class="arrow right-arrow" onclick="changeSlide(1)">&#10095;</button>
         </div>
 
         <!-- small pictures, click one to show it above -->
         <div class="small-imgs">
-          <img src="Q8F.jpg" class="small-img active" onclick="setSlide(0)" alt="Front">
-          <img src="Q8S.jpg" class="small-img" onclick="setSlide(1)" alt="Side">
-          <img src="Q8B.jpg" class="small-img" onclick="setSlide(2)" alt="Back">
-          <img src="Q81.jpg" class="small-img" onclick="setSlide(3)" alt="Dashboard">
-          <img src="Q82.jpg" class="small-img" onclick="setSlide(4)" alt="Display">
+          <img src="SF.png" class="small-img active" onclick="setSlide(0)" alt="Front">
+          <img src="SS.png" class="small-img" onclick="setSlide(1)" alt="Side">
+          <img src="SB.png" class="small-img" onclick="setSlide(2)" alt="Back">
+          <img src="S1.png" class="small-img" onclick="setSlide(3)" alt="Dashboard">
+          <img src="S2.png" class="small-img" onclick="setSlide(4)" alt="Display">
         </div>
 
         <div class="box">
@@ -92,8 +93,8 @@
         <div class="box">
           <h3><span class="red-line"></span>Vehicle Video</h3>
           <!-- poster = picture shown before the video plays -->
-          <video controls playsinline poster="Q8VB.jpeg" class="video">
-            <source src="Q8V.mp4" type="video/mp4">
+          <video controls playsinline poster="SVB.jpeg" class="video">
+            <source src="SV.mp4" type="video/mp4">
           </video>
         </div>
 
@@ -106,10 +107,10 @@
           </div>
 
           <div id="overview" class="tab-content active">
-            The Audi RS Q8 combines flagship SUV luxury with supercar-grade performance. Powered by a 4.0L V8 TFSI twin-turbo mild-hybrid engine paired with an 8-speed Tiptronic transmission and quattro permanent all-wheel drive for blistering acceleration and everyday versatility.
+            The Mercedes-Benz S 450 represents flagship executive luxury and effortless refinement. Powered by a 3.0L turbocharged inline-six mild-hybrid engine paired with a 9G-TRONIC automatic transmission and AIRMATIC air suspension for whisper-quiet, cloud-like ride comfort.
           </div>
           <div id="features" class="tab-content">
-            22-inch or 23-inch RS Alloy Wheels, RS Adaptive Air Suspension, All-Wheel Steering, HD Matrix LED Headlights, Audi Virtual Cockpit Plus with RS Runway Display, Bang &amp; Olufsen 3D Advanced Sound System, Valcona Leather RS Sport Seats with Ventilation &amp; Massage, Panoramic Glass Sunroof, 360&deg; Surround View Camera.
+            12.8-inch OLED Central Touchscreen Display, Burmester 3D Surround Sound System, AIRMATIC Air Suspension, Panoramic Sliding Sunroof, Active Ambient Lighting, Nappa Leather Executive Seats with Rear Tablet &amp; Massage, DIGITAL LIGHT Headlamps, 360&deg; Surround Camera, Driving Assistance Package.
           </div>
           <div id="inspection" class="tab-content">
             Passed SCAR 180-Point Reconditioned Vehicle Inspection with verified mileage, full service history, and clean chassis record.
@@ -119,26 +120,26 @@
 
       <!-- ===== right side: name, price, contact, specs ===== -->
       <div class="right-side">
-        <h1>Audi RS Q8</h1>
+        <h1>Mercedes-Benz S 450</h1>
 
         <div class="labels">
           <span class="label-red">Ready Stock</span>
           <span class="label-grey">Reconditioned</span>
         </div>
 
-        <p class="price">RM 1,000,000</p>
+        <p class="price">RM 820,000</p>
 
         <!-- year, mileage, gearbox, fuel -->
         <div class="car-facts">
           <div><span>Year</span><strong>2025</strong></div>
-          <div><span>Mileage</span><strong>6,500 km</strong></div>
-          <div><span>Transmission</span><strong>8-Speed Automatic</strong></div>
+          <div><span>Mileage</span><strong>5,000 km</strong></div>
+          <div><span>Transmission</span><strong>9-speed Automatic</strong></div>
           <div><span>Fuel Type</span><strong>Petrol</strong></div>
         </div>
 
         <!-- WhatsApp opens a chat with a message already typed -->
         <div class="contact-btns">
-          <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Audi%20RS%20Q8" target="_blank" class="whatsapp-btn">
+          <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Mercedes-Benz%20S%20450" target="_blank" class="whatsapp-btn">
             <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
           </a>
           <a href="tel:+60122785972" class="call-btn">
@@ -149,13 +150,13 @@
         <div class="box">
           <h3><span class="red-line"></span>Key Specifications</h3>
           <table class="specs">
-            <tr><td>Engine</td><td>4.0L V8 Twin-Turbo TFSI Mild-Hybrid</td></tr>
-            <tr><td>Maximum Power</td><td>600 hp</td></tr>
-            <tr><td>Torque</td><td>800 Nm</td></tr>
-            <tr><td>Drivetrain</td><td>AWD (quattro)</td></tr>
-            <tr><td>Colour</td><td>Mythos Black</td></tr>
+            <tr><td>Engine</td><td>3.0L Turbocharged Inline-6 Mild-Hybrid (M256)</td></tr>
+            <tr><td>Maximum Power</td><td>367 hp</td></tr>
+            <tr><td>Torque</td><td>500 Nm</td></tr>
+            <tr><td>Drivetrain</td><td>AWD (4MATIC)</td></tr>
+            <tr><td>Colour</td><td>Obsidian Black</td></tr>
             <tr><td>Seats</td><td>5</td></tr>
-            <tr><td>Body Type</td><td>SUV Coup&eacute;</td></tr>
+            <tr><td>Body Type</td><td>Sedan</td></tr>
           </table>
         </div>
       </div>
@@ -164,47 +165,53 @@
   </main>
 
   <!-- footer (same on every page, styles in style.css) -->
-  <footer class="site-footer">
-    <div class="footer-container">
-      <div class="footer-brand">
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
         <a href="home.html" class="logo">
           <span class="logo-s">S</span>
           <span class="logo-car">CAR</span>
-          <span class="logo-tagline">
+          <span class="logo-text">
             PREMIUM<br>
             RECONDITIONED CARS
           </span>
         </a>
       </div>
-      <div class="footer-content">
-        <div class="rspace">
+
+      <div class="footer-cols">
+        <!-- column 1: about -->
+        <div class="footer-col">
           <h3>About Us</h3>
           <p>
             Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.
           </p>
-          <p class="footer-motto"><em><strong>Living The Dream</strong></em></p>
-          <p class="footer-copy"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
+          <p class="motto"><em><strong>Living The Dream</strong></em></p>
+          <p class="copyright"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
         </div>
-        <div class="footer-middle">
-          <div class="rspace">
+
+        <!-- column 2: showrooms and guarantee -->
+        <div class="footer-mid">
+          <div class="footer-col">
             <h3>Showrooms Around Here</h3>
-            <ul class="ul-in-footer">
-              <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank" rel="noopener noreferrer">Shah Alam, Selangor</a></li>
-              <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank" rel="noopener noreferrer">Puchong, Selangor</a></li>
-              <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank" rel="noopener noreferrer">Subang Jaya, Selangor</a></li>
+            <ul class="showroom-list">
+              <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank">Shah Alam, Selangor</a></li>
+              <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank">Puchong, Selangor</a></li>
+              <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank">Subang Jaya, Selangor</a></li>
             </ul>
           </div>
-          <div class="rspace">
+          <div class="footer-col">
             <h3>Direct Import Guarantee</h3>
             <p>
               Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.
             </p>
           </div>
         </div>
-        <div class="red-box">
+
+        <!-- column 3: contact box -->
+        <div class="contact-box">
           <h3>For More Info Please Contact:</h3>
           <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
-          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank" rel="noopener noreferrer">+60 12-278 5972</a></p>
+          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
           <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
         </div>
       </div>
