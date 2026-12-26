@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 50">
+  <!-- sky and clouds -->
+  <rect width="146" height="50" fill="#5080b5"/>
+  <g fill="white">
+    <circle cx="14" cy="35" r="8"/>
+    <circle cx="26" cy="38" r="8"/>
+    <circle cx="122" cy="38" r="8"/>
+    <circle cx="135" cy="34" r="10"/>
+  </g>
+  <!-- road -->
+  <rect y="38" width="146" height="12" fill="#5b6470"/>
+  <path d="M0 45 H146" stroke="white" stroke-width="1.5" stroke-dasharray="8 8"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 146 50">
+  <!-- sky and stars -->
+  <rect width="146" height="50" fill="#1b2338"/>
+  <g fill="white">
+    <circle cx="12" cy="9" r="1"/>
+    <circle cx="16" cy="27" r="1"/>
+    <circle cx="40" cy="5" r="0.8"/>
+    <circle cx="104" cy="5" r="0.8"/>
+    <circle cx="134" cy="12" r="1"/>
+    <circle cx="126" cy="29" r="1"/>
+  </g>
+  <!-- road -->
+  <rect y="38" width="146" height="12" fill="#3a414b"/>
+  <path d="M0 45 H146" stroke="#e8b45b" stroke-width="1.5" stroke-dasharray="8 8"/>
+</svg>
