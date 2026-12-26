@@ -4,13 +4,11 @@
    so it does not mix with the other pages. */
 
 
-/* thin font for everything inside main (header and footer stay the same) */
+/* same font as the other pages, but the titles are not bold */
 .contact-page main {
   --soft-text: #c9ced6;
   --line: #6b727d;
-  font-family: "Jost", Arial, sans-serif;
-  font-weight: 400;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--scar-text);
   background-color: #262b33; /* lighter than the other pages */
@@ -40,7 +38,7 @@ html[data-theme="light"] .contact-page main {
 
 .contact-page h1 {
   margin: 0 0 14px;
-  font-size: 64px;
+  font-size: 54px;
   font-weight: 400;
   line-height: 1.1;
 }
@@ -63,7 +61,7 @@ html[data-theme="light"] .contact-page main {
 .contact-page .ways a {
   padding: 10px;
   border-left: 1px solid var(--line);
-  font-size: 24px;
+  font-size: 21px;
   text-decoration: none;
   color: var(--scar-text);
   transition: color 0.2s;
@@ -80,7 +78,7 @@ html[data-theme="light"] .contact-page main {
 
 .contact-page .ways span {
   display: block;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--soft-text);
 }
 
@@ -88,8 +86,8 @@ html[data-theme="light"] .contact-page main {
 /* ---------- form ---------- */
 .contact-page h2 {
   margin: 0;
-  font-size: 38px;
-  font-weight: 300;
+  font-size: 30px;
+  font-weight: 400;
   line-height: 1.2;
   text-align: center;
 }
@@ -115,7 +113,7 @@ html[data-theme="light"] .contact-page main {
 
 .contact-page label {
   display: block;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--soft-text);
 }
 
@@ -133,8 +131,7 @@ html[data-theme="light"] .contact-page main {
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   font-family: inherit;
-  font-size: 19px;
-  font-weight: 300;
+  font-size: 16px;
   color: var(--scar-text);
 }
 
@@ -167,8 +164,7 @@ html[data-theme="light"] .contact-page main {
   border: none;
   border-radius: 4px;
   font-family: inherit;
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 15px;
   color: white;
   cursor: pointer;
   transition: background-color 0.2s;
@@ -194,11 +190,11 @@ html[data-theme="light"] .contact-page main {
   }
 
   .contact-page h1 {
-    font-size: 44px;
+    font-size: 40px;
   }
 
   .contact-page h2 {
-    font-size: 32px;
+    font-size: 26px;
   }
 
   /* one under another, with a line between them */
