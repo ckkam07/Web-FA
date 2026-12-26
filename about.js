@@ -48,15 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---------- small helper functions ----------
 
-  // "Daniel Tan" -> "DT", "Daniel" -> "DA"
-  function getInitials(name) {
-    const words = name.trim().split(" ");
-    if (words.length === 1) {
-      return words[0].slice(0, 2).toUpperCase();
-    }
-    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-  }
-
   // change < and > so that if someone types HTML code in a review,
   // it is shown as text and does not change the page
   function safeText(text) {
@@ -86,19 +77,14 @@ document.addEventListener("DOMContentLoaded", function () {
       total += review.rating;
 
       html +=
-        '<div class="card review">' +
+        '<div class="text-box review">' +
           '<div>' +
             '<div class="stars">' + makeStars(review.rating) + '</div>' +
-            '<span class="bought-tag">Verified Purchase</span>' +
             '<p class="quote">&ldquo;' + safeText(review.comment) + '&rdquo;</p>' +
           '</div>' +
           '<div class="reviewer">' +
-            '<div class="initials">' + safeText(getInitials(review.name)) + '</div>' +
-            '<div class="reviewer-info">' +
-              '<strong class="reviewer-name">' + safeText(review.name) + '</strong>' +
-              '<span class="reviewer-car">' + safeText(review.car) + '</span>' +
-              '<span class="verified">&#10003; Verified Sourced</span>' +
-            '</div>' +
+            '<strong class="reviewer-name">' + safeText(review.name) + '</strong>' +
+            '<span class="reviewer-car">' + safeText(review.car) + '</span>' +
           '</div>' +
         '</div>';
     });
