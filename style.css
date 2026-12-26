@@ -3,6 +3,9 @@
    Used on every page: colours, light / dark mode, header and footer
    ===================================== */
 
+/* Jost font from Google Fonts (@import must be at the top of the file) */
+@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap");
+
 
 /* ---------- colours ---------- */
 /* dark mode is the default */
@@ -24,7 +27,6 @@
   --scar-text-soft: #d1d5db;
   --scar-muted: #9ca3af;
   --scar-nav-muted: #9696a7;
-  --scar-footer-box-bg: rgba(8, 8, 8, 0.35);
   --scar-font: Arial, Helvetica, sans-serif;
 }
 
@@ -46,7 +48,6 @@
   --scar-text-soft: #374151;
   --scar-muted: #4b5563;
   --scar-nav-muted: #475569;
-  --scar-footer-box-bg: #f8fafc;
 }
 
 
@@ -251,7 +252,16 @@ body {
   padding: 36px 4% 40px;
   background-color: var(--scar-header-bg);
   border-top: 2px solid var(--scar-header-border);
+  font-size: 16px;
+  line-height: 1.65;
   color: var(--scar-text-soft);
+}
+
+/* same font as the contact page */
+.main-footer h3,
+.main-footer p,
+.main-footer li {
+  font-family: "Jost", Arial, sans-serif;
 }
 
 .footer-inner {
@@ -259,106 +269,71 @@ body {
   margin: 0 auto;
 }
 
-.footer-logo {
-  margin-bottom: 18px;
-}
-
-/* 3 columns: about us, showrooms, contact box */
-.footer-cols {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr auto;
-  gap: 36px;
-  align-items: start;
-}
-
-/* the middle column has two parts on top of each other */
-.footer-mid {
+/* logo on the left, slogan on the right */
+.footer-top {
   display: flex;
-  flex-direction: column;
-  gap: 22px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--scar-border);
 }
 
-.footer-col h3 {
-  margin-bottom: 10px;
-  font-size: 18px;
-  font-weight: 800;
-  text-decoration: underline;
-  text-underline-offset: 4px; /* space between the text and the underline */
-  color: var(--scar-text);
+.footer-top .logo {
+  line-height: normal;
 }
 
-.footer-col p {
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--scar-text-soft);
-}
-
-/* "Living The Dream" */
-.footer-col .motto {
-  margin-top: 14px;
+.motto {
   color: var(--scar-accent-text);
 }
 
-.footer-col .copyright {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--scar-muted);
+/* 4 columns: about, showrooms, guarantee, contact */
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1.2fr auto 1.2fr auto;
+  gap: 52px;
+}
+
+.main-footer h3 {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--scar-text);
 }
 
 /* showroom links */
 .showroom-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+}
+
+.showroom-list li,
+.footer-contact p {
+  margin-bottom: 6px;
 }
 
 .showroom-list a {
-  font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   color: var(--scar-red);
-  transition: color 0.2s;
 }
 
-.showroom-list a:hover {
-  text-decoration: underline;
-  color: var(--scar-accent-text);
-}
-
-/* box with a red border on the right */
-.contact-box {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  width: 100%;
-  max-width: 320px;
-  padding: 20px 22px;
-  background-color: var(--scar-footer-box-bg);
-  border: 2px solid var(--scar-red);
-  border-radius: 12px;
-}
-
-.contact-box h3 {
-  margin-bottom: 4px;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--scar-text);
-}
-
-.contact-box p {
-  font-size: 15px;
-  color: var(--scar-text-soft);
-}
-
-.contact-box a {
-  font-weight: 600;
+.footer-contact a {
+  font-weight: 500;
   text-decoration: none;
   color: var(--scar-accent-text);
 }
 
-.contact-box a:hover {
+.showroom-list a:hover,
+.footer-contact a:hover {
   text-decoration: underline;
+}
+
+.copyright {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--scar-border);
+  font-size: 14px;
+  color: var(--scar-muted);
 }
 
 
@@ -430,15 +405,19 @@ body {
   }
 }
 
+/* footer in two columns */
+@media (max-width: 1120px) {
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
 /* footer in one column */
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .footer-cols {
     grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .contact-box {
-    max-width: 100%;
+    gap: 26px;
   }
 }
 

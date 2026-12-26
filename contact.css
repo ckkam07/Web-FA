@@ -1,307 +1,229 @@
-/* =====================================
-   Contact page (contact.css)
-   Header and footer styles are in style.css
-   ===================================== */
-
-/* every rule starts with .contact-page (the class on <body>)
-   so these styles only change this page */
+/* contact.css
+   Styles for contact.html only.
+   Every rule starts with .contact-page (class on <body>)
+   so it does not mix with the other pages. */
 
 
-/* ---------- top banner ---------- */
-.contact-page .top-banner {
-  min-height: 420px;
-  padding: 80px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  /* dark layer on top of the picture so the white text is easy to read */
-  background: linear-gradient(rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.35)), url("contact-bg.png");
-  background-size: cover;
-  background-position: center;
-  border-bottom: 3px solid var(--scar-red);
-  text-align: center;
-  color: white;
-}
-
-/* small red title in capital letters */
-.contact-page .small-title {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 4px;
-  color: var(--scar-red);
-}
-
-.contact-page .top-banner h1 {
-  margin: 18px 0;
-  font-size: 64px;
-  font-weight: 900;
-  line-height: 1.15;
-  color: white;
-  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
-}
-
-.contact-page .banner-sub {
+/* thin font for everything inside main (header and footer stay the same) */
+.contact-page main {
+  --soft-text: #c9ced6;
+  --line: #6b727d;
+  font-family: "Jost", Arial, sans-serif;
+  font-weight: 400;
   font-size: 18px;
-  color: #dddddd;
+  line-height: 1.7;
+  color: var(--scar-text);
+  background-color: #262b33; /* lighter than the other pages */
 }
 
-
-/* ---------- contact info + form ---------- */
-/* two columns: info on the left, form on the right */
-.contact-page .contact-area {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 64px;
-  align-items: start;
-  padding: 84px 6%;
+/* light mode uses the normal light colours */
+html[data-theme="light"] .contact-page main {
+  --soft-text: #4b5563;
+  --line: #9ca3af;
   background-color: var(--scar-bg);
 }
 
-.contact-page .contact-info h2 {
-  max-width: 550px;
-  margin: 18px 0 20px;
-  font-size: 48px;
-  font-weight: 900;
-  line-height: 1.15;
-  color: var(--scar-text);
-}
 
-/* short red line under the big title */
-.contact-page .contact-info h2::after {
-  content: "";
+/* ---------- picture and title ---------- */
+.contact-page .big-pic {
   display: block;
-  width: 75px;
-  height: 4px;
-  margin-top: 22px;
-  background-color: var(--scar-red);
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  object-position: center 75%;
 }
 
 .contact-page .intro {
-  max-width: 550px;
-  margin-bottom: 30px;
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--scar-muted);
-}
-
-/* phone, email, address, hours */
-.contact-page .info-row {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 22px 0;
-  border-bottom: 1px solid var(--scar-border);
-}
-
-/* red icon in a dark square */
-.contact-page .icon {
-  flex-shrink: 0;
-  width: 50px;
-  height: 50px;
-  background-color: #251412;
-  border: 1px solid #54221e;
-  border-radius: 4px;
-  font-size: 22px;
-  line-height: 50px;
+  padding: 80px 20px 70px;
   text-align: center;
-  color: var(--scar-red);
 }
 
-.contact-page .info-row h3 {
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  color: var(--scar-red);
+.contact-page h1 {
+  margin: 0 0 14px;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
-.contact-page .info-row p {
-  margin-top: 3px;
-  font-size: 16px;
+.contact-page .intro p {
+  margin: 0;
+  color: var(--soft-text);
+}
+
+
+/* ---------- WhatsApp, phone, email ---------- */
+.contact-page .ways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-page .ways a {
+  padding: 10px;
+  border-left: 1px solid var(--line);
+  font-size: 24px;
+  text-decoration: none;
   color: var(--scar-text);
-  overflow-wrap: anywhere; /* long email can break to the next line */
+  transition: color 0.2s;
+}
+
+/* no line before the first one */
+.contact-page .ways a:first-child {
+  border-left: none;
+}
+
+.contact-page .ways a:hover {
+  color: var(--scar-accent-text);
+}
+
+.contact-page .ways span {
+  display: block;
+  font-size: 16px;
+  color: var(--soft-text);
 }
 
 
 /* ---------- form ---------- */
-.contact-page .form-box {
-  padding: 40px;
-  background-color: var(--scar-surface);
-  border: 1px solid var(--scar-border);
-  border-top: 3px solid var(--scar-red);
-  border-radius: 6px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+.contact-page h2 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.2;
+  text-align: center;
 }
 
-.contact-page .form-box h2 {
-  font-size: 28px;
-  font-weight: 900;
-  color: var(--scar-text);
+.contact-page .form-part {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 120px 20px;
 }
 
-.contact-page .form-sub {
-  margin: 8px 0 25px;
-  font-size: 13px;
-  color: var(--scar-muted);
+/* 2 boxes in a row */
+.contact-page form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 48px;
+  margin-top: 50px;
 }
 
-.contact-page .form-box label {
+/* message box and button use the whole row */
+.contact-page .full {
+  grid-column: 1 / 3;
+}
+
+.contact-page label {
   display: block;
-  margin: 18px 0 8px;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: var(--scar-text-soft);
+  font-size: 16px;
+  color: var(--soft-text);
 }
 
-.contact-page .form-box input,
-.contact-page .form-box select,
-.contact-page .form-box textarea {
+/* only a line under each box */
+.contact-page input,
+.contact-page select,
+.contact-page textarea {
   display: block;
-  box-sizing: border-box; /* width 100% includes the padding */
+  box-sizing: border-box;
   width: 100%;
-  padding: 16px;
-  background-color: var(--scar-bg);
-  border: 1px solid var(--scar-border-strong);
-  border-radius: 4px;
-  outline: none;
+  height: 44px;
+  padding: 6px 0;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
   font-family: inherit;
-  font-size: 14px;
-  color: var(--scar-text);
-  transition: border-color 0.3s;
-}
-
-.contact-page .form-box input::placeholder,
-.contact-page .form-box textarea::placeholder {
-  color: #777777;
-}
-
-.contact-page .form-box select {
-  cursor: pointer;
-}
-
-/* dropdown list colours */
-.contact-page .form-box select option {
-  background-color: var(--scar-surface);
+  font-size: 19px;
+  font-weight: 300;
   color: var(--scar-text);
 }
 
-.contact-page .form-box textarea {
-  min-height: 150px;
+.contact-page textarea {
+  height: 100px;
   resize: vertical; /* can only be made taller, not wider */
 }
 
-/* red border on the box the user is typing in */
-.contact-page .form-box input:focus,
-.contact-page .form-box select:focus,
-.contact-page .form-box textarea:focus {
-  border-color: var(--scar-red);
+/* the list that opens needs its own background colour */
+.contact-page select option {
+  background-color: var(--scar-surface);
+  color: var(--scar-text);
 }
 
-/* gold button, turns light grey on hover */
+/* the line turns gold on the box the user is typing in */
+.contact-page input:focus,
+.contact-page select:focus,
+.contact-page textarea:focus {
+  outline: none;
+  border-bottom-color: var(--scar-accent-text);
+}
+
+.contact-page .send-row {
+  text-align: center;
+}
+
 .contact-page .send-btn {
-  display: block;
-  width: 100%;
-  margin-top: 22px;
-  padding: 16px;
-  background-color: var(--scar-gold);
-  border: 1px solid var(--scar-gold);
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  color: #252a30;
+  padding: 13px 48px;
+  background-color: var(--scar-red);
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 400;
+  color: white;
   cursor: pointer;
-  transition: background-color 0.3s, transform 0.3s;
+  transition: background-color 0.2s;
 }
 
 .contact-page .send-btn:hover {
-  background-color: #f5f5f5;
-  border-color: #cbd5e1;
-  transform: translateY(-3px);
+  background-color: var(--scar-red-hover);
 }
 
-/* green thank you message */
 .contact-page .message {
-  min-height: 25px;
-  margin-top: 15px;
-  font-size: 13px;
-  color: #4caf50;
+  margin: 18px 0 0;
 }
 
 
-/* ---------- light mode ---------- */
-[data-theme="light"] .contact-page .icon {
-  background-color: rgba(217, 38, 46, 0.1);
-  border-color: rgba(217, 38, 46, 0.3);
-}
-
-[data-theme="light"] .contact-page .form-box {
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-}
-
-[data-theme="light"] .contact-page .form-box input,
-[data-theme="light"] .contact-page .form-box select,
-[data-theme="light"] .contact-page .form-box textarea {
-  background-color: #f8fafc;
-}
-
-
-/* ---------- smaller laptop ---------- */
-@media (max-width: 1100px) {
-  .contact-page .contact-area {
-    gap: 36px;
-  }
-
-  .contact-page .contact-info h2 {
-    font-size: 40px;
-  }
-
-  .contact-page .form-box {
-    padding: 30px;
-  }
-}
-
-
-/* ---------- tablet and phone: one column ---------- */
+/* ---------- phone and small tablet ---------- */
 @media (max-width: 760px) {
-  .contact-page .top-banner {
-    min-height: 300px;
-    padding: 60px 20px;
+  .contact-page .big-pic {
+    height: 260px;
   }
 
-  .contact-page .top-banner h1 {
-    font-size: 36px;
+  .contact-page .intro {
+    padding: 50px 20px 40px;
   }
 
-  .contact-page .banner-sub {
-    font-size: 16px;
+  .contact-page h1 {
+    font-size: 44px;
   }
 
-  /* form goes under the contact info */
-  .contact-page .contact-area {
+  .contact-page h2 {
+    font-size: 32px;
+  }
+
+  /* one under another, with a line between them */
+  .contact-page .ways {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 50px 20px;
+    margin: 0 20px;
   }
 
-  .contact-page .contact-info h2 {
-    font-size: 30px;
+  .contact-page .ways a {
+    padding: 18px 0;
+    border-left: none;
+    border-top: 1px solid var(--line);
   }
 
-  .contact-page .form-box {
-    padding: 24px 18px;
+  .contact-page .form-part {
+    padding: 70px 20px;
   }
 
-  .contact-page .form-box h2 {
-    font-size: 22px;
+  .contact-page form {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 34px;
   }
 
-  .contact-page .info-row {
-    padding: 16px 0;
-  }
-
-  .contact-page .info-row p {
-    font-size: 14px;
+  .contact-page .full {
+    grid-column: 1;
   }
 }

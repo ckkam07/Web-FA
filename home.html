@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SCAR | Premium Reconditioned Cars</title>
   <!-- style.css = header, footer and colours shared by every page -->
+  <!-- font for the big headings on this page -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;1,800&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
   <!-- theme.js is loaded early so the saved light / dark mode shows straight away -->
@@ -67,9 +69,10 @@
       <source src="banner-video.mp4" type="video/mp4">
     </video>
     <div class="banner-text">
-      <p class="small-title">Japan &bull; UK &bull; Australia</p>
-      <h1>Premium Reconditioned Cars</h1>
-      <p class="banner-sub">Living the dream. Every car is inspected, Puspakom cleared and comes with a 5-year warranty.</p>
+      <div>
+        <h1>Living The <span class="gold">Dream</span></h1>
+        <p class="banner-sub">Premium reconditioned cars from Japan, UK and Australia</p>
+      </div>
       <div class="banner-btns">
         <a href="allcar.html" class="red-btn">Browse Cars</a>
         <a href="contact.html" class="outline-btn">Contact Us</a>
@@ -186,33 +189,29 @@
 
 <!-- footer (same on every page, styles in style.css) -->
 <!-- footer: logo, about, showrooms, contact -->
-<footer class="main-footer">
-  <div class="footer-inner">
-    <div class="footer-logo">
-      <a href="home.html" class="logo">
-        <span class="logo-s">S</span>
-        <span class="logo-car">CAR</span>
-        <span class="logo-text">
-          PREMIUM<br>
-          RECONDITIONED CARS
-        </span>
-      </a>
-    </div>
-
-    <div class="footer-cols">
-      <!-- column 1: about -->
-      <div class="footer-col">
-        <h3>About Us</h3>
-        <p>
-          Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.
-        </p>
-        <p class="motto"><em><strong>Living The Dream</strong></em></p>
-        <p class="copyright"><em>&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</em></p>
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <!-- logo on the left, slogan on the right -->
+      <div class="footer-top">
+        <a href="home.html" class="logo">
+          <span class="logo-s">S</span>
+          <span class="logo-car">CAR</span>
+          <span class="logo-text">
+            PREMIUM<br>
+            RECONDITIONED CARS
+          </span>
+        </a>
+        <p class="motto">Living The Dream</p>
       </div>
 
-      <!-- column 2: showrooms and guarantee -->
-      <div class="footer-mid">
-        <div class="footer-col">
+      <!-- 4 columns -->
+      <div class="footer-cols">
+        <div>
+          <h3>About Us</h3>
+          <p>Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.</p>
+        </div>
+
+        <div>
           <h3>Showrooms Around Here</h3>
           <ul class="showroom-list">
             <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank">Shah Alam, Selangor</a></li>
@@ -220,24 +219,23 @@
             <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank">Subang Jaya, Selangor</a></li>
           </ul>
         </div>
-        <div class="footer-col">
+
+        <div>
           <h3>Direct Import Guarantee</h3>
-          <p>
-            Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.
-          </p>
+          <p>Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.</p>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
+          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
+          <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
         </div>
       </div>
 
-      <!-- column 3: contact box -->
-      <div class="contact-box">
-        <h3>For More Info Please Contact:</h3>
-        <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
-        <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
-        <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
-      </div>
+      <p class="copyright">&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</p>
     </div>
-  </div>
-</footer>
+  </footer>
 
 </body>
 </html>
