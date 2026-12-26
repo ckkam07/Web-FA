@@ -3,8 +3,9 @@
    Used on every page: colours, light / dark mode, header and footer
    ===================================== */
 
-/* Jost font from Google Fonts (@import must be at the top of the file) */
-@import url("https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap");
+/* fonts from Google Fonts: Jost for the footer, Exo 2 for the logo
+   (@import must be at the top of the file) */
+@import url("https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Jost:wght@300;400;500&display=swap");
 
 
 /* ---------- colours ---------- */
@@ -98,37 +99,43 @@ body {
 .logo {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 1px;
   flex-shrink: 0;
   text-decoration: none;
 }
 
-/* big red S */
-.logo-s {
-  font-size: 66px;
-  font-weight: 900;
+/* .red-s and .gold-car are the SCAR words on the login pages */
+.logo-s,
+.logo-car,
+.red-s,
+.gold-car {
+  font-family: "Exo 2", Arial, sans-serif;
+  font-weight: 800;
   font-style: italic;
   line-height: 1;
+}
+
+/* big red S */
+.logo-s {
+  font-size: 58px;
   color: var(--scar-red);
 }
 
 /* gold CAR */
 .logo-car {
-  font-size: 37px;
-  font-weight: 900;
-  font-style: italic;
+  font-size: 38px;
   letter-spacing: 1px;
   color: var(--scar-gold);
 }
 
 /* "PREMIUM RECONDITIONED CARS" next to the logo */
 .logo-text {
-  margin-left: 10px;
-  padding-left: 12px;
+  margin-left: 16px;
+  padding-left: 16px;
   border-left: 1px solid #777777;
-  font-size: 10px;
-  font-weight: bold;
-  line-height: 1.4;
+  font-size: 11.5px;
+  letter-spacing: 0.3px;
+  line-height: 1.45;
   white-space: nowrap;
   color: white;
 }
@@ -436,7 +443,7 @@ body {
 
 
 /* ---------- tablet: links go to a second row under the logo ---------- */
-@media (max-width: 1145px) {
+@media (max-width: 1160px) {
   .logo-text {
     display: none;
   }
@@ -464,7 +471,7 @@ body {
 }
 
 /* footer in two columns */
-@media (max-width: 1145px) {
+@media (max-width: 1160px) {
   .footer-cols {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -491,7 +498,7 @@ body {
   }
 
   .logo-car {
-    font-size: 24px;
+    font-size: 27px;
   }
 
   .header-right {
