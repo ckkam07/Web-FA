@@ -12,8 +12,7 @@
   max-width: 1280px;
   margin: 0 auto;
   padding: 40px 60px 90px;
-  font-family: "Jost", Arial, sans-serif; /* same font as contact page and footer */
-  font-size: 17px;
+  font-size: 15px;
   line-height: 1.7;
   color: var(--scar-text-soft);
 }
@@ -25,16 +24,16 @@
 
 .about-page main h2 {
   margin: 0 0 14px;
-  font-size: 34px;
-  font-weight: 400;
+  font-size: 28px;
+  font-weight: bold;
   line-height: 1.25;
   color: var(--scar-text);
 }
 
 .about-page main h3 {
   margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 400;
+  font-size: 18px;
+  font-weight: bold;
   color: var(--scar-text);
 }
 
@@ -57,7 +56,8 @@
   border: 1px solid var(--scar-red);
   border-radius: 4px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: bold;
   text-decoration: none;
   transition: background-color 0.2s;
 }
@@ -112,8 +112,8 @@
 
 .about-page .top-banner h1 {
   margin: 0 0 14px;
-  font-size: 50px;
-  font-weight: 400;
+  font-size: 44px;
+  font-weight: bold;
   line-height: 1.15;
   color: white;
 }
@@ -144,19 +144,20 @@
 }
 
 .about-page .big-number {
-  font-size: 48px;
-  font-weight: 300;
+  font-size: 38px;
+  font-weight: bold;
   line-height: 1.2;
   color: var(--scar-accent-text);
 }
 
 .about-page .number-title {
-  font-size: 19px;
+  font-size: 15px;
+  font-weight: bold;
   color: var(--scar-text);
 }
 
 .about-page .number-text {
-  font-size: 15px;
+  font-size: 13px;
   color: var(--scar-muted);
 }
 
@@ -202,7 +203,7 @@
 }
 
 .about-page .two-boxes h2 {
-  font-size: 28px;
+  font-size: 22px;
 }
 
 .about-page .title {
@@ -235,16 +236,12 @@
 }
 
 .about-page .rating-avg {
-  font-size: 19px;
+  font-size: 18px;
   color: var(--scar-text);
 }
 
-.about-page .rating-avg strong {
-  font-weight: 400;
-}
-
 .about-page .rating-count {
-  font-size: 15px;
+  font-size: 13px;
   color: var(--scar-muted);
 }
 
@@ -274,12 +271,12 @@
 }
 
 .about-page .reviewer-name {
-  font-weight: 500;
+  font-weight: bold;
   color: var(--scar-text);
 }
 
 .about-page .reviewer-car {
-  font-size: 15px;
+  font-size: 13px;
   color: var(--scar-muted);
 }
 
@@ -311,7 +308,8 @@
 }
 
 .about-page .field label {
-  font-size: 15px;
+  font-size: 13px;
+  font-weight: bold;
 }
 
 .about-page .field input,
@@ -326,7 +324,7 @@
   border-radius: 4px;
   outline: none;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;
   color: var(--scar-text);
 }
 
@@ -363,7 +361,7 @@
 
 .about-page .star-text {
   margin-left: 8px;
-  font-size: 15px;
+  font-size: 14px;
 }
 
 /* message on the left, character count on the right */
@@ -371,7 +369,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 15px;
+  font-size: 13px;
 }
 
 .about-page .message.error {
@@ -446,7 +444,7 @@
   }
 
   .about-page main h2 {
-    font-size: 28px;
+    font-size: 24px;
   }
 
   .about-page .top-banner {
@@ -454,7 +452,7 @@
   }
 
   .about-page .top-banner h1 {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .about-page .two-boxes,
@@ -481,6 +479,12 @@
 
   .about-page .form-card {
     padding: 24px 18px;
+  }
+
+  /* 16px so iPhone does not zoom in when typing */
+  .about-page .field input,
+  .about-page .field textarea {
+    font-size: 16px;
   }
 
   /* buttons full width so they are easy to tap */
