@@ -60,120 +60,125 @@
 </header>
 
 <main>
-  <!-- big banner at the top of the home page -->
-  <div class="top-banner">
+  <!-- top banner: car video in the background -->
+  <section class="top-banner">
+    <video class="banner-video" autoplay muted loop playsinline>
+      <source src="Car-Video.mp4" type="video/mp4">
+    </video>
     <div class="banner-text">
-      <h1>PREMIUM RECONDITION CAR</h1>
-      <p>Living the dream</p>
-      <a href="allcar.html" class="white-btn">BROWSE CARS</a>
-    </div>
-  </div>
-
-  <!-- the 3 countries we import from, each picture links to the auction / sale site -->
-  <section class="import-part">
-    <h2 class="box import-title">Direct Import Cars (Japan / UK / Australia)</h2>
-
-    <div class="box">
-      <div class="countries">
-        <a href="https://jpauc.com/" target="_blank">
-          <img src="lexus.jpeg" alt="Lexus Japan Import">
-          <p>&#127471;&#127477; Japan Import (JPAuc)</p>
-        </a>
-        <a href="https://www.autotrader.co.uk/?postcode=LS19+6LW&refresh=true" target="_blank">
-          <img src="range.jpeg" alt="Range Rover UK Import">
-          <p>&#127468;&#127463; UK Import (Autotrader UK)</p>
-        </a>
-        <a href="https://www.autotrader.com.au/" target="_blank">
-          <img src="mercedes.jpeg" alt="Mercedes-Benz Australia Import">
-          <p>&#127462;&#127482; Australia Import (Autotrader AU)</p>
-        </a>
+      <p class="small-title">Japan &bull; UK &bull; Australia</p>
+      <h1>Premium Reconditioned Cars</h1>
+      <p class="banner-sub">Living the dream. Every car is inspected, Puspakom cleared and comes with a 5-year warranty.</p>
+      <div class="banner-btns">
+        <a href="allcar.html" class="red-btn">Browse Cars</a>
+        <a href="contact.html" class="outline-btn">Contact Us</a>
       </div>
     </div>
   </section>
 
+  <!-- 4 cars from the Cars page -->
+  <section class="part">
+    <div class="part-top">
+      <h2>Featured Cars</h2>
+      <a href="allcar.html" class="see-all">View all cars &rarr;</a>
+    </div>
+
+    <div class="car-row">
+      <a href="car8.html" class="car">
+        <img src="911f.png" alt="Porsche 911 GT3">
+        <div class="car-text">
+          <p class="car-year">2025</p>
+          <h3>Porsche 911 GT3</h3>
+          <p class="car-price">RM 1,150,000</p>
+        </div>
+      </a>
+      <a href="car1.html" class="car">
+        <img src="bmw-front.png" alt="BMW M4 Competition">
+        <div class="car-text">
+          <p class="car-year">2022</p>
+          <h3>BMW M4 Competition</h3>
+          <p class="car-price">RM 488,800</p>
+        </div>
+      </a>
+      <a href="car5.html" class="car">
+        <img src="SF.png" alt="Mercedes-Benz S 450">
+        <div class="car-text">
+          <p class="car-year">2025</p>
+          <h3>Mercedes-Benz S 450</h3>
+          <p class="car-price">RM 820,000</p>
+        </div>
+      </a>
+      <a href="car6.html" class="car">
+        <img src="Q8F.jpg" alt="Audi RS Q8">
+        <div class="car-text">
+          <p class="car-year">2025</p>
+          <h3>Audi RS Q8</h3>
+          <p class="car-price">RM 1,000,000</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- the 3 countries we import from, each picture opens the auction / sale site -->
+  <section class="part">
+    <div class="part-top">
+      <h2>Direct Import</h2>
+    </div>
+
+    <div class="country-row">
+      <a href="https://jpauc.com/" target="_blank"><img src="japan.jpg" alt="Direct import from Japan (JPAuc)"></a>
+      <a href="https://www.autotrader.co.uk/?postcode=LS19+6LW&refresh=true" target="_blank"><img src="england.jpg" alt="Direct import from England (Autotrader UK)"></a>
+      <a href="https://www.autotrader.com.au/" target="_blank"><img src="australia.jpg" alt="Direct import from Australia (Autotrader AU)"></a>
+    </div>
+  </section>
+
   <!-- 6 steps of buying a car from us -->
-  <section class="steps-part">
-    <div class="steps-title">
-      <span class="letter">A</span>
-      <span class="line"></span>
-      <h2>PURCHASE FLOW</h2>
+  <section class="part">
+    <div class="part-top">
+      <h2>How To Buy</h2>
     </div>
 
     <div class="steps">
-      <!-- step 1 -->
       <div class="step">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="6" y="3" width="12" height="18" rx="2" ry="2"></rect>
-          </svg>
-        </div>
-        <h3>1. Reservation</h3>
-        <p>Browse our live inventory online and lock in your chosen unit with a refundable booking fee.</p>
+        <span class="step-num">1</span>
+        <h3>Reservation</h3>
+        <p>Pick a car online and book it with a refundable fee.</p>
       </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <h3>Purchase</h3>
+        <p>We check the contract and auction report, then buy the car.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <h3>Shipping</h3>
+        <p>Insured shipping from Japan, UK or Australia to Port Klang.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <h3>Customs</h3>
+        <p>We handle all RMCD duties, AP and paperwork for you.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">5</span>
+        <h3>Inspection</h3>
+        <p>Puspakom inspection, full detailing and a major service.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">6</span>
+        <h3>Delivery</h3>
+        <p>Delivered to your door with the 5-year warranty started.</p>
+      </div>
+    </div>
+  </section>
 
-      <!-- step 2 -->
-      <div class="step">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
-            <line x1="12" y1="6.5" x2="12" y2="17.5"></line>
-          </svg>
-        </div>
-        <h3>2. Purchase</h3>
-        <p>Once the contract &amp; auction report are verified, we secure your vehicle immediately.</p>
-      </div>
-
-      <!-- step 3 -->
-      <div class="step">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1"></path>
-            <path d="M4 18l-1-5h18l-2 4"></path>
-            <path d="M5 13V7h8l4 6"></path>
-            <path d="M7 7V4h3v3"></path>
-          </svg>
-        </div>
-        <h3>3. Shipping</h3>
-        <p>Insured Ro-Ro or containerized marine freight directly from Japan, UK, or Australia to Port Klang.</p>
-      </div>
-
-      <!-- step 4 -->
-      <div class="step">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="8" width="18" height="12" rx="2"></rect>
-            <path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
-        </div>
-        <h3>4. RMCD Customs</h3>
-        <p>We handle all Royal Malaysian Customs Department duties, AP documentation, and excise clearance.</p>
-      </div>
-
-      <!-- step 5 -->
-      <div class="step">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"></circle>
-            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
-            <polyline points="8.5 11.2 10.2 13 13.8 9.5"></polyline>
-          </svg>
-        </div>
-        <h3>5. Inspection</h3>
-        <p>180-point Puspakom B2/B7 inspection, full detailing, and major service before registration.</p>
-      </div>
-
-      <!-- step 6 -->
-      <div class="step">
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3l8 4v5c0 5.25-3.4 9.74-8 11c-4.6-1.26-8-5.75-8-11V7l8-4z"></path>
-            <polyline points="9 12 11 14 15 10"></polyline>
-          </svg>
-        </div>
-        <h3>6. Delivery</h3>
-        <p>White-glove enclosed flatbed delivery straight to your doorstep with 5-year warranty activation.</p>
-      </div>
+  <!-- last box before the footer -->
+  <section class="bottom-banner">
+    <h2>Looking for your dream car?</h2>
+    <p>Tell us what you want and we will find it for you.</p>
+    <div class="banner-btns">
+      <a href="https://wa.me/60122785972" target="_blank" class="red-btn">WhatsApp Us</a>
+      <a href="allcar.html" class="outline-btn">Browse Cars</a>
     </div>
   </section>
 </main>

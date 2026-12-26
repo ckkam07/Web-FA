@@ -4,229 +4,290 @@
    so it does not mix with the other pages. */
 
 
-/* ---------- top banner with the car picture ---------- */
+/* ---------- top banner with the video ---------- */
 .home-page .top-banner {
   position: relative;
-  z-index: 1;
+  overflow: hidden;
   display: flex;
-  justify-content: center;
   align-items: center;
-  height: 450px;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.48)), url("banner.png");
-  background-size: cover;
-  background-position: center;
-  text-align: center;
-  color: white;
-  box-shadow: 0 15px 35px rgba(237, 52, 59, 0.45); /* red glow under the banner */
+  min-height: 520px;
+  padding: 0 55px;
+  background-color: #000000; /* shows before the video loads */
+}
+
+/* video fills the whole banner */
+.home-page .banner-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* dark on the left so the text is easy to read */
+.home-page .top-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0.2) 100%);
 }
 
 .home-page .banner-text {
-  padding: 0 20px;
+  position: relative;
+  z-index: 1; /* above the video and the dark layer */
+  max-width: 560px;
 }
 
-.home-page .banner-text h1 {
-  margin: 0 0 8px 0;
-  font-size: 48px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  color: white;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
-}
-
-.home-page .banner-text p {
-  margin: 0 0 24px 0;
-  font-size: 20px;
-  font-weight: 600;
+.home-page .small-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   color: var(--scar-gold);
 }
 
-.home-page .white-btn {
+.home-page .banner-text h1 {
+  margin: 0 0 16px;
+  font-size: 52px;
+  line-height: 1.1;
+  color: white;
+}
+
+.home-page .banner-sub {
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d1d5db;
+}
+
+.home-page .banner-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-page .red-btn,
+.home-page .outline-btn {
   display: inline-block;
-  padding: 13px 28px;
-  background-color: white;
+  padding: 13px 26px;
   border-radius: 6px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
+  font-weight: bold;
   text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.home-page .red-btn {
+  background-color: var(--scar-red);
+  color: white;
+}
+
+.home-page .red-btn:hover {
+  background-color: var(--scar-red-hover);
+}
+
+.home-page .outline-btn {
+  border: 1px solid white;
+  color: white;
+}
+
+.home-page .outline-btn:hover {
+  background-color: white;
   color: #20252b;
-  transition: background-color 0.25s, transform 0.2s;
-}
-
-.home-page .white-btn:hover {
-  background-color: var(--scar-gold);
-  transform: translateY(-2px);
 }
 
 
-/* ---------- import countries (Japan / UK / Australia) ---------- */
-.home-page .import-part {
-  margin-top: 48px;
+/* ---------- every part of the page (cars, import, steps) ---------- */
+.home-page .part {
+  margin: 60px 55px;
 }
 
-/* dark box with a red border, used for the title and the pictures */
-.home-page .box {
-  margin: 20px 55px;
-  padding: 20px;
-  background-color: var(--scar-bg-elevated);
-  border: 2px solid var(--scar-red);
-  border-radius: 12px;
+/* heading with a red line on the left, and a link on the right */
+.home-page .part-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.home-page .part-top h2 {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid var(--scar-red);
+  font-size: 26px;
   color: var(--scar-text);
 }
 
-.home-page .import-title {
-  font-size: 19px;
-  font-weight: 800;
+.home-page .see-all {
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--scar-accent-text);
 }
 
-/* 3 pictures side by side */
-.home-page .countries {
-  display: flex;
+.home-page .see-all:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------- featured cars ---------- */
+.home-page .car-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
-.home-page .countries a {
-  flex: 1;
-  min-width: 0; /* stops the pictures from making the page too wide */
-  text-align: center;
+.home-page .car {
+  overflow: hidden;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border);
+  border-radius: 12px;
   text-decoration: none;
   color: var(--scar-text);
+  transition: transform 0.2s, border-color 0.2s;
 }
 
-.home-page .countries img {
+.home-page .car:hover {
+  transform: translateY(-4px);
+  border-color: var(--scar-red);
+}
+
+.home-page .car img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 8px;
-  transition: transform 0.3s;
 }
 
-.home-page .countries p {
-  margin: 12px 0 0 0;
+.home-page .car-text {
+  padding: 14px 16px 18px;
+}
+
+.home-page .car-year {
+  margin: 0;
+  font-size: 13px;
+  color: var(--scar-muted);
+}
+
+.home-page .car h3 {
+  margin: 4px 0 8px;
+  font-size: 17px;
+}
+
+.home-page .car-price {
+  margin: 0;
+  font-size: 18px;
   font-weight: bold;
-}
-
-.home-page .countries a:hover img {
-  transform: scale(1.02);
-}
-
-.home-page .countries a:hover p {
   color: var(--scar-accent-text);
 }
 
 
-/* ---------- purchase flow (6 steps) ---------- */
-.home-page .steps-part {
-  margin: 50px 55px 65px;
+/* ---------- direct import (3 pictures) ---------- */
+.home-page .country-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-/* small "A" tag, short line and the heading */
-.home-page .steps-title {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+/* the pictures are squares, cut a bit off the top and bottom so they are not too tall */
+.home-page .country-row img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.3s;
 }
 
-.home-page .letter {
-  padding: 2px 8px;
-  background-color: rgba(237, 52, 59, 0.12);
-  border: 1.5px solid var(--scar-red);
-  border-radius: 4px 10px 10px 4px;
-  font-size: 12px;
-  font-weight: bold;
-  color: var(--scar-red);
+.home-page .country-row a:hover img {
+  transform: scale(1.03);
 }
 
-.home-page .line {
-  width: 20px;
-  height: 2px;
-  background-color: #666666;
-}
 
-.home-page .steps-title h2 {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  color: var(--scar-text);
-}
-
-/* 3 steps in a row on a computer */
+/* ---------- how to buy (6 steps) ---------- */
 .home-page .steps {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
 .home-page .step {
-  padding: 36px 26px;
-  background-color: #111318;
-  border: 1px solid #222630;
-  border-radius: 16px;
+  padding: 22px;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border);
+  border-radius: 12px;
+}
+
+/* red circle with the step number */
+.home-page .step-num {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+  border-radius: 50%;
+  background-color: var(--scar-red);
   text-align: center;
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-}
-
-.home-page .step:hover {
-  border-color: rgba(237, 52, 59, 0.55);
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(237, 52, 59, 0.14);
-}
-
-/* red square with the icon */
-.home-page .step-icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 22px;
-  background-color: rgba(237, 52, 59, 0.12);
-  border: 1px solid rgba(237, 52, 59, 0.35);
-  border-radius: 16px;
-  color: var(--scar-red);
-}
-
-.home-page .step-icon svg {
-  width: 26px;
-  height: 26px;
+  font-weight: bold;
+  color: white;
 }
 
 .home-page .step h3 {
-  margin: 0 0 12px 0;
+  margin: 12px 0 6px;
   font-size: 18px;
-  font-weight: 700;
   color: var(--scar-text);
 }
 
 .home-page .step p {
-  max-width: 290px;
-  margin: 0 auto;
-  font-size: 15px;
+  margin: 0;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--scar-muted);
 }
 
 
+/* ---------- box at the bottom ---------- */
+.home-page .bottom-banner {
+  margin: 60px 55px 70px;
+  padding: 44px 28px;
+  background: radial-gradient(circle at 50% 100%, rgba(237, 52, 59, 0.3), transparent 70%), #12141a;
+  border: 1px solid var(--scar-border);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.home-page .bottom-banner h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: white;
+}
+
+.home-page .bottom-banner p {
+  margin: 0 0 24px;
+  color: #c3c8d0;
+}
+
+.home-page .bottom-banner .banner-btns {
+  justify-content: center;
+}
+
+
 /* ---------- light mode ---------- */
-[data-theme="light"] .home-page .top-banner {
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
-}
-
-[data-theme="light"] .home-page .box {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-}
-
+/* the banner and the bottom box stay dark, only the cards change */
+[data-theme="light"] .home-page .car,
 [data-theme="light"] .home-page .step {
-  background-color: var(--scar-surface);
-  border-color: var(--scar-border-strong);
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
 }
 
 
-/* ---------- tablet: 2 steps in a row ---------- */
-@media (max-width: 960px) {
+/* ---------- tablet ---------- */
+@media (max-width: 1000px) {
+  .home-page .car-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
   .home-page .steps {
     grid-template-columns: 1fr 1fr;
   }
@@ -236,27 +297,69 @@
 /* ---------- phone ---------- */
 @media (max-width: 760px) {
   .home-page .top-banner {
-    height: 360px;
+    min-height: 460px;
+    padding: 0 20px;
   }
 
   .home-page .banner-text h1 {
-    font-size: 32px;
+    font-size: 36px;
   }
 
-  .home-page .box {
-    margin: 16px 20px;
+  .home-page .part {
+    margin: 40px 20px;
   }
 
-  /* pictures go one under another */
-  .home-page .countries {
-    flex-direction: column;
+  .home-page .part-top h2 {
+    font-size: 22px;
   }
 
-  .home-page .steps-part {
-    margin: 35px 20px 50px;
+  /* country pictures one under another, so the words can be read */
+  .home-page .country-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 
   .home-page .steps {
     grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* number on the left, title and text on the right */
+  .home-page .step {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 14px;
+    padding: 16px;
+  }
+
+  .home-page .step h3 {
+    margin: 6px 0 4px;
+  }
+
+  .home-page .step p {
+    grid-column: 2;
+  }
+
+  .home-page .bottom-banner {
+    margin: 40px 20px 50px;
+    padding: 34px 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .home-page .car-row {
+    gap: 12px;
+  }
+
+  .home-page .car-text {
+    padding: 10px 12px 14px;
+  }
+
+  .home-page .car h3 {
+    font-size: 15px;
+  }
+
+  .home-page .car-price {
+    font-size: 15px;
   }
 }
