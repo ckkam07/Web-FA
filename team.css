@@ -1,107 +1,89 @@
 /* =====================================
    Our Team page (team.css)
-   Header and footer styles are in style.css
+   Header and footer styles are in style.css,
+   colours (--scar-...) also come from style.css
    ===================================== */
 
 /* every rule starts with .team-page (the class on <body>)
    so these styles only change this page */
 
+/* same colours as the contact page */
+.team-page main {
+  --soft-text: #c9ced6;
+  --card-color: #1b1f25;
+  padding-bottom: 90px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--scar-text);
+  background-color: #262b33;
+}
 
-/* ---------- top banner ---------- */
-.team-page .top-banner {
-  min-height: 550px;
-  padding: 90px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  /* dark layer on top of the picture so the white text is easy to read */
-  background: linear-gradient(rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0.78)), url("RRD-b.png");
-  background-size: cover;
-  background-position: center;
-  border-bottom: 3px solid var(--scar-red);
+[data-theme="light"] .team-page main {
+  --soft-text: #4b5563;
+  --card-color: white;
+  background-color: var(--scar-bg);
+}
+
+.team-page main p {
+  margin: 0;
+  color: var(--soft-text);
+}
+
+
+/* ---------- picture and title ---------- */
+.team-page .big-pic {
+  display: block;
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+  /* the bottom of the picture fades into the background */
+  -webkit-mask-image: linear-gradient(black 65%, transparent);
+  mask-image: linear-gradient(black 65%, transparent);
+}
+
+.team-page .intro {
+  padding: 30px 20px 50px;
   text-align: center;
-  color: white;
 }
 
-/* small red title in capital letters */
-.team-page .small-title {
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 4px;
-  color: var(--scar-red);
+.team-page .intro h1 {
+  margin: 0 0 14px;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1.1;
 }
 
-.team-page .top-banner h1 {
-  margin: 18px 0;
-  font-size: 64px;
-  font-weight: 900;
-  line-height: 1.15;
-  color: white;
-  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
-}
-
-.team-page .banner-sub {
-  font-size: 18px;
-  color: #dddddd;
+.team-page .intro p {
+  font-size: 16px;
 }
 
 
 /* ---------- team members ---------- */
-.team-page .team-area {
-  padding: 84px 8%;
-  background-color: var(--scar-bg);
-}
-
-.team-page .heading {
-  margin-bottom: 50px;
-  text-align: center;
-}
-
-/* title with a red line under it */
-.team-page .heading h2 {
-  display: inline-block;
-  margin: 12px 0;
-  padding-bottom: 12px;
-  border-bottom: 3px solid var(--scar-red);
-  font-size: 38px;
-  color: var(--scar-text);
-}
-
-.team-page .heading-sub {
-  margin-top: 12px;
-  font-size: 15px;
-  color: var(--scar-muted);
-}
-
-/* 4 cards in one row */
 .team-page .team-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 40px;
 }
 
 .team-page .member {
   overflow: hidden; /* the zoomed photo stays inside the card */
-  background-color: var(--scar-surface);
-  border: 1px solid var(--scar-border);
-  border-top: 3px solid var(--scar-red);
+  background-color: var(--card-color);
   border-radius: 6px;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-
-/* card moves up and glows red on hover */
-.team-page .member:hover {
-  transform: translateY(-8px);
-  border-color: var(--scar-red);
-  box-shadow: 0 10px 30px rgba(237, 52, 59, 0.22);
 }
 
 /* black and white photo, turns to colour on hover */
-.team-page .member img {
+.team-page .photo {
+  height: 320px;
+  overflow: hidden;
+}
+
+.team-page .photo img {
   display: block;
   width: 100%;
-  height: 280px;
+  height: 100%;
   object-fit: cover;
   filter: grayscale(100%);
   transition: filter 0.4s, transform 0.4s;
@@ -113,149 +95,106 @@
 }
 
 .team-page .member-info {
-  padding: 24px;
+  padding: 22px 22px 26px;
 }
 
-/* small red text on top, e.g. "MARKETING" */
-.team-page .member-tag {
-  font-size: 10px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  color: var(--scar-red);
-}
-
-.team-page .member-info h3 {
-  margin-top: 10px;
+.team-page .member h2 {
+  margin: 0;
   font-size: 21px;
-  color: var(--scar-text);
+  font-weight: 400;
 }
 
-.team-page .job {
-  margin: 6px 0 15px;
-  font-size: 13px;
-  font-weight: bold;
-  color: var(--scar-red);
+.team-page .member .job {
+  margin-bottom: 12px;
+  color: var(--scar-accent-text);
 }
 
-.team-page .desc {
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--scar-muted);
+.team-page .member .desc {
+  font-size: 14px;
 }
 
 .team-page .portfolio {
-  font-size: 13px;
-  font-weight: bold;
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--scar-text);
   text-decoration: none;
-  color: var(--scar-accent-text);
-  transition: color 0.2s;
 }
 
 .team-page .portfolio:hover {
-  text-decoration: underline;
-  color: var(--scar-red);
+  color: var(--scar-accent-text);
 }
 
 
-/* ---------- bottom banner ---------- */
-.team-page .bottom-banner {
-  padding: 75px 20px;
-  background-color: var(--scar-bg-elevated);
-  border-top: 1px solid var(--scar-border);
+/* ---------- last part ---------- */
+.team-page .last-part {
+  padding: 80px 20px 0;
   text-align: center;
 }
 
-.team-page .bottom-banner h2 {
-  font-size: 38px;
-  font-weight: 900;
-  color: var(--scar-text);
+.team-page .last-part h2 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.25;
 }
 
-.team-page .bottom-banner p {
-  margin: 15px 0 28px;
-  color: var(--scar-muted);
-}
-
-/* gold button, turns light grey on hover */
-.team-page .gold-btn {
+.team-page .red-btn {
   display: inline-block;
-  padding: 15px 32px;
-  background-color: var(--scar-gold);
-  border: 1px solid var(--scar-gold);
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
+  margin-top: 26px;
+  padding: 11px 48px;
+  background-color: var(--scar-red);
+  border-radius: 4px;
+  color: white;
   text-decoration: none;
-  color: #252a30;
-  transition: background-color 0.3s, transform 0.3s;
+  transition: background-color 0.2s;
 }
 
-.team-page .gold-btn:hover {
-  background-color: #f5f5f5;
-  border-color: #cbd5e1;
-  transform: translateY(-3px);
-}
-
-
-/* ---------- light mode ---------- */
-[data-theme="light"] .team-page .member {
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+.team-page .red-btn:hover {
+  background-color: var(--scar-red-hover);
 }
 
 
 /* ---------- tablet: 2 cards in a row ---------- */
-@media (max-width: 1100px) {
+@media (max-width: 1000px) {
   .team-page .team-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .team-page .top-banner h1 {
-    font-size: 52px;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 
 /* ---------- phone: 1 card in a row ---------- */
-@media (max-width: 760px) {
-  .team-page .top-banner {
-    min-height: 360px;
-    padding: 60px 20px;
+@media (max-width: 600px) {
+  .team-page main {
+    padding-bottom: 60px;
   }
 
-  .team-page .top-banner h1 {
-    font-size: 36px;
+  .team-page .big-pic {
+    height: 280px;
   }
 
-  .team-page .banner-sub {
-    font-size: 16px;
+  .team-page .intro {
+    padding: 25px 20px 35px;
   }
 
-  .team-page .team-area {
-    padding: 50px 20px;
-  }
-
-  .team-page .heading {
-    margin-bottom: 32px;
-  }
-
-  .team-page .heading h2 {
-    font-size: 30px;
+  .team-page .intro h1 {
+    font-size: 40px;
   }
 
   .team-page .team-list {
     grid-template-columns: 1fr;
+    padding: 0 20px;
   }
 
-  .team-page .member img {
-    height: 320px;
+  .team-page .photo {
+    height: 360px;
   }
 
-  .team-page .bottom-banner {
-    padding: 50px 20px;
+  .team-page .last-part {
+    padding-top: 55px;
   }
 
-  .team-page .bottom-banner h2 {
+  .team-page .last-part h2 {
     font-size: 26px;
   }
 }
