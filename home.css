@@ -9,9 +9,9 @@
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: flex-end; /* text sits at the bottom, under the car */
-  min-height: 620px;
-  padding: 0 55px 36px;
+  align-items: center;
+  min-height: 520px;
+  padding: 0 55px;
   background-color: #000000;
 }
 
@@ -23,10 +23,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom; /* moves the car up a bit, away from the text */
 }
 
-/* black fade at the bottom so the text is easy to read */
+/* dark layer on top of the video, darker on the left so the text is easy to read */
 .home-page .top-banner::after {
   content: "";
   position: absolute;
@@ -34,40 +33,35 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 22%, rgba(0, 0, 0, 0) 45%);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0) 75%);
 }
 
-/* title on the left, buttons on the right */
 .home-page .banner-text {
   position: relative;
   z-index: 1; /* above the video and the dark layer */
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  width: 100%;
+  max-width: 560px;
+}
+
+.home-page .small-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--scar-gold);
 }
 
 .home-page .banner-text h1 {
-  margin: 0 0 6px;
-  font-family: "Barlow Condensed", Arial, sans-serif;
-  font-size: 84px;
-  font-weight: 800;
-  font-style: italic;
-  line-height: 1;
-  text-transform: uppercase;
+  margin: 0 0 16px;
+  font-size: 52px;
+  line-height: 1.1;
   color: white;
 }
 
-.home-page .gold {
-  color: #e8b45b;
-}
-
 .home-page .banner-sub {
-  margin: 0;
-  font-family: "Barlow Condensed", Arial, sans-serif;
-  font-size: 22px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  margin: 0 0 28px;
+  font-size: 17px;
+  line-height: 1.6;
   color: #d1d5db;
 }
 
@@ -79,9 +73,8 @@
 
 .home-page .red-btn,
 .home-page .outline-btn {
-  width: 150px; /* both buttons are the same size */
-  padding: 13px 0;
-  text-align: center;
+  display: inline-block;
+  padding: 13px 26px;
   border-radius: 6px;
   font-weight: bold;
   text-decoration: none;
@@ -89,7 +82,6 @@
 }
 
 .home-page .red-btn {
-  border: 1px solid var(--scar-red);
   background-color: var(--scar-red);
   color: white;
 }
@@ -126,11 +118,7 @@
   margin: 0;
   padding-left: 12px;
   border-left: 4px solid var(--scar-red);
-  font-family: "Barlow Condensed", Arial, sans-serif;
-  font-size: 34px;
-  font-weight: 800;
-  font-style: italic;
-  text-transform: uppercase;
+  font-size: 26px;
   color: var(--scar-text);
 }
 
@@ -287,37 +275,8 @@
 }
 
 
-/* ---------- very wide screen: taller banner so the car roof is not cut ---------- */
-@media (min-width: 1500px) {
-  .home-page .top-banner {
-    min-height: 760px;
-  }
-}
-
-
 /* ---------- tablet ---------- */
 @media (max-width: 1000px) {
-  /* video only at the top, the text and buttons are under it */
-  .home-page .banner-video {
-    height: 72%;
-  }
-
-  .home-page .top-banner::after {
-    background: linear-gradient(to top, #000000 28%, rgba(0, 0, 0, 0) 60%);
-  }
-
-  .home-page .banner-text {
-    display: block;
-  }
-
-  .home-page .banner-text h1 {
-    font-size: 72px;
-  }
-
-  .home-page .banner-sub {
-    margin-bottom: 20px;
-  }
-
   .home-page .car-row {
     grid-template-columns: 1fr 1fr;
   }
@@ -331,17 +290,17 @@
 /* ---------- phone ---------- */
 @media (max-width: 760px) {
   .home-page .top-banner {
-    min-height: 500px;
-    padding: 0 20px 30px;
+    min-height: 460px;
+    padding: 0 20px;
+  }
+
+  /* text covers the whole width on a phone, so make the video darker everywhere */
+  .home-page .top-banner::after {
+    background: rgba(0, 0, 0, 0.65);
   }
 
   .home-page .banner-text h1 {
-    font-size: 48px;
-  }
-
-  .home-page .banner-sub {
-    font-size: 17px;
-    letter-spacing: 0;
+    font-size: 36px;
   }
 
   .home-page .part {
@@ -349,7 +308,7 @@
   }
 
   .home-page .part-top h2 {
-    font-size: 28px;
+    font-size: 22px;
   }
 
   /* country pictures one under another */
@@ -395,11 +354,5 @@
 
   .home-page .car-price {
     font-size: 15px;
-  }
-}
-
-@media (max-width: 350px) {
-  .home-page .banner-text h1 {
-    font-size: 42px;
   }
 }
