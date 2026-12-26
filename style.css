@@ -214,12 +214,6 @@ body {
   transition: left 0.4s;
 }
 
-/* the old icon and text in the html are not used now */
-.theme-icon svg,
-.theme-text {
-  display: none;
-}
-
 /* stars: one small dot, copied with box-shadow */
 .theme-btn::before {
   content: "";
