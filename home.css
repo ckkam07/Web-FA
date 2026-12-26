@@ -12,7 +12,7 @@
   align-items: center;
   min-height: 520px;
   padding: 0 55px;
-  background-color: #000000; /* shows before the video loads */
+  background-color: #000000;
 }
 
 /* video fills the whole banner */
@@ -25,7 +25,7 @@
   object-fit: cover;
 }
 
-/* dark on the left so the text is easy to read */
+/* dark layer on top of the video, darker on the left so the text is easy to read */
 .home-page .top-banner::after {
   content: "";
   position: absolute;
@@ -33,7 +33,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.45) 60%, rgba(0, 0, 0, 0.2) 100%);
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.45) 40%, rgba(0, 0, 0, 0) 75%);
 }
 
 .home-page .banner-text {
@@ -192,18 +192,36 @@
   gap: 20px;
 }
 
-/* the pictures are squares, cut a bit off the top and bottom so they are not too tall */
+.home-page .country-row a {
+  overflow: hidden;
+  background-color: var(--scar-surface);
+  border: 1px solid var(--scar-border);
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--scar-text);
+  transition: border-color 0.2s;
+}
+
+.home-page .country-row a:hover {
+  border-color: var(--scar-red);
+}
+
 .home-page .country-row img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: 12px;
-  transition: transform 0.3s;
 }
 
-.home-page .country-row a:hover img {
-  transform: scale(1.03);
+.home-page .country-row p {
+  margin: 0;
+  padding: 14px;
+  font-weight: bold;
+}
+
+.home-page .country-row a:hover p {
+  color: var(--scar-accent-text);
 }
 
 
@@ -248,35 +266,10 @@
 }
 
 
-/* ---------- box at the bottom ---------- */
-.home-page .bottom-banner {
-  margin: 60px 55px 70px;
-  padding: 44px 28px;
-  background: radial-gradient(circle at 50% 100%, rgba(237, 52, 59, 0.3), transparent 70%), #12141a;
-  border: 1px solid var(--scar-border);
-  border-radius: 14px;
-  text-align: center;
-}
-
-.home-page .bottom-banner h2 {
-  margin: 0 0 8px;
-  font-size: 28px;
-  color: white;
-}
-
-.home-page .bottom-banner p {
-  margin: 0 0 24px;
-  color: #c3c8d0;
-}
-
-.home-page .bottom-banner .banner-btns {
-  justify-content: center;
-}
-
-
 /* ---------- light mode ---------- */
-/* the banner and the bottom box stay dark, only the cards change */
+/* the banner stays dark, only the cards change */
 [data-theme="light"] .home-page .car,
+[data-theme="light"] .home-page .country-row a,
 [data-theme="light"] .home-page .step {
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
 }
@@ -301,6 +294,11 @@
     padding: 0 20px;
   }
 
+  /* text covers the whole width on a phone, so make the video darker everywhere */
+  .home-page .top-banner::after {
+    background: rgba(0, 0, 0, 0.65);
+  }
+
   .home-page .banner-text h1 {
     font-size: 36px;
   }
@@ -313,7 +311,7 @@
     font-size: 22px;
   }
 
-  /* country pictures one under another, so the words can be read */
+  /* country pictures one under another */
   .home-page .country-row {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -338,11 +336,6 @@
 
   .home-page .step p {
     grid-column: 2;
-  }
-
-  .home-page .bottom-banner {
-    margin: 40px 20px 50px;
-    padding: 34px 20px;
   }
 }
 
