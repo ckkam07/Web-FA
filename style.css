@@ -165,37 +165,83 @@ body {
 .header-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 26px;
   flex-shrink: 0;
 }
 
+/* light / dark mode switch: a day sky with a sun, or a night sky with a moon */
 .theme-btn {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  position: relative;
+  overflow: hidden; /* hides the clouds outside the switch */
+  flex-shrink: 0;
+  width: 76px;
   height: 36px;
-  padding: 0 11px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 6px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: #f8fafc;
+  background-color: #1b2338;
+  border: none;
+  border-radius: 18px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition: background-color 0.4s;
 }
 
-.theme-btn:hover {
-  background-color: rgba(232, 180, 91, 0.18);
-  border-color: var(--scar-gold);
-  color: var(--scar-gold);
+.theme-btn:focus-visible {
+  outline: 2px solid var(--scar-gold);
+  outline-offset: 3px;
 }
 
-/* keeps the sun / moon icon in the middle */
+/* the round part: moon in dark mode (on the right) */
 .theme-icon {
-  display: flex;
+  position: absolute;
+  z-index: 1; /* on top of the clouds */
+  top: 4px;
+  left: 44px;
+  width: 28px;
+  height: 28px;
+  /* 3 grey spots on the moon */
+  background: radial-gradient(circle at 35% 35%, #a3abb8 0 4px, transparent 4.5px),
+    radial-gradient(circle at 68% 52%, #a3abb8 0 3px, transparent 3.5px),
+    radial-gradient(circle at 40% 73%, #a3abb8 0 2.5px, transparent 3px),
+    #d3d8e0;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45), inset 1px 1px 2px rgba(255, 255, 255, 0.7);
+  transition: left 0.4s;
+}
+
+/* the old icon and text in the html are not used now */
+.theme-icon svg,
+.theme-text {
+  display: none;
+}
+
+/* stars: one small dot, copied with box-shadow */
+.theme-btn::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 12px;
+  width: 2px;
+  height: 2px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 10px 5px white, 21px -1px white, 3px 14px white, 25px 12px white, 14px 17px white;
+  transition: transform 0.4s;
+}
+
+/* clouds: one circle, copied with box-shadow (white in front, light blue behind) */
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 16px;
+  height: 16px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow: 12px -1px white, 24px -5px white, 34px -13px 0 2px white, 40px -22px 0 2px white,
+    -9px 3px white, 6px -5px #b9d0e8, 18px -8px #b9d0e8, 28px -15px 0 1px #b9d0e8,
+    33px -25px 0 2px #b9d0e8;
+  transform: translateY(40px); /* below the switch in dark mode */
+  transition: transform 0.4s;
 }
 
 /* login button with a moving border */
@@ -353,15 +399,24 @@ body {
 }
 
 [data-theme="light"] .theme-btn {
-  background-color: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #1e293b;
+  /* blue circles around the sun */
+  background: radial-gradient(circle at 18px 50%, #82a6d0 0 24px, #6f97c7 24px 36px, #5d88bb 36px 48px, #4d79ae 48px);
+  box-shadow: 0 0 0 1px #aab6c5, 0 2px 5px rgba(15, 23, 42, 0.25); /* grey line so the white clouds do not mix with the white header */
 }
 
-[data-theme="light"] .theme-btn:hover {
-  background-color: #e2e8f0;
-  border-color: var(--scar-red);
-  color: var(--scar-red);
+/* sun on the left */
+[data-theme="light"] .theme-icon {
+  left: 4px;
+  background: #e8cb50;
+}
+
+/* stars go up, clouds come in */
+[data-theme="light"] .theme-btn::before {
+  transform: translateY(-40px);
+}
+
+[data-theme="light"] .theme-btn::after {
+  transform: none;
 }
 
 
@@ -378,7 +433,7 @@ body {
 
 
 /* ---------- tablet: links go to a second row under the logo ---------- */
-@media (max-width: 1120px) {
+@media (max-width: 1145px) {
   .logo-text {
     display: none;
   }
@@ -406,7 +461,7 @@ body {
 }
 
 /* footer in two columns */
-@media (max-width: 1120px) {
+@media (max-width: 1145px) {
   .footer-cols {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -437,13 +492,7 @@ body {
   }
 
   .header-right {
-    gap: 10px;
-  }
-
-  .theme-btn {
-    height: 32px;
-    padding: 0 9px;
-    font-size: 12px;
+    gap: 14px;
   }
 
   .login-btn {
@@ -461,10 +510,10 @@ body {
   }
 }
 
-/* very small phone: only the icon on the light / dark button */
+/* very small phone */
 @media (max-width: 400px) {
-  .theme-text {
-    display: none;
+  .theme-btn {
+    zoom: 0.75; /* smaller switch so it fits next to the login button */
   }
 
   .nav-links a {
