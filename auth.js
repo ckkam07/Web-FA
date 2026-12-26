@@ -159,6 +159,9 @@ document.addEventListener("DOMContentLoaded", function () {
       sessionStorage.setItem("scarRegisterName", name);
       sessionStorage.setItem("scarRegisterEmail", email);
 
+      // log the new member in
+      localStorage.setItem("scarLoggedIn", email);
+
       showToast("Account created! Redirecting...");
       setTimeout(function () {
         window.location.href = "register-success.html";
@@ -191,8 +194,8 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // remember the email to show on login-success.html
-      sessionStorage.setItem("scarLoginEmail", account.email);
+      // save who is logged in
+      localStorage.setItem("scarLoggedIn", account.email);
 
       showToast("Login successful! Redirecting...");
       setTimeout(function () {
@@ -227,7 +230,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ---------- login-success.html: show who logged in ----------
   const userEmail = document.getElementById("userEmail");
-  const loginEmail = sessionStorage.getItem("scarLoginEmail");
+  const loginEmail = localStorage.getItem("scarLoggedIn");
 
   if (userEmail && loginEmail) {
     userEmail.textContent = loginEmail;

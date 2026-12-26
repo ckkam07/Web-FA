@@ -10,10 +10,10 @@
   <link rel="stylesheet" href="home.css">
   <!-- theme.js is loaded early so the saved light / dark mode shows straight away -->
   <script src="theme.js"></script>
-  <script src="js/script.js" defer></script>
+  <script src="login-status.js" defer></script>
 </head>
 
-<body>
+<body class="home-page">
 
 <!-- header (same on every page, styles in style.css) -->
 <!-- top bar: logo, menu, theme button, login -->
@@ -61,20 +61,20 @@
 
 <main>
   <!-- big banner at the top of the home page -->
-  <div class="banner">
-    <div class="banner-content">
+  <div class="top-banner">
+    <div class="banner-text">
       <h1>PREMIUM RECONDITION CAR</h1>
       <p>Living the dream</p>
-      <a href="allcar.html" class="banner-btn">BROWSE CARS</a>
+      <a href="allcar.html" class="white-btn">BROWSE CARS</a>
     </div>
   </div>
 
   <!-- the 3 countries we import from, each picture links to the auction / sale site -->
-  <section class="import-section">
-    <h2 id="direct-import-heading" class="section-box section-box-title">Direct Import Cars (Japan / UK / Australia)</h2>
+  <section class="import-part">
+    <h2 class="box import-title">Direct Import Cars (Japan / UK / Australia)</h2>
 
-    <div class="section-box">
-      <div class="image-row">
+    <div class="box">
+      <div class="countries">
         <a href="https://jpauc.com/" target="_blank">
           <img src="lexus.jpeg" alt="Lexus Japan Import">
           <p>&#127471;&#127477; Japan Import (JPAuc)</p>
@@ -92,17 +92,17 @@
   </section>
 
   <!-- 6 steps of buying a car from us -->
-  <section class="flow-section">
-    <div class="section-header">
-      <span class="tag-badge">A</span>
-      <span class="header-line"></span>
-      <h2 id="purchase-flow-heading">PURCHASE FLOW</h2>
+  <section class="steps-part">
+    <div class="steps-title">
+      <span class="letter">A</span>
+      <span class="line"></span>
+      <h2>PURCHASE FLOW</h2>
     </div>
 
-    <div class="flow-grid">
+    <div class="steps">
       <!-- step 1 -->
-      <div class="flow-card">
-        <div class="flow-icon">
+      <div class="step">
+        <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="6" y="3" width="12" height="18" rx="2" ry="2"></rect>
           </svg>
@@ -112,8 +112,8 @@
       </div>
 
       <!-- step 2 -->
-      <div class="flow-card">
-        <div class="flow-icon">
+      <div class="step">
+        <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0"></path>
@@ -125,8 +125,8 @@
       </div>
 
       <!-- step 3 -->
-      <div class="flow-card">
-        <div class="flow-icon">
+      <div class="step">
+        <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1a2.4 2.4 0 0 1 2-1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2-1"></path>
             <path d="M4 18l-1-5h18l-2 4"></path>
@@ -139,8 +139,8 @@
       </div>
 
       <!-- step 4 -->
-      <div class="flow-card">
-        <div class="flow-icon">
+      <div class="step">
+        <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="8" width="18" height="12" rx="2"></rect>
             <path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -151,8 +151,8 @@
       </div>
 
       <!-- step 5 -->
-      <div class="flow-card">
-        <div class="flow-icon">
+      <div class="step">
+        <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
@@ -164,8 +164,8 @@
       </div>
 
       <!-- step 6 -->
-      <div class="flow-card">
-        <div class="flow-icon">
+      <div class="step">
+        <div class="step-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3l8 4v5c0 5.25-3.4 9.74-8 11c-4.6-1.26-8-5.75-8-11V7l8-4z"></path>
             <polyline points="9 12 11 14 15 10"></polyline>
