@@ -35,15 +35,17 @@
 /* ---------- picture on the left, form on the right ---------- */
 .viewing-page .book-area {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.3fr 1fr;
   gap: 44px;
 }
 
-/* height auto = the photo is not cut, so the whole car can be seen */
+/* the photo is always as tall as the form */
 .viewing-page .car-img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 0;
+  min-height: 100%;
+  object-fit: cover;
   border-radius: 8px;
 }
 
@@ -207,6 +209,12 @@
   .viewing-page .book-area {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  /* photo on top of the form, not cut */
+  .viewing-page .car-img {
+    height: auto;
+    min-height: 0;
   }
 
   /* buttons go under the text */
