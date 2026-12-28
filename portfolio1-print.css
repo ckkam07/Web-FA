@@ -1,0 +1,88 @@
+/* used only when my portfolio is printed (media="print" in the HTML) */
+
+@page {
+  margin: 15mm;
+}
+
+/* not needed on paper */
+.main-header,
+.main-footer,
+.big-name,
+.my-photo,
+.cv-btn,
+.projects img {
+  display: none;
+}
+
+/* black words on white paper */
+.my-page,
+.my-page main,
+.my-page main * {
+  background: white;
+  color: black;
+}
+
+.my-page main {
+  font-size: 11pt;
+  line-height: 1.4;
+}
+
+.top {
+  height: auto;
+  padding: 0;
+  text-align: left;
+}
+
+.top-text {
+  position: static;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.content {
+  padding: 12pt 0 0;
+}
+
+.content section {
+  margin-bottom: 14pt;
+  break-inside: avoid;
+}
+
+.my-page h2 {
+  margin-bottom: 6pt;
+  font-size: 16pt;
+}
+
+.content h3 {
+  font-size: 12pt;
+}
+
+.about p,
+.small,
+.doc {
+  font-size: 11pt;
+}
+
+/* skills become words, no circles */
+.skills {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.circle {
+  width: auto;
+  height: auto;
+  margin: 0;
+  font-size: 12pt;
+  animation: none;
+}
+
+.projects,
+.two-cols {
+  grid-template-columns: 1fr 1fr;
+  gap: 20pt;
+}
+
+.item {
+  padding: 6pt 0;
+}

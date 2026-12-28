@@ -3,128 +3,247 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lee Jun Lin | CV</title>
+  <title>Lee Jun Lin | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio1.css">
-  <script src="portfolio1.js" defer></script>
+  <link rel="stylesheet" href="portfolio1-print.css" media="print">
+  <script src="theme.js"></script>
+  <script src="login-status.js" defer></script>
+  <script src="viewing.js" defer></script>
 </head>
-<body>
+<body class="my-page">
 
-  <!-- button to print the CV or save it as PDF -->
-  <div class="btn-bar">
-    <button type="button" id="printBtn">Print / Save as PDF</button>
-  </div>
+  <!-- header (same on every page, styles in style.css) -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">
+        <span class="logo-s">S</span>
+        <span class="logo-car">CAR</span>
+        <span class="logo-text">
+          PREMIUM<br>
+          RECONDITIONED CARS
+        </span>
+      </a>
 
-  <!-- the CV page -->
-  <div class="cv">
-    <!-- top part: photo, name, intro and contact -->
-    <header>
-      <div class="top-left">
-        <img src="IMG_1985.JPG" alt="Lee Jun Lin" class="photo">
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="allcar.html">Cars</a>
+        <a href="about.html">About Us</a>
+        <a href="team.html" class="active">Team</a>
+        <a href="contact.html">Contact</a>
+        <!-- the number is changed by viewing.js -->
+      </nav>
+
+      <div class="header-right">
+        <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
+        <!-- light / dark mode switch, the picture is made in style.css -->
+        <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="login.html" class="login-btn">Login / Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- top part: big name behind my photo -->
+    <section class="top">
+      <p class="big-name" aria-hidden="true">JUN LIN</p>
+      <img src="jun-lin.webp" alt="Lee Jun Lin" class="my-photo">
+
+      <div class="top-text">
         <h1>Lee Jun Lin</h1>
+        <p>Computer Science student at Sunway University. I build simple, easy to use websites.</p>
       </div>
 
-      <div class="top-right">
-        <p class="title">Computer Science Student | Front-End Developer</p>
-        <p class="about">
-          First-year Computer Science student at Sunway University. In group projects I built the
-          login, registration and password reset pages for a car dealer website, and a Python
-          playlist manager. I work mainly with HTML, CSS and JavaScript, use Git and GitHub with
-          my team, and also know some Python and Java.
-        </p>
-        <div class="contact">
-          <span>Subang Jaya, Selangor</span>
-          <span>+60 16-267-0517</span>
-          <a href="mailto:25074048@imail.sunway.edu.my">25074048@imail.sunway.edu.my</a>
-        </div>
-      </div>
-    </header>
+      <a href="cv/LeeJunLin_CV.pdf" download class="cv-btn">Download CV</a>
+    </section>
 
-    <main>
-      <!-- Skills section -->
+    <div class="content">
+
+      <section class="about">
+        <h2>About Me</h2>
+        <p>I am a first-year Computer Science student. In my group projects I built the login, registration and password reset pages for the SCAR website, and worked on a playlist manager in Python. I mostly use HTML, CSS and JavaScript, and I share my work with my team on GitHub.</p>
+      </section>
+
+      <!-- the circles are made with CSS only, change --value for the level -->
       <section>
         <h2>Skills</h2>
-        <!-- two columns: technical and soft skills -->
         <div class="skills">
-          <div>
-            <h3>Technical</h3>
-            <ul>
-              <li>HTML5 (semantic tags, forms)</li>
-              <li>CSS3 (Flexbox, Grid, media queries)</li>
-              <li>JavaScript (DOM, form validation, localStorage)</li>
-              <li>Python, Java</li>
-              <li>Git and GitHub</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Soft Skills</h3>
-            <ul>
-              <li>Teamwork in group projects</li>
-              <li>Problem solving</li>
-              <li>Time management</li>
-            </ul>
-          </div>
+          <div class="skill">
+          <div class="circle" style="--value: 85%">85%</div>
+          <p>HTML5</p>
+        </div>
+          <div class="skill">
+          <div class="circle" style="--value: 80%">80%</div>
+          <p>CSS3</p>
+        </div>
+          <div class="skill">
+          <div class="circle" style="--value: 65%">65%</div>
+          <p>JavaScript</p>
+        </div>
+          <div class="skill">
+          <div class="circle" style="--value: 65%">65%</div>
+          <p>Python</p>
+        </div>
+          <div class="skill">
+          <div class="circle" style="--value: 60%">60%</div>
+          <p>Git</p>
+        </div>
+          <div class="skill">
+          <div class="circle" style="--value: 45%">45%</div>
+          <p>Java</p>
+        </div>
         </div>
       </section>
 
-      <!-- Projects section -->
-      <section>
+      <section id="projects">
         <h2>Projects</h2>
         <div class="projects">
-          <div class="project">
-            <!-- the dot on the left line -->
-            <span class="dot"></span>
-            <h3>SCAR: Reconditioned Car Dealer Website</h3>
-            <p class="date">Group project, 2026</p>
-            <ul>
-              <li>Built the member login, registration and password reset pages, with HTML, CSS and JS in separate files</li>
-              <li>Wrote the navigation bar and media queries so the site works on desktop and mobile</li>
-            </ul>
-          </div>
+          <article>
+            <img src="scar-website.jpg" alt="Home page of the SCAR website">
+            <h3>SCAR Car Dealer Website</h3>
+            <p class="small">Group project, 2026 | HTML, CSS, JavaScript</p>
+            <p>I built the login, 3-step registration and password reset pages, and the navigation bar for desktop and phone.</p>
+            <p class="links">
+              <a href="home.html">View website</a>
+              <a href="login.html">Login page</a>
+              <a href="https://github.com/ckkam07/Web-FA" target="_blank">GitHub</a>
+            </p>
+          </article>
 
-          <div class="project">
-            <span class="dot"></span>
-            <h3>MOODIFY: Music Playlist Manager</h3>
-            <p class="date">Group project, 2026</p>
-            <ul>
-              <li>Menu-driven Python program for managing music playlists</li>
-              <li>Users can add and remove songs and edit playlist details</li>
-              <li>Song and listening records are saved in text files</li>
-              <li>Tested the program together with my teammates</li>
-            </ul>
-          </div>
+          <article>
+            <img src="moodify.svg" alt="Yellow music bars">
+            <h3>MOODIFY Playlist Manager</h3>
+            <p class="small">Group project, 2026 | Python</p>
+            <p>A menu program to add songs, remove songs and edit playlists. The records are saved in text files.</p>
+          </article>
         </div>
       </section>
 
-      <!-- Education section -->
+      <div class="two-cols">
+        <section>
+          <h2>Foundation Projects</h2>
+          <div class="item">
+            <p class="small">Foundation group project</p>
+            <h3>Electricity from Footsteps</h3>
+            <p>My group built a model of Sunway to promote using the steps of people walking to make electricity.</p>
+          </div>
+          <div class="item">
+            <p class="small">Foundation group research, Semester 3</p>
+            <h3>Overprotection and Young People</h3>
+            <p>My group researched whether being overprotected affects the direction young people take in the future.</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Volunteer Work</h2>
+          <div class="item">
+            <p class="small">Charity kitchen</p>
+            <h3>Dapur Kinrara</h3>
+            <p>I volunteered in the kitchen and cooked meals for people who cannot afford food.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="two-cols">
+        <section>
+          <h2>Education</h2>
+          <div class="item">
+            <p class="small">2026 to present</p>
+            <h3>Sunway University</h3>
+            <p>Bachelor of Computer Science (Hons)</p>
+          </div>
+          <div class="item">
+            <p class="small">2025 to 2026</p>
+            <h3>Sunway College</h3>
+            <p>Foundation, CGPA 3.5</p>
+          </div>
+          <div class="item">
+            <h3>IGCSE</h3>
+            <p>3A and 4B</p>
+          </div>
+        </section>
+
+        <section>
+          <h2>Achievements</h2>
+          <div class="item">
+            <h3>CGPA 3.5</h3>
+            <p>Finished my foundation at Sunway College and continued to a degree.</p>
+          </div>
+          <div class="item">
+            <h3>3A and 4B</h3>
+            <p>My results in the IGCSE exams.</p>
+          </div>
+          <div class="item">
+            <h3>Two group projects</h3>
+            <p>A car dealer website and a Python program in my first year.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- add my transcript and certificates here -->
       <section>
-        <h2>Education</h2>
-        <div class="school">
-          <h3>Sunway University, 2026 to present</h3>
-          <ul>
-            <li>Bachelor of Computer Science (Hons)</li>
-            <li>Courses: Web Development, Computer Mathematics, Programming Principles, Computer Organisation</li>
+        <h2>Documents</h2>
+        <a href="cv/LeeJunLin_CV.pdf" target="_blank" class="doc">
+          <span>Curriculum Vitae</span>
+          <span>Open PDF</span>
+        </a>
+      </section>
+
+      <p class="email">Email me: <a href="mailto:25074048@imail.sunway.edu.my">25074048@imail.sunway.edu.my</a></p>
+
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <!-- logo on the left, slogan on the right -->
+      <div class="footer-top">
+        <a href="home.html" class="logo">
+          <span class="logo-s">S</span>
+          <span class="logo-car">CAR</span>
+          <span class="logo-text">
+            PREMIUM<br>
+            RECONDITIONED CARS
+          </span>
+        </a>
+        <p class="motto">Living The Dream</p>
+      </div>
+
+      <!-- 4 columns -->
+      <div class="footer-cols">
+        <div>
+          <h3>About Us</h3>
+          <p>Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.</p>
+        </div>
+
+        <div>
+          <h3>Showrooms Around Here</h3>
+          <ul class="showroom-list">
+            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank">Shah Alam, Selangor</a></li>
+            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank">Puchong, Selangor</a></li>
+            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank">Subang Jaya, Selangor</a></li>
           </ul>
         </div>
 
-        <div class="school">
-          <h3>Sunway College, 2025 to 2026</h3>
-          <ul>
-            <li>CGPA: 3.5</li>
-          </ul>
+        <div>
+          <h3>Direct Import Guarantee</h3>
+          <p>Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.</p>
         </div>
-      </section>
 
-      <!-- Achievements section -->
-      <section>
-        <h2>Achievements</h2>
-        <ul>
-          <li>Finished Sunway College with a CGPA of 3.5 and continued to a degree in Computer Science</li>
-          <li>Completed two group projects in my first year: a car dealer website and a Python program</li>
-          <li>Worked with my team on GitHub to build a website with 8 car pages, a member login and a contact form</li>
-        </ul>
-      </section>
-    </main>
-  </div>
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
+          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
+          <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
+        </div>
+      </div>
+
+      <p class="copyright">&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</p>
+    </div>
+  </footer>
 
 </body>
 </html>

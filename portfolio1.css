@@ -1,251 +1,350 @@
-/* colours used in the page */
+/* Lee Jun Lin's portfolio page (header, footer and colours are in style.css) */
+
 :root {
-  --dark-red: #5c1d24;
-  --red: #8c2d38;
-  --grey: #6b6364;
-  --line: #d8cfd0;
+  --cream: #f1ede6;
+  --ink: #1d1c1a;
+  --ink-soft: #4d4942;
+  --page-width: 1280px;
 }
 
-/* remove default spacing */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* lets the skill circle move smoothly from 0% */
+@property --value {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
 }
 
-/* page background and font */
-body {
-  font-family: "Segoe UI", Arial, sans-serif;
-  background-color: #ece8e8;
-  color: #2b2b2b;
-  padding: 28px 16px 48px;
-  line-height: 1.55;
+.my-page main {
+  font-family: "Jost", Arial, sans-serif;
+  line-height: 1.6;
 }
 
-/* print button */
-.btn-bar {
-  max-width: 820px;
-  margin: 0 auto 12px;
-  text-align: right;
+.my-page h2 {
+  margin-bottom: 26px;
+  font-family: "Exo 2", Arial, sans-serif;
+  font-size: 38px;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
-#printBtn {
-  padding: 9px 18px;
-  border: none;
+
+/* ---------- top part ---------- */
+
+.top {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+  background-color: var(--cream);
+  color: var(--ink);
+}
+
+.big-name {
+  position: absolute;
+  top: 70px;
+  width: 100%;
+  font-family: "Exo 2", Arial, sans-serif;
+  font-size: min(18.5vw, 280px);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  word-spacing: 0.3em;
+  animation: fade-in 0.8s ease both;
+}
+
+/* photo is in front of the name */
+.my-photo {
+  position: absolute;
+  bottom: 0;
+  left: 51.5%;
+  width: 430px;
+  transform: translateX(-50%);
+  animation: move-up 0.9s ease both;
+}
+
+.top-text {
+  position: absolute;
+  bottom: 60px;
+  left: max(40px, calc((100% - var(--page-width)) / 2));
+  width: 240px;
+}
+
+.top-text h1 {
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.top-text p {
+  color: var(--ink-soft);
+}
+
+.cv-btn {
+  position: absolute;
+  right: max(40px, calc((100% - var(--page-width)) / 2));
+  bottom: 64px;
+  padding: 14px 28px;
   border-radius: 6px;
-  background-color: var(--dark-red);
+  background-color: var(--ink);
   color: white;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background-color 0.2s;
 }
 
-#printBtn:hover {
-  background-color: var(--red);
+.cv-btn:hover {
+  background-color: var(--ink-soft);
 }
 
-/* white CV box in the middle */
-.cv {
-  max-width: 820px;
+
+/* ---------- below the top part ---------- */
+
+.content {
+  max-width: calc(var(--page-width) + 80px);
   margin: 0 auto;
-  background-color: white;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 70px 40px 80px;
 }
 
-/* top part (dark red header) */
-header {
-  display: flex;
-  align-items: center;
-  gap: 36px;
-  padding: 34px 44px;
-  background-color: var(--dark-red);
-  color: white;
+.content section {
+  margin-bottom: 70px;
 }
 
-.top-left {
-  width: 190px;
-  flex-shrink: 0;
+.about p {
+  max-width: 820px;
+  font-size: 20px;
+}
+
+.small {
+  font-size: 15px;
+  color: var(--scar-muted);
+}
+
+.content h3 {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+
+/* ---------- skills ---------- */
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 24px;
   text-align: center;
 }
 
-/* round profile photo */
-.photo {
+/* dark ring for the level, page colour in the middle */
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 120px;
   height: 120px;
-  margin-bottom: 14px;
+  margin: 0 auto 10px;
   border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.25);
-  object-fit: cover;
+  background:
+    radial-gradient(var(--scar-bg) 61%, transparent 62%),
+    conic-gradient(var(--scar-text) var(--value), var(--scar-border-strong) 0);
+  font-size: 24px;
+  animation: fill-circle 1.5s ease;
 }
 
-h1 {
-  font-size: 22px;
-}
 
-.top-right {
-  flex: 1;
-}
+/* ---------- projects ---------- */
 
-.title {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-
-.about {
-  font-size: 13px;
-  line-height: 1.65;
-  opacity: 0.9;
-  margin-bottom: 18px;
-}
-
-/* contact info in one row */
-.contact {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 22px;
-  font-size: 13px;
-}
-
-.contact a {
-  color: white;
-  text-decoration: none;
-}
-
-.contact a:hover {
-  text-decoration: underline;
-}
-
-/* main part (skills, projects, education) */
-main {
-  padding: 36px 48px 46px;
-}
-
-section {
-  margin-bottom: 30px;
-}
-
-/* section titles */
-h2 {
-  font-size: 18px;
-  color: var(--red);
-  margin-bottom: 14px;
-}
-
-h3 {
-  font-size: 15px;
-  margin-bottom: 3px;
-}
-
-/* bullet points */
-ul {
-  padding-left: 18px;
-  font-size: 14px;
-}
-
-li {
-  margin-bottom: 5px;
-}
-
-/* skills in two columns */
-.skills {
+.projects {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr;
   gap: 28px;
 }
 
-.skills h3 {
-  font-size: 14px;
-  margin-bottom: 10px;
+.projects img {
+  display: block;
+  width: 100%;
+  height: 340px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: left top;
 }
 
-/* projects with a line on the left */
-.projects {
-  margin-left: 6px;
-  padding-left: 26px;
-  border-left: 2px solid var(--line);
+.projects article:last-child img {
+  object-position: center;
 }
 
-.project {
-  position: relative;
-  margin-bottom: 22px;
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 10px;
 }
 
-.dot {
-  position: absolute;
-  left: -32px; /* 26px padding + 1px half border + 5px half dot */
-  top: 6px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: var(--red);
+.content a {
+  color: var(--scar-text);
+  font-weight: 500;
+  text-underline-offset: 4px;
 }
 
-/* project date */
-.date {
-  font-size: 12px;
-  font-style: italic;
-  color: var(--grey);
-  margin-bottom: 8px;
+.content a:hover {
+  color: var(--scar-accent-text);
 }
 
-/* education */
-.school {
-  margin-bottom: 18px;
+
+/* ---------- education, achievements, documents ---------- */
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
 }
 
-/* no extra space after the last item */
-section:last-child,
-.project:last-child,
-.school:last-child {
-  margin-bottom: 0;
+.item {
+  padding: 18px 0;
+  border-top: 1px solid var(--scar-border-strong);
 }
 
-/* phone: stack everything in one column */
-@media (max-width: 680px) {
-  header {
-    flex-direction: column;
-    text-align: center;
-    gap: 20px;
-    padding: 28px 24px;
+.doc {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-top: 1px solid var(--scar-border-strong);
+  border-bottom: 1px solid var(--scar-border-strong);
+  font-size: 18px;
+  text-decoration: none;
+}
+
+
+/* ---------- animations ---------- */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes move-up {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 60px);
+  }
+}
+
+@keyframes fill-circle {
+  from { --value: 0%; }
+}
+
+/* no animation if the user turned it off */
+@media (prefers-reduced-motion: reduce) {
+  .big-name,
+  .my-photo,
+  .circle {
+    animation: none;
+  }
+}
+
+
+/* ---------- tablet ---------- */
+
+@media (max-width: 1000px) {
+  .top {
+    height: 600px;
   }
 
-  .top-left {
-    width: auto;
+  .my-photo {
+    width: 300px;
   }
 
-  .contact {
-    justify-content: center;
-  }
-
-  main {
-    padding: 28px 24px 36px;
+  .top-text {
+    width: 165px;
   }
 
   .skills {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects img {
+    height: 240px;
   }
 }
 
-/* print: hide the button and keep the header colour */
-@media print {
-  body {
-    background: white;
-    padding: 0;
+
+/* ---------- phone ---------- */
+
+@media (max-width: 700px) {
+  .my-page h2 {
+    margin-bottom: 18px;
+    font-size: 30px;
   }
 
-  .btn-bar {
-    display: none;
+  /* photo first, then the text and button under it */
+  .top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: auto;
+    padding: 90px 20px 36px;
+    text-align: center;
   }
 
-  .cv {
-    box-shadow: none;
-    max-width: 100%;
+  .big-name {
+    top: 26px;
+    left: 0;
+    font-size: 24vw;
+    word-spacing: 0;
   }
 
-  header {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  .my-photo {
+    position: static;
+    width: 270px;
+    transform: none;
+    animation-name: fade-in;
+  }
+
+  .top-text,
+  .cv-btn {
+    position: static;
+    width: 100%;
+    max-width: 330px;
+  }
+
+  .top-text {
+    margin: 22px 0 20px;
+  }
+
+  .content {
+    padding: 50px 20px 60px;
+  }
+
+  .content section {
+    margin-bottom: 50px;
+  }
+
+  .about p {
+    font-size: 18px;
+  }
+
+  .circle {
+    width: 88px;
+    height: 88px;
+    font-size: 19px;
+  }
+
+  .skills {
+    gap: 24px 10px;
+  }
+
+  .projects,
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .two-cols {
+    gap: 0;
+  }
+
+  .projects img {
+    height: 200px;
   }
 }
