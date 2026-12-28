@@ -153,6 +153,14 @@
   animation: fill-circle 1.5s ease;
 }
 
+/* my level for each skill */
+.html5 { --value: 85%; }
+.css3 { --value: 80%; }
+.javascript { --value: 65%; }
+.python { --value: 65%; }
+.git { --value: 60%; }
+.java { --value: 45%; }
+
 
 /* ---------- projects ---------- */
 
