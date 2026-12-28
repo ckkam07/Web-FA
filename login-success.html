@@ -8,8 +8,7 @@
   <link rel="stylesheet" href="auth-success.css">
   <script src="theme.js"></script>
   <script src="login-status.js" defer></script>
-  <!-- GSAP library for the animations -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
+  <script src="viewing.js" defer></script>
   <script src="auth.js" defer></script>
 </head>
 <body class="success-page">
@@ -32,6 +31,8 @@
         <a href="about.html">About Us</a>
         <a href="team.html">Team</a>
         <a href="contact.html">Contact</a>
+        <!-- the number is changed by viewing.js -->
+        <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
       </nav>
 
       <div class="header-right">
@@ -51,7 +52,7 @@
       <p class="tag">Member Portal</p>
       <h1>Welcome Back to <span class="red-s">S</span><span class="gold-car">CAR</span></h1>
       <p class="desc">
-        You have signed in successfully. Have a look at our reconditioned cars or keep browsing.
+        Hello, <strong id="userName">SCAR Member</strong>! You have signed in successfully. Have a look at our reconditioned cars or keep browsing.
       </p>
 
       <!-- account details, filled in by auth.js -->

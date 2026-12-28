@@ -3,52 +3,62 @@
    Used on every page: colours, light / dark mode, header and footer
    ===================================== */
 
-/* fonts from Google Fonts: Jost for the footer, Exo 2 for the logo
+/* fonts from Google Fonts: Jost for the footer and the prices, Exo 2 for the logo
    (@import must be at the top of the file) */
 @import url("https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Jost:wght@300;400;500&display=swap");
 
 
 /* ---------- colours ---------- */
-/* dark mode is the default */
+/* dark mode: warm black */
 :root {
-  --scar-bg: #080808;
-  --scar-bg-elevated: #14171c;
-  --scar-surface: #1b1f25;
-  --scar-surface-alt: #242a32;
-  --scar-header-bg: #20252b;
-  --scar-header-border: #ffffff;
+  --scar-bg: #1d1c1a;
+  --scar-bg-elevated: #23211f;
+  --scar-surface: #292724;
+  --scar-surface-alt: #33302c;
   --scar-border: rgba(255, 255, 255, 0.12);
-  --scar-border-strong: #38404b;
-  --scar-red: #ed343b;
-  --scar-red-hover: #c9252c;
+  --scar-border-strong: #4a4640;
+  --scar-red: #d9262e;
+  --scar-red-hover: #b81d24;
   --scar-gold: #e8b45b;
   --scar-gold-hover: #f3c674;
   --scar-accent-text: #e8b45b;
+  --scar-btn: #f5f1ea; /* main buttons: cream in dark mode, black in light mode */
+  --scar-btn-hover: #ddd5c7;
+  --scar-btn-text: #1d1c1a;
   --scar-text: #ffffff;
-  --scar-text-soft: #d1d5db;
-  --scar-muted: #9ca3af;
-  --scar-nav-muted: #9696a7;
+  --scar-text-soft: #d6d1c7;
+  --scar-muted: #b5afa3;
+  --scar-error: #ff7b80;
   --scar-font: Arial, Helvetica, sans-serif;
 }
 
-/* light mode: theme.js adds data-theme="light" to <html> */
+/* light mode: very light grey. theme.js adds data-theme="light" to <html> */
 [data-theme="light"] {
   --scar-bg: #f4f6f9;
   --scar-bg-elevated: #ffffff;
   --scar-surface: #ffffff;
   --scar-surface-alt: #e9edf3;
-  --scar-header-bg: #ffffff;
-  --scar-header-border: #d5dce6;
-  --scar-border: rgba(15, 23, 42, 0.12);
+  --scar-border: rgba(29, 28, 26, 0.14);
   --scar-border-strong: #cbd5e1;
-  --scar-red: #d9262e;
-  --scar-red-hover: #b81d24;
-  --scar-gold-hover: #d49b3b;
-  --scar-accent-text: #b87b14;
-  --scar-text: #111827;
-  --scar-text-soft: #374151;
-  --scar-muted: #4b5563;
-  --scar-nav-muted: #475569;
+  --scar-accent-text: #8a5a14;
+  --scar-btn: #1d1c1a;
+  --scar-btn-hover: #45413a;
+  --scar-btn-text: #ffffff;
+  --scar-text: #1d1c1a;
+  --scar-text-soft: #45413a;
+  --scar-muted: #5e5950;
+  --scar-error: #b81d24;
+}
+
+/* the header and footer are black in both modes, so their text is always light */
+.main-header,
+.main-footer {
+  --scar-border: rgba(255, 255, 255, 0.14);
+  --scar-accent-text: #e8b45b;
+  --scar-text: #ffffff;
+  --scar-text-soft: #d6d1c7;
+  --scar-muted: #b5afa3;
+  background-color: #1d1c1a;
 }
 
 
@@ -80,8 +90,7 @@ body {
   z-index: 20; /* stays on top of the page content */
   width: 100%;
   padding: 10px 4%;
-  background-color: var(--scar-header-bg);
-  border-bottom: 2px solid var(--scar-header-border);
+  border-bottom: 1px solid var(--scar-border);
 }
 
 /* logo on the left, links in the middle, buttons on the right */
@@ -155,7 +164,7 @@ body {
   text-transform: uppercase;
   white-space: nowrap;
   text-decoration: none;
-  color: var(--scar-nav-muted);
+  color: var(--scar-muted);
   transition: color 0.3s;
 }
 
@@ -167,6 +176,38 @@ body {
 .nav-links a:hover {
   color: var(--scar-gold-hover);
 }
+
+/* my viewings: a calendar icon with the number on its corner */
+.viewing-link {
+  position: relative;
+}
+
+/* the calendar drawing is a mask, so the icon has the same colour as the links */
+.viewing-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='17' rx='2'/%3E%3Cpath d='M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='17' rx='2'/%3E%3Cpath d='M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.viewing-count {
+  position: absolute;
+  top: -8px;
+  right: -11px;
+  min-width: 20px;
+  padding: 0 5px;
+  background-color: var(--scar-red);
+  border-radius: 10px;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 20px;
+  letter-spacing: 0;
+  text-align: center;
+  color: white;
+}
+
 
 /* light / dark button and login button */
 .header-right {
@@ -267,7 +308,6 @@ body {
 /* blue sky in light mode */
 [data-theme="light"] .login-btn {
   background-image: url("login-day.svg");
-  box-shadow: 0 0 0 1px #aab6c5;
 }
 
 /* the car */
@@ -295,13 +335,51 @@ body {
 }
 
 
+/* ---------- book a viewing ---------- */
+/* button on the car detail pages */
+.book-btn {
+  display: inline-block;
+  padding: 11px 22px;
+  background-color: var(--scar-btn);
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--scar-btn-text);
+  transition: background-color 0.2s;
+}
+
+.book-btn:hover {
+  background-color: var(--scar-btn-hover);
+}
+
+
+/* ---------- price ---------- */
+/* small grey "RM" in front of the number */
+.rm {
+  margin-right: 2px;
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--scar-muted);
+}
+
+
+/* ---------- keyboard ---------- */
+/* line around the link or button when the Tab key is used */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--scar-accent-text);
+  outline-offset: 3px;
+}
+
+
 /* ---------- footer ---------- */
 .main-footer {
   position: relative;
   z-index: 10;
   padding: 36px 4% 40px;
-  background-color: var(--scar-header-bg);
-  border-top: 2px solid var(--scar-header-border);
+  border-top: 1px solid var(--scar-border);
   font-size: 16px;
   line-height: 1.65;
   color: var(--scar-text-soft);
@@ -364,7 +442,7 @@ body {
 .showroom-list a {
   font-weight: 500;
   text-decoration: none;
-  color: var(--scar-red);
+  color: var(--scar-text-soft);
 }
 
 .footer-contact a {
@@ -388,24 +466,10 @@ body {
 
 
 /* ---------- light mode ---------- */
-[data-theme="light"] .main-header {
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-}
-
-/* darker gold so it is easy to read on white */
-[data-theme="light"] .logo-car {
-  color: #c98a1e;
-}
-
-[data-theme="light"] .logo-text {
-  border-left-color: #cbd5e1;
-  color: #334155;
-}
-
 [data-theme="light"] .theme-btn {
   /* blue circles around the sun */
   background: radial-gradient(circle at 18px 50%, #82a6d0 0 24px, #6f97c7 24px 36px, #5d88bb 36px 48px, #4d79ae 48px);
-  box-shadow: 0 0 0 1px #aab6c5, 0 2px 5px rgba(15, 23, 42, 0.25); /* grey line so the white clouds do not mix with the white header */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
 /* sun on the left */
@@ -425,7 +489,7 @@ body {
 
 
 /* ---------- smaller laptop ---------- */
-@media (max-width: 1300px) {
+@media (max-width: 1530px) {
   .nav-links {
     gap: 30px;
   }
@@ -437,7 +501,7 @@ body {
 
 
 /* ---------- tablet: links go to a second row under the logo ---------- */
-@media (max-width: 1160px) {
+@media (max-width: 1350px) {
   .logo-text {
     display: none;
   }
@@ -465,7 +529,7 @@ body {
 }
 
 /* footer in two columns */
-@media (max-width: 1160px) {
+@media (max-width: 1350px) {
   .footer-cols {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -521,6 +585,20 @@ body {
     font-size: 12px;
     letter-spacing: 0;
   }
+
+  .viewing-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .viewing-count {
+    top: -6px;
+    right: -9px;
+    min-width: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 16px;
+  }
 }
 
 /* very small phone */
@@ -531,5 +609,15 @@ body {
 
   .nav-links a {
     font-size: 11px;
+  }
+}
+
+
+/* ---------- less movement ---------- */
+/* for users who turned off animations on their computer or phone */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }

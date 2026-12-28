@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background: linear-gradient(90deg, #16191e 0%, #08090b 36%, #000000 58%);
+  background: linear-gradient(90deg, #1d1c1a 0%, #0e0d0c 36%, #000000 58%);
   border-bottom: 1px solid var(--scar-border);
 }
 
@@ -26,7 +26,7 @@
   width: 520px;
   max-width: 90vw;
   height: 300px;
-  background: radial-gradient(circle, rgba(237, 52, 59, 0.2) 0%, rgba(232, 180, 91, 0.05) 42%, transparent 72%);
+  background: radial-gradient(circle, rgba(217, 38, 46, 0.2) 0%, rgba(232, 180, 91, 0.05) 42%, transparent 72%);
   z-index: 1;
 }
 
@@ -62,8 +62,8 @@
   bottom: 22px;
   width: 340px;
   height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(237, 52, 59, 0.8), transparent);
-  box-shadow: 0 0 18px rgba(237, 52, 59, 0.6);
+  background: linear-gradient(90deg, transparent, rgba(217, 38, 46, 0.8), transparent);
+  box-shadow: 0 0 18px rgba(217, 38, 46, 0.6);
 }
 
 /* text on the left side of the banner */
@@ -87,11 +87,11 @@
   gap: 6px;
   margin-bottom: 14px;
   font-size: 13px;
-  color: #9ca3af;
+  color: #b5afa3;
 }
 
 .login-page .breadcrumb a {
-  color: #9ca3af;
+  color: #b5afa3;
   text-decoration: none;
 }
 
@@ -133,7 +133,7 @@
 .login-page .subtitle {
   margin: 0;
   font-size: 16px;
-  color: #d1d5db;
+  color: #d6d1c7;
 }
 
 
@@ -168,7 +168,7 @@
 }
 
 .login-page .card:hover {
-  border-color: #4f5866;
+  border-color: #6f6a61;
 }
 
 .login-page .card h2 {
@@ -196,6 +196,13 @@
   margin-bottom: 14px;
 }
 
+.login-page label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--scar-text-soft);
+}
+
 .login-page .card input {
   display: block;
   box-sizing: border-box; /* width 100% includes the padding */
@@ -221,7 +228,7 @@
 
 .login-page .card input:focus {
   border-color: var(--scar-red);
-  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.16);
+  box-shadow: 0 0 0 3px rgba(217, 38, 46, 0.16);
 }
 
 /* small grey icons inside the inputs (svg pictures) */
@@ -244,7 +251,7 @@
 /* wrong input: red border and shake */
 .login-page .card input.error {
   border-color: var(--scar-red);
-  box-shadow: 0 0 0 3px rgba(237, 52, 59, 0.25);
+  box-shadow: 0 0 0 3px rgba(217, 38, 46, 0.25);
   animation: shake 0.3s;
 }
 
@@ -252,6 +259,132 @@
   0%, 100% { transform: translateX(0); }
   25% { transform: translateX(-5px); }
   75% { transform: translateX(5px); }
+}
+
+
+/* message under a wrong input */
+.login-page .error-text {
+  font-size: 13px;
+  color: var(--scar-error);
+}
+
+
+/* ---------- register form in 3 steps ---------- */
+/* the three circles with a line between them */
+.login-page .progress {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  margin: 18px 0 24px;
+  list-style: none;
+}
+
+.login-page .progress::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 40px;
+  right: 40px;
+  height: 2px;
+  background-color: var(--scar-border-strong);
+}
+
+.login-page .progress li {
+  position: relative; /* on top of the line */
+  width: 80px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--scar-muted);
+}
+
+.login-page .progress span {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 6px;
+  background-color: var(--scar-surface);
+  border: 2px solid var(--scar-border-strong);
+  border-radius: 50%;
+  font-weight: bold;
+  line-height: 30px;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+/* the step that is showing */
+.login-page .progress .now {
+  font-weight: bold;
+  color: var(--scar-text);
+}
+
+.login-page .progress .now span {
+  border-color: var(--scar-red);
+}
+
+/* steps that are finished */
+.login-page .progress .done span {
+  background-color: var(--scar-red);
+  border-color: var(--scar-red);
+  color: white;
+}
+
+.login-page .step {
+  border: none;
+  animation: step-in 0.3s;
+}
+
+.login-page .step legend {
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateX(20px); }
+}
+
+/* step 3: the details the user typed */
+.login-page .check-list {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+.login-page .check-list dt {
+  color: var(--scar-muted);
+}
+
+.login-page .check-list dd {
+  overflow-wrap: anywhere; /* a long email goes to the next line */
+}
+
+.login-page .agree {
+  display: flex;
+  gap: 10px;
+}
+
+.login-page .card .agree input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.login-page .step-btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.login-page .step-btns .back-btn {
+  background: none;
+  border: 1px solid var(--scar-border-strong);
+  color: var(--scar-text);
+}
+
+.login-page [hidden] {
+  display: none;
 }
 
 
@@ -302,17 +435,17 @@
 }
 
 .login-page .red-btn {
-  background-color: var(--scar-red);
-  color: white;
+  background-color: var(--scar-btn);
+  color: var(--scar-btn-text);
 }
 
 .login-page .red-btn:hover {
-  background-color: var(--scar-red-hover);
+  background-color: var(--scar-btn-hover);
 }
 
 .login-page .white-btn {
-  background-color: white;
-  color: #16191d;
+  background-color: var(--scar-btn);
+  color: var(--scar-btn-text);
 }
 
 /* reset password is a text link style button */
@@ -324,7 +457,7 @@
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
-  color: var(--scar-red);
+  color: var(--scar-error);
   cursor: pointer;
 }
 
@@ -373,27 +506,48 @@
 
 /* ---------- light mode ---------- */
 [data-theme="light"] .login-page .card {
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 28px rgba(29, 28, 26, 0.06);
 }
 
 [data-theme="light"] .login-page .card:hover {
-  border-color: #94a3b8;
+  border-color: #a49c8e;
 }
 
 [data-theme="light"] .login-page .card input {
-  background-color: #f8fafc;
+  background-color: white;
 }
 
-[data-theme="light"] .login-page .white-btn {
-  background-color: #1e293b;
-  color: white;
+.login-page .white-btn:hover {
+  background-color: var(--scar-btn-hover);
 }
 
-/* gold on hover in both modes */
-.login-page .white-btn:hover,
-[data-theme="light"] .login-page .white-btn:hover {
-  background-color: var(--scar-gold);
-  color: #16191d;
+
+/* ---------- animations when the page opens ---------- */
+/* the car slides in from the right */
+.login-page .car-box {
+  animation: car-in 1s ease-out;
+}
+
+/* then the headlights flash two times */
+.login-page .car-img {
+  animation: flash 0.25s 0.9s 2;
+}
+
+.login-page .banner-text,
+.login-page .card {
+  animation: move-up 0.6s ease-out;
+}
+
+@keyframes car-in {
+  from { opacity: 0; transform: translateX(90px) scale(0.8); }
+}
+
+@keyframes flash {
+  50% { filter: brightness(1.85) contrast(1.4); }
+}
+
+@keyframes move-up {
+  from { opacity: 0; transform: translateY(20px); }
 }
 
 

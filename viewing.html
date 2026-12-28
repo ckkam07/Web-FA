@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Viewing | SCAR - Premium Reconditioned Cars</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="viewing.css">
+  <script src="theme.js"></script>
+  <script src="login-status.js" defer></script>
+  <script src="viewing.js" defer></script>
+</head>
+<body class="viewing-page">
+
+  <!-- header (same on every page, styles in style.css) -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">
+        <span class="logo-s">S</span>
+        <span class="logo-car">CAR</span>
+        <span class="logo-text">
+          PREMIUM<br>
+          RECONDITIONED CARS
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="allcar.html">Cars</a>
+        <a href="about.html">About Us</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <!-- the number is changed by viewing.js -->
+        <a href="viewing.html" class="viewing-link active" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
+      </nav>
+
+      <div class="header-right">
+        <!-- light / dark mode switch, the picture is made in style.css -->
+        <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="login.html" class="login-btn">Login / Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h1>Book a Viewing</h1>
+    <p class="intro">
+      See the car before you decide. Choose a showroom and a time, then send
+      your booking to us on WhatsApp. It is free, Monday to Saturday.
+    </p>
+
+    <section class="book-area">
+      <!-- picture of the chosen car, changed by viewing.js -->
+      <img src="bmw-front.png" alt="BMW M4 Competition" id="carImg" class="car-img">
+
+      <!-- novalidate: the checks are done in viewing.js -->
+      <form id="viewingForm" novalidate>
+        <div class="full">
+          <label for="viewCar">Car</label>
+          <!-- the cars are added by viewing.js -->
+          <select id="viewCar"></select>
+        </div>
+
+        <div class="full">
+          <label for="viewShowroom">Showroom</label>
+          <select id="viewShowroom">
+            <option>Shah Alam</option>
+            <option>Puchong</option>
+            <option>Subang Jaya</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="viewDate">Date</label>
+          <input type="date" id="viewDate">
+        </div>
+
+        <div>
+          <label for="viewTime">Time</label>
+          <select id="viewTime">
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+          </select>
+        </div>
+
+        <div class="full">
+          <label for="viewName">Your name</label>
+          <input type="text" id="viewName" autocomplete="name">
+        </div>
+
+        <p class="form-error full" id="formError" role="alert"></p>
+        <button type="submit" id="saveBtn" class="save-btn full">Book Viewing</button>
+      </form>
+    </section>
+
+    <!-- the bookings are added by viewing.js -->
+    <section>
+      <h2>My Viewings</h2>
+      <ul id="bookingList" class="booking-list"></ul>
+    </section>
+  </main>
+
+  <!-- footer (same on every page, styles in style.css) -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <!-- logo on the left, slogan on the right -->
+      <div class="footer-top">
+        <a href="home.html" class="logo">
+          <span class="logo-s">S</span>
+          <span class="logo-car">CAR</span>
+          <span class="logo-text">
+            PREMIUM<br>
+            RECONDITIONED CARS
+          </span>
+        </a>
+        <p class="motto">Living The Dream</p>
+      </div>
+
+      <!-- 4 columns -->
+      <div class="footer-cols">
+        <div>
+          <h3>About Us</h3>
+          <p>Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.</p>
+        </div>
+
+        <div>
+          <h3>Showrooms Around Here</h3>
+          <ul class="showroom-list">
+            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank">Shah Alam, Selangor</a></li>
+            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank">Puchong, Selangor</a></li>
+            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank">Subang Jaya, Selangor</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Direct Import Guarantee</h3>
+          <p>Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.</p>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
+          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
+          <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
+        </div>
+      </div>
+
+      <p class="copyright">&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

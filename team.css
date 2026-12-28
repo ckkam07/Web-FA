@@ -9,19 +9,16 @@
 
 /* same colours as the contact page */
 .team-page main {
-  --soft-text: #c9ced6;
-  --card-color: #1b1f25;
+  --soft-text: #d6d1c7;
+  --card-color: var(--scar-surface);
   padding-bottom: 90px;
   font-size: 15px;
   line-height: 1.7;
   color: var(--scar-text);
-  background-color: #262b33;
 }
 
 [data-theme="light"] .team-page main {
-  --soft-text: #4b5563;
-  --card-color: white;
-  background-color: var(--scar-bg);
+  --soft-text: #5e5950;
 }
 
 .team-page main p {
@@ -143,15 +140,15 @@
   display: inline-block;
   margin-top: 26px;
   padding: 11px 48px;
-  background-color: var(--scar-red);
+  background-color: var(--scar-btn);
   border-radius: 4px;
-  color: white;
+  color: var(--scar-btn-text);
   text-decoration: none;
   transition: background-color 0.2s;
 }
 
 .team-page .red-btn:hover {
-  background-color: var(--scar-red-hover);
+  background-color: var(--scar-btn-hover);
 }
 
 

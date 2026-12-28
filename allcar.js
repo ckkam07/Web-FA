@@ -5,14 +5,14 @@
 // ---------- car data ----------
 // page = the detail page to open, photos = number of photos on that page
 const cars = [
-  { year: 2025, brand: "Porsche", name: "Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON", price: "RM 1,150,000", image: "911f.png", photos: 5, page: "car8.html" },
-  { year: 2022, brand: "BMW", name: "BMW M4 3.0 Competition - BMW PREMIUM SELECTION", price: "RM 488,800", image: "bmw-front.png", photos: 5, page: "car1.html" },
-  { year: 2025, brand: "Cadillac", name: "Cadillac 2.0 CT5 - RARE UNIT, BOSE", price: "RM 275,000", image: "CT5F.png", photos: 5, page: "car7.html" },
-  { year: 2022, brand: "Lexus", name: "Lexus IS350 2.0 F Sport - 5 YEARS WARRANTY, LOW MILEAGE", price: "RM 300,000", image: "IS-f.png", photos: 6, page: "car4.html" },
-  { year: 2023, brand: "Toyota", name: "Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM", price: "RM 450,000", image: "LC-f.png", photos: 6, page: "car2.html" },
-  { year: 2025, brand: "Audi", name: "Audi RS Q8 4.0 - CERAMIC BRAKE - B&O SOUND", price: "RM 1,000,000", image: "Q8F.jpg", photos: 19, page: "car6.html" },
-  { year: 2023, brand: "Land Rover", name: "Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS", price: "RM 380,000", image: "RRD-f.png", photos: 5, page: "car3.html" },
-  { year: 2025, brand: "Mercedes-Benz", name: "Mercedes-Benz S 450 3.0 L AMG Line - REAR EXECUTIVE SEAT", price: "RM 820,000", image: "SF.png", photos: 5, page: "car5.html" }
+  { year: 2025, brand: "Porsche", name: "Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON", price: 1150000, image: "911f.png", photos: 5, page: "car8.html" },
+  { year: 2022, brand: "BMW", name: "BMW M4 3.0 Competition - BMW PREMIUM SELECTION", price: 488800, image: "bmw-front.png", photos: 5, page: "car1.html" },
+  { year: 2025, brand: "Cadillac", name: "Cadillac 2.0 CT5 - RARE UNIT, BOSE", price: 275000, image: "CT5F.png", photos: 5, page: "car7.html" },
+  { year: 2022, brand: "Lexus", name: "Lexus IS350 2.0 F Sport - 5 YEARS WARRANTY, LOW MILEAGE", price: 300000, image: "IS-f.png", photos: 6, page: "car4.html" },
+  { year: 2023, brand: "Toyota", name: "Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM", price: 450000, image: "LC-f.png", photos: 6, page: "car2.html" },
+  { year: 2025, brand: "Audi", name: "Audi RS Q8 4.0 - CERAMIC BRAKE - B&O SOUND", price: 1000000, image: "Q8F.jpg", photos: 19, page: "car6.html" },
+  { year: 2023, brand: "Land Rover", name: "Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS", price: 380000, image: "RRD-f.png", photos: 5, page: "car3.html" },
+  { year: 2025, brand: "Mercedes-Benz", name: "Mercedes-Benz S 450 3.0 L AMG Line - REAR EXECUTIVE SEAT", price: 820000, image: "SF.png", photos: 5, page: "car5.html" }
 ];
 
 // same text on every card
@@ -41,21 +41,23 @@ function showCars(list) {
     const car = list[i];
     const title = car.year + " " + car.name;
 
-    // the whole card is a link, so clicking anywhere opens the car page
+    // the picture, the name and "View details" open the car page
     html +=
-      '<a href="' + car.page + '" class="car-card">' +
-        '<div class="img-box">' +
+      '<div class="car-card">' +
+        '<a href="' + car.page + '" class="img-box">' +
           '<img src="' + car.image + '" alt="' + title + '">' +
           '<span class="photo-count">' + cameraIcon + car.photos + '</span>' +
           '<span class="tag">Recon</span>' +
-        '</div>' +
+        '</a>' +
         '<div class="car-info">' +
-          '<h2 class="car-name">' + title + '</h2>' +
-          '<p class="car-price">' + car.price + '</p>' +
+          '<h2 class="car-name"><a href="' + car.page + '">' + title + '</a></h2>' +
           '<p class="car-desc">' + dealerText + '</p>' +
-          '<p class="car-note">★ SCAR CERTIFIED • PLATINUM BANK DEALER • VIEW DETAILS →</p>' +
         '</div>' +
-      '</a>';
+        '<div class="card-side">' +
+          '<p class="car-price"><span class="rm">RM</span> ' + car.price.toLocaleString("en-MY") + '</p>' +
+          '<a href="' + car.page + '" class="view-btn">View details</a>' +
+        '</div>' +
+      '</div>';
   }
 
   if (list.length === 0) {
@@ -109,7 +111,7 @@ function updateList() {
     return matchSearch && matchBrand;
   });
 
-  // sort by name (the year is not part of the name, so it is not sorted by year)
+  // sort by name or price (the year is not part of the name, so it is not sorted by year)
   if (sortBox.value === "az") {
     result.sort(function (a, b) {
       return a.name.localeCompare(b.name);
@@ -117,6 +119,14 @@ function updateList() {
   } else if (sortBox.value === "za") {
     result.sort(function (a, b) {
       return b.name.localeCompare(a.name);
+    });
+  } else if (sortBox.value === "low") {
+    result.sort(function (a, b) {
+      return a.price - b.price;
+    });
+  } else if (sortBox.value === "high") {
+    result.sort(function (a, b) {
+      return b.price - a.price;
     });
   }
 

@@ -88,7 +88,7 @@
   position: relative; /* so the picture can sit behind the text */
   overflow: hidden;
   padding: 80px 50px;
-  background-color: #14171c; /* dark in light mode too, because the photo is dark */
+  background-color: #1d1c1a; /* dark in light mode too, because the photo is dark */
   border-radius: 6px;
 }
 
@@ -107,7 +107,7 @@
 .about-page .banner-text {
   position: relative; /* stays on top of the picture */
   max-width: 560px;
-  color: #d1d5db;
+  color: #d6d1c7;
 }
 
 .about-page .top-banner h1 {
@@ -121,6 +121,18 @@
 .about-page .top-banner .outline-btn {
   color: white;
 }
+
+/* the form button is not on a photo, so it uses the normal button colour */
+.about-page .submit-row .red-btn {
+  background-color: var(--scar-btn);
+  border-color: var(--scar-btn);
+  color: var(--scar-btn-text);
+}
+
+.about-page .submit-row .red-btn:hover {
+  background-color: var(--scar-btn-hover);
+}
+
 
 
 /* ---------- 2. numbers ---------- */
@@ -261,7 +273,7 @@
 
 /* stars that are not part of the rating */
 .about-page .grey-star {
-  color: #6b7280;
+  color: #8a8376;
 }
 
 /* one review: text on top, name at the bottom */
@@ -358,7 +370,7 @@
   background: none;
   border: none;
   font-size: 20px;
-  color: #6b7280;
+  color: #8a8376;
   cursor: pointer;
 }
 
@@ -381,7 +393,7 @@
 }
 
 .about-page .message.error {
-  color: var(--scar-red);
+  color: var(--scar-error);
 }
 
 .about-page .message.success {
@@ -393,13 +405,19 @@
   color: var(--scar-muted);
 }
 
-/* gold when almost full, red when full */
+/* darker gold in light mode so the stars are easy to see */
+[data-theme="light"] .about-page .stars,
+[data-theme="light"] .about-page .star-btn.on {
+  color: #b87b14;
+}
+
+/* accent colour when almost full, red when full */
 .about-page .char-count.near-limit {
   color: var(--scar-accent-text);
 }
 
 .about-page .char-count.full {
-  color: var(--scar-red);
+  color: var(--scar-error);
 }
 
 .about-page .submit-row {

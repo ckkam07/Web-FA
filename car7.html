@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="car-detail.css">
   <script src="theme.js"></script>
   <script src="login-status.js" defer></script>
+  <script src="viewing.js" defer></script>
   <!-- car.js is the same for all 8 car pages -->
   <script src="car.js" defer></script>
 </head>
@@ -31,6 +32,8 @@
         <a href="about.html">About Us</a>
         <a href="team.html">Team</a>
         <a href="contact.html">Contact</a>
+        <!-- the number is changed by viewing.js -->
+        <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
       </nav>
 
       <div class="header-right">
@@ -115,7 +118,7 @@
           <span class="label-grey">Reconditioned</span>
         </div>
 
-        <p class="price">RM 275,000</p>
+        <p class="price"><span class="rm">RM</span> 275,000</p>
 
         <!-- year, mileage, gearbox, fuel -->
         <div class="car-facts">
@@ -125,13 +128,15 @@
           <div><span>Fuel Type</span><strong>Petrol</strong></div>
         </div>
 
+        <a href="viewing.html?car=car7.html" class="book-btn">Book a Viewing</a>
+
         <!-- WhatsApp opens a chat with a message already typed -->
         <div class="contact-btns">
           <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20am%20interested%20in%20the%20Cadillac%20CT5" target="_blank" class="whatsapp-btn">
-            <strong>WhatsApp Us</strong><br><small>Enquire about this car</small>
+            <img src="whatsapp.svg" alt=""> WhatsApp Us
           </a>
           <a href="tel:+60122785972" class="call-btn">
-            <strong>Call Us</strong><br><small>Talk to our sales team</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2l1 3-2 3a16 16 0 0 0 6 6l3-2 3 1a2 2 0 0 1 2 2z"/></svg> Call Us
           </a>
         </div>
 

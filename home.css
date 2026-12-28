@@ -62,7 +62,7 @@
   margin: 0 0 28px;
   font-size: 17px;
   line-height: 1.6;
-  color: #d1d5db;
+  color: #d6d1c7;
 }
 
 .home-page .banner-btns {
@@ -97,7 +97,7 @@
 
 .home-page .outline-btn:hover {
   background-color: white;
-  color: #20252b;
+  color: #1d1c1a;
 }
 
 
@@ -178,10 +178,12 @@
 }
 
 .home-page .car-price {
+  font-family: "Jost", Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--scar-text);
   margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: var(--scar-accent-text);
 }
 
 
@@ -271,7 +273,7 @@
 [data-theme="light"] .home-page .car,
 [data-theme="light"] .home-page .country-row a,
 [data-theme="light"] .home-page .step {
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 6px 20px rgba(29, 28, 26, 0.06);
 }
 
 

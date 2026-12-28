@@ -6,19 +6,17 @@
 
 /* same font as the other pages, but the titles are not bold */
 .contact-page main {
-  --soft-text: #c9ced6;
-  --line: #6b727d;
+  --soft-text: #d6d1c7;
+  --line: #6f6a61;
   font-size: 16px;
   line-height: 1.7;
   color: var(--scar-text);
-  background-color: #262b33; /* lighter than the other pages */
 }
 
-/* light mode uses the normal light colours */
+/* light mode */
 html[data-theme="light"] .contact-page main {
-  --soft-text: #4b5563;
-  --line: #9ca3af;
-  background-color: var(--scar-bg);
+  --soft-text: #5e5950;
+  --line: #a49c8e;
 }
 
 
@@ -162,18 +160,18 @@ html[data-theme="light"] .contact-page main {
 
 .contact-page .send-btn {
   padding: 13px 48px;
-  background-color: var(--scar-red);
+  background-color: var(--scar-btn);
   border: none;
   border-radius: 4px;
   font-family: inherit;
   font-size: 15px;
-  color: white;
+  color: var(--scar-btn-text);
   cursor: pointer;
   transition: background-color 0.2s;
 }
 
 .contact-page .send-btn:hover {
-  background-color: var(--scar-red-hover);
+  background-color: var(--scar-btn-hover);
 }
 
 .contact-page .message {

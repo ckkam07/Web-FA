@@ -34,6 +34,23 @@
   text-align: center;
 }
 
+/* the box and the tick appear when the page opens */
+.success-page .success-box {
+  animation: move-up 0.6s ease-out;
+}
+
+.success-page .tick {
+  animation: grow 0.5s ease-out;
+}
+
+@keyframes move-up {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes grow {
+  from { opacity: 0; transform: scale(0.5); }
+}
+
 /* green circle with a tick */
 .success-page .tick {
   width: 48px;
@@ -55,7 +72,7 @@
   font-weight: 700;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--scar-red);
+  color: var(--scar-error);
 }
 
 .success-page h1 {
@@ -152,18 +169,18 @@
 }
 
 .success-page .red-btn {
-  background-color: var(--scar-red);
-  color: white;
+  background-color: var(--scar-btn);
+  color: var(--scar-btn-text);
 }
 
 .success-page .red-btn:hover {
-  background-color: var(--scar-red-hover);
+  background-color: var(--scar-btn-hover);
 }
 
 .success-page .light-btn {
-  background-color: #f9fafb;
-  border: 1px solid #cbd5e1;
-  color: #111827;
+  background-color: white;
+  border: 1px solid var(--scar-border-strong);
+  color: #1d1c1a;
 }
 
 .success-page .light-btn:hover {
@@ -173,12 +190,12 @@
 
 /* ---------- light mode ---------- */
 [data-theme="light"] .success-page .success-box {
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 18px 40px rgba(29, 28, 26, 0.08);
 }
 
 /* darker gold so it is easy to read on white */
 [data-theme="light"] .success-page .gold-car {
-  color: #c98a1e;
+  color: #b87b14;
 }
 
 

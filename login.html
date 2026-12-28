@@ -8,8 +8,7 @@
   <link rel="stylesheet" href="login.css">
   <script src="theme.js"></script>
   <script src="login-status.js" defer></script>
-  <!-- GSAP library for the animations -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js" defer></script>
+  <script src="viewing.js" defer></script>
   <script src="auth.js" defer></script>
 </head>
 <body class="login-page">
@@ -32,6 +31,8 @@
         <a href="about.html">About Us</a>
         <a href="team.html">Team</a>
         <a href="contact.html">Contact</a>
+        <!-- the number is changed by viewing.js -->
+        <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
       </nav>
 
       <div class="header-right">
@@ -74,28 +75,77 @@
         <!-- left: register form -->
         <div class="card">
           <h2><span class="slash">/</span>Create Account</h2>
-          <p class="card-sub">Personal Information</p>
 
-          <form id="registerForm">
-            <div class="input-box">
-              <input type="text" id="regName" class="user-icon" placeholder="Full Name" required>
+          <!-- progress: auth.js changes the classes "now" and "done" -->
+          <ol class="progress" id="progress">
+            <li class="now" aria-current="step"><span>1</span>Personal</li>
+            <li><span>2</span>Password</li>
+            <li><span>3</span>Confirm</li>
+          </ol>
+
+          <!-- novalidate: the checks are done in auth.js, one step at a time -->
+          <form id="registerForm" novalidate>
+
+            <!-- step 1 -->
+            <fieldset class="step">
+              <legend>Step 1 of 3: Personal details</legend>
+              <div class="input-box">
+                <label for="regName">Full name</label>
+                <input type="text" id="regName" class="user-icon" autocomplete="name" aria-describedby="regNameError">
+                <p class="error-text" id="regNameError"></p>
+              </div>
+              <div class="input-box">
+                <label for="regEmail">Email address</label>
+                <input type="email" id="regEmail" class="mail-icon" autocomplete="email" aria-describedby="regEmailError">
+                <p class="error-text" id="regEmailError"></p>
+              </div>
+              <div class="input-box">
+                <label for="regPhone">Contact number</label>
+                <input type="tel" id="regPhone" class="phone-icon" placeholder="012-345 6789" autocomplete="tel" aria-describedby="regPhoneError">
+                <p class="error-text" id="regPhoneError"></p>
+              </div>
+            </fieldset>
+
+            <!-- step 2 -->
+            <fieldset class="step" hidden>
+              <legend>Step 2 of 3: Choose a password</legend>
+              <div class="input-box">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" class="lock-icon" autocomplete="new-password" aria-describedby="pwRules regPasswordError">
+                <!-- password rules, they turn green when correct -->
+                <ul class="pw-rules" id="pwRules">
+                  <li data-rule="length"><span class="rule-mark">&#9675;</span>At least 8 characters</li>
+                  <li data-rule="upper"><span class="rule-mark">&#9675;</span>At least 1 uppercase letter (A-Z)</li>
+                  <li data-rule="number"><span class="rule-mark">&#9675;</span>At least 1 number (0-9)</li>
+                </ul>
+                <p class="error-text" id="regPasswordError"></p>
+              </div>
+              <div class="input-box">
+                <label for="regPassword2">Type the password again</label>
+                <input type="password" id="regPassword2" class="lock-icon" autocomplete="new-password" aria-describedby="regPassword2Error">
+                <p class="error-text" id="regPassword2Error"></p>
+              </div>
+            </fieldset>
+
+            <!-- step 3 -->
+            <fieldset class="step" hidden>
+              <legend>Step 3 of 3: Check your details</legend>
+              <dl class="check-list">
+                <dt>Name</dt><dd id="checkName"></dd>
+                <dt>Email</dt><dd id="checkEmail"></dd>
+                <dt>Phone</dt><dd id="checkPhone"></dd>
+              </dl>
+              <div class="agree">
+                <input type="checkbox" id="regAgree" aria-describedby="regAgreeError">
+                <label for="regAgree">My details are correct and SCAR may contact me about my account.</label>
+              </div>
+              <p class="error-text" id="regAgreeError"></p>
+            </fieldset>
+
+            <div class="step-btns">
+              <button type="button" id="backBtn" class="btn back-btn" hidden>Back</button>
+              <button type="submit" id="nextBtn" class="btn red-btn">Next</button>
             </div>
-            <div class="input-box">
-              <input type="email" id="regEmail" class="mail-icon" placeholder="Email Address" required>
-            </div>
-            <div class="input-box">
-              <input type="tel" id="regPhone" class="phone-icon" placeholder="Contact Number" required>
-            </div>
-            <div class="input-box">
-              <input type="password" id="regPassword" class="lock-icon" placeholder="Password" required>
-              <!-- password rules, they turn green when correct -->
-              <ul class="pw-rules" id="pwRules">
-                <li data-rule="length"><span class="rule-mark">&#9675;</span>At least 8 characters</li>
-                <li data-rule="upper"><span class="rule-mark">&#9675;</span>At least 1 uppercase letter (A-Z)</li>
-                <li data-rule="number"><span class="rule-mark">&#9675;</span>At least 1 number (0-9)</li>
-              </ul>
-            </div>
-            <button type="submit" class="btn red-btn">Create Account</button>
           </form>
         </div>
 
@@ -107,10 +157,12 @@
 
             <form id="loginForm">
               <div class="input-box">
-                <input type="email" id="loginEmail" class="mail-icon" placeholder="Email Address" required>
+                <label for="loginEmail">Email address</label>
+                <input type="email" id="loginEmail" class="mail-icon" required>
               </div>
               <div class="input-box">
-                <input type="password" id="loginPassword" class="lock-icon" placeholder="Password" required>
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" class="lock-icon" required>
               </div>
               <button type="submit" class="btn white-btn">Login</button>
             </form>
@@ -122,7 +174,8 @@
 
             <form id="resetForm">
               <div class="input-box">
-                <input type="email" id="resetEmail" class="mail-icon" placeholder="Email Address" required>
+                <label for="resetEmail">Email address</label>
+                <input type="email" id="resetEmail" class="mail-icon" required>
               </div>
               <button type="submit" class="reset-btn">Reset Password <span class="arrow">&rarr;</span></button>
             </form>
@@ -133,7 +186,7 @@
     </div>
 
     <!-- popup message, shown by auth.js -->
-    <div class="toast" id="toast"></div>
+    <div class="toast" id="toast" role="status"></div>
   </main>
 
   <!-- footer (same on every page, styles in style.css) -->

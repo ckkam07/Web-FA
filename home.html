@@ -11,6 +11,7 @@
   <!-- theme.js is loaded early so the saved light / dark mode shows straight away -->
   <script src="theme.js"></script>
   <script src="login-status.js" defer></script>
+  <script src="viewing.js" defer></script>
 </head>
 
 <body class="home-page">
@@ -34,6 +35,8 @@
       <a href="about.html">About Us</a>
       <a href="team.html">Team</a>
       <a href="contact.html">Contact</a>
+      <!-- the number is changed by viewing.js -->
+      <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
     </nav>
 
     <div class="header-right">
@@ -77,7 +80,7 @@
         <div class="car-text">
           <p class="car-year">2025</p>
           <h3>Porsche 911 GT3</h3>
-          <p class="car-price">RM 1,150,000</p>
+          <p class="car-price"><span class="rm">RM</span> 1,150,000</p>
         </div>
       </a>
       <a href="car1.html" class="car">
@@ -85,7 +88,7 @@
         <div class="car-text">
           <p class="car-year">2022</p>
           <h3>BMW M4 Competition</h3>
-          <p class="car-price">RM 488,800</p>
+          <p class="car-price"><span class="rm">RM</span> 488,800</p>
         </div>
       </a>
       <a href="car5.html" class="car">
@@ -93,7 +96,7 @@
         <div class="car-text">
           <p class="car-year">2025</p>
           <h3>Mercedes-Benz S 450</h3>
-          <p class="car-price">RM 820,000</p>
+          <p class="car-price"><span class="rm">RM</span> 820,000</p>
         </div>
       </a>
       <a href="car6.html" class="car">
@@ -101,7 +104,7 @@
         <div class="car-text">
           <p class="car-year">2025</p>
           <h3>Audi RS Q8</h3>
-          <p class="car-price">RM 1,000,000</p>
+          <p class="car-price"><span class="rm">RM</span> 1,000,000</p>
         </div>
       </a>
     </div>

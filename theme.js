@@ -10,12 +10,12 @@
 function startTheme() {
   const html = document.documentElement; // the <html> tag
 
-  // read the saved mode, dark is the default
+  // read the saved mode, light is the default
   function getSavedTheme() {
-    if (localStorage.getItem("scarTheme") === "light") {
-      return "light";
+    if (localStorage.getItem("scarTheme") === "dark") {
+      return "dark";
     }
-    return "dark";
+    return "light";
   }
 
   // change the page colours: data-theme="light" on <html> turns on the light mode CSS
