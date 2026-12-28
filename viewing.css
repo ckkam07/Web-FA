@@ -85,6 +85,23 @@
   color-scheme: light;
 }
 
+/* hide the browser's own arrow and draw our own,
+   so we can move it away from the right edge */
+.viewing-page select {
+  appearance: none;
+  -webkit-appearance: none; /* Safari */
+  padding-right: 40px; /* space for the arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23b5afa3' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center; /* 14px from the right edge */
+  cursor: pointer;
+}
+
+/* darker arrow in light mode */
+[data-theme="light"] .viewing-page select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%231d1c1a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
 .viewing-page input:focus,
 .viewing-page select:focus {
   outline: 2px solid var(--scar-accent-text);
@@ -217,5 +234,17 @@
 
   .viewing-page .booking-btns {
     gap: 14px;
+  }
+}
+
+
+/* ---------- very small phone: date and time one under another ---------- */
+@media (max-width: 360px) {
+  .viewing-page form {
+    grid-template-columns: 1fr;
+  }
+
+  .viewing-page .full {
+    grid-column: 1;
   }
 }
