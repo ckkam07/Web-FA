@@ -1,182 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SCAR | Premium Reconditioned Cars</title>
-  <!-- style.css = header, footer and colours shared by every page -->
+  <title>About Us | SCAR - Premium Reconditioned Cars</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="home.css">
-  <!-- theme.js is loaded early so the saved light / dark mode shows straight away -->
+  <link rel="stylesheet" href="about.css">
   <script src="theme.js"></script>
   <script src="login-status.js" defer></script>
   <script src="viewing.js" defer></script>
+  <script src="about.js" defer></script>
 </head>
+<body class="about-page">
 
-<body class="home-page">
+  <!-- header (same on every page, styles in style.css) -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">
+        <span class="logo-s">S</span>
+        <span class="logo-car">CAR</span>
+        <span class="logo-text">
+          PREMIUM<br>
+          RECONDITIONED CARS
+        </span>
+      </a>
 
-<!-- header (same on every page, styles in style.css) -->
-<!-- top bar: logo, menu, theme button, login -->
-<header class="main-header">
-  <div class="header-inner">
-    <a href="home.html" class="logo">
-      <span class="logo-s">S</span>
-      <span class="logo-car">CAR</span>
-      <span class="logo-text">
-        PREMIUM<br>
-        RECONDITIONED CARS
-      </span>
-    </a>
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="allcar.html">Cars</a>
+        <a href="about.html" class="active">About Us</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+        <!-- the number is changed by viewing.js -->
+      </nav>
 
-    <nav class="nav-links">
-      <a href="home.html" class="active">Home</a>
-      <a href="allcar.html">Cars</a>
-      <a href="about.html">About Us</a>
-      <a href="team.html">Team</a>
-      <a href="contact.html">Contact</a>
-      <!-- the number is changed by viewing.js -->
-    </nav>
-
-    <div class="header-right">
-      <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
-      <!-- light / dark mode switch, the picture is made in style.css -->
-      <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
-        <span class="theme-icon"></span>
-      </button>
-      <a href="login.html" class="login-btn">Login / Register</a>
+      <div class="header-right">
+        <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings"><span class="viewing-icon"></span><span id="viewingCount" class="viewing-count">0</span></a>
+        <!-- light / dark mode switch, the picture is made in style.css -->
+        <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="login.html" class="login-btn">Login / Register</a>
+      </div>
     </div>
-  </div>
-</header>
+  </header>
 
-<main>
-  <!-- top banner: car video in the background
-       (poster = picture shown while the video is loading) -->
-  <section class="top-banner">
-    <video class="banner-video" autoplay muted loop playsinline poster="banner-poster.jpg">
-      <source src="banner-video.mp4" type="video/mp4">
-    </video>
-    <div class="banner-text">
-      <p class="small-title">Japan &bull; UK &bull; Australia</p>
-      <h1>Premium Reconditioned Cars</h1>
-      <p class="banner-sub">Living the dream. Every car is inspected, Puspakom cleared and comes with a 5-year warranty.</p>
-      <div class="banner-btns">
+  <main>
+
+    <!-- ===== 1. top banner ===== -->
+    <section class="top-banner">
+      <!-- picture on the right side, alt is empty because it is only decoration -->
+      <img src="om-mali-Db9addik-14-unsplash.jpg" alt="" class="banner-img">
+
+      <div class="banner-text">
+        <h1>Redefining Reconditioned Vehicle Imports</h1>
+        <p class="intro">
+          Connecting drivers directly with verified Japan, UK, and Australian vehicles through transparent inspection records and end-to-end customs handling.
+        </p>
+        <div class="buttons">
+          <a href="allcar.html" class="red-btn">Browse Inventory</a>
+          <a href="https://wa.me/60122785972?text=Hi%20SCAR,%20I%20would%20like%20to%20enquire%20about%20vehicle%20sourcing" target="_blank" class="outline-btn">Contact Our Sourcing Team</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. numbers ===== -->
+    <section class="numbers">
+      <div class="number-box">
+        <span class="big-number">500+</span>
+        <span class="number-title">Vehicles Imported</span>
+        <span class="number-text">Directly sourced and delivered nationwide</span>
+      </div>
+      <div class="number-box">
+        <span class="big-number">100%</span>
+        <span class="number-title">Verified Auction Sheets</span>
+        <span class="number-text">Original overseas grading &amp; condition reports</span>
+      </div>
+      <div class="number-box">
+        <span class="big-number">3</span>
+        <span class="number-title">Global Sourcing Hubs</span>
+        <span class="number-text">Japan, United Kingdom &amp; Australia</span>
+      </div>
+    </section>
+
+    <!-- ===== 3. our history: text on the left, photo on the right ===== -->
+    <section class="part history">
+      <div class="history-text">
+        <h2>Our History</h2>
+        <p>
+          Founded to eliminate hidden markups and unclear auction histories in the reconditioned car market, our dealership began as a specialist direct-import consultancy. Over the years, we expanded into a full-service showroom offering end-to-end sourcing, RMCD customs clearance, PUSPAKOM inspection, and nationwide delivery.
+        </p>
+        <p>
+          Every vehicle in our inventory is backed by verified auction sheets and comprehensive mechanical checks before reaching our showroom floor.
+        </p>
+      </div>
+      <div class="history-img">
+        <img src="taras-chernus-28O-7ERw2yk-unsplash.jpg" alt="Mercedes-AMG inside SCAR inspection bay">
+      </div>
+    </section>
+
+    <!-- ===== 4. vision and mission ===== -->
+    <section class="part two-boxes">
+      <div class="text-box">
+        <p class="small-title">Our Vision</p>
+        <h2>Setting the Benchmark for Transparency</h2>
+        <p>
+          To become the most trusted digital-first reconditioned automotive platform, setting the benchmark for transparency, vehicle quality, and customer confidence.
+        </p>
+      </div>
+      <div class="text-box">
+        <p class="small-title">Our Mission</p>
+        <h2>Seamless Ownership From Port to Doorstep</h2>
+        <p>
+          To simplify cross-border vehicle ownership by providing verified car histories, transparent pricing, and seamless registration from port to doorstep.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 5. why choose us ===== -->
+    <section class="part">
+      <h2 class="title">Why Choose Us</h2>
+      <div class="three-boxes">
+        <div class="text-box">
+          <h3>Verified Auction Reports</h3>
+          <p>
+            Original Japan, UK, and Australian grading sheets provided upfront with mileage and condition verification.
+          </p>
+        </div>
+        <div class="text-box">
+          <h3>End-to-End Customs &amp; JPJ</h3>
+          <p>
+            Complete handling of shipping, RMCD customs duties, inspection, and registration without hidden fees.
+          </p>
+        </div>
+        <div class="text-box">
+          <h3>Pre-Delivery Inspection</h3>
+          <p>
+            Every car undergoes a multi-point mechanical, diagnostic, and cosmetic reconditioning check before handover.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. customer reviews ===== -->
+    <section class="part">
+      <div class="reviews-top">
+        <div>
+          <h2 class="title">What Our Buyers Say</h2>
+          <p class="reviews-sub">Real stories from satisfied owners who sourced their verified dream cars with us.</p>
+        </div>
+
+        <!-- average rating, updated by about.js -->
+        <div class="rating-box">
+          <p class="rating-avg"><span class="star">&#9733;</span><strong id="averageText">5.0 out of 5</strong></p>
+          <span id="countText" class="rating-count">Based on 3 reviews</span>
+        </div>
+      </div>
+
+      <!-- the review cards are added by about.js -->
+      <div id="reviewList" class="three-boxes"></div>
+
+      <!-- form to write a new review -->
+      <div class="form-card">
+        <h3>Share Your SCAR Experience</h3>
+        <p class="form-sub">Rate your vehicle sourcing or showroom experience and leave a review.</p>
+
+        <form id="reviewForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="reviewName">Your Name</label>
+              <input type="text" id="reviewName" placeholder="e.g. Marcus Chong" maxlength="40">
+            </div>
+
+            <div class="field">
+              <label for="reviewCar">Vehicle Model (Optional)</label>
+              <input type="text" id="reviewCar" placeholder="e.g. 2024 Mercedes-AMG A45S" maxlength="50">
+            </div>
+
+            <!-- click a star to choose the rating -->
+            <div class="field">
+              <label>Your Rating</label>
+              <div class="star-picker">
+                <button type="button" class="star-btn on" data-value="1">&#9733;</button>
+                <button type="button" class="star-btn on" data-value="2">&#9733;</button>
+                <button type="button" class="star-btn on" data-value="3">&#9733;</button>
+                <button type="button" class="star-btn on" data-value="4">&#9733;</button>
+                <button type="button" class="star-btn on" data-value="5">&#9733;</button>
+                <span id="starText" class="star-text">5 / 5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reviewText">Your Review</label>
+            <textarea id="reviewText" rows="3" maxlength="250" placeholder="Tell us about the auction sheet transparency, car condition, or delivery service..."></textarea>
+
+            <!-- error / thank you message on the left, character count on the right -->
+            <div class="form-bottom">
+              <span id="formMessage" class="message"></span>
+              <span id="charCount" class="char-count">0 / 250 characters</span>
+            </div>
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="red-btn">Submit Review</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== 7. last part ===== -->
+    <section class="bottom-banner">
+      <h2>Ready to Find Your Next Performance Vehicle?</h2>
+      <p>
+        Explore our verified reconditioned inventory or inquire direct sourcing from Japan, UK, or Australia.
+      </p>
+      <div class="buttons">
         <a href="allcar.html" class="red-btn">Browse Cars</a>
-        <a href="contact.html" class="outline-btn">Contact Us</a>
+        <a href="contact.html" class="outline-btn">Inquire Now</a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 4 cars from the Cars page -->
-  <section class="part">
-    <div class="part-top">
-      <h2>Featured Cars</h2>
-      <a href="allcar.html" class="see-all">View all cars &rarr;</a>
-    </div>
+  </main>
 
-    <div class="car-row">
-      <a href="car8.html" class="car">
-        <img src="911f.png" alt="Porsche 911 GT3">
-        <div class="car-text">
-          <p class="car-year">2025</p>
-          <h3>Porsche 911 GT3</h3>
-          <p class="car-price"><span class="rm">RM</span> 1,150,000</p>
-        </div>
-      </a>
-      <a href="car1.html" class="car">
-        <img src="bmw-front.png" alt="BMW M4 Competition">
-        <div class="car-text">
-          <p class="car-year">2022</p>
-          <h3>BMW M4 Competition</h3>
-          <p class="car-price"><span class="rm">RM</span> 488,800</p>
-        </div>
-      </a>
-      <a href="car5.html" class="car">
-        <img src="SF.png" alt="Mercedes-Benz S 450">
-        <div class="car-text">
-          <p class="car-year">2025</p>
-          <h3>Mercedes-Benz S 450</h3>
-          <p class="car-price"><span class="rm">RM</span> 820,000</p>
-        </div>
-      </a>
-      <a href="car6.html" class="car">
-        <img src="Q8F.jpg" alt="Audi RS Q8">
-        <div class="car-text">
-          <p class="car-year">2025</p>
-          <h3>Audi RS Q8</h3>
-          <p class="car-price"><span class="rm">RM</span> 1,000,000</p>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- the 3 countries we import from, each part opens the auction / sale site.
-       the photo behind them is in home.css -->
-  <section class="part">
-    <div class="part-top">
-      <h2>Direct Import</h2>
-    </div>
-
-    <div class="country-row">
-      <a href="https://jpauc.com/" target="_blank">
-        <h3>Japan</h3>
-        <p>See cars on JPAuc &rarr;</p>
-      </a>
-      <a href="https://www.autotrader.co.uk/" target="_blank">
-        <h3>UK</h3>
-        <p>See cars on Autotrader UK &rarr;</p>
-      </a>
-      <a href="https://www.autotrader.com.au/" target="_blank">
-        <h3>Australia</h3>
-        <p>See cars on Autotrader AU &rarr;</p>
-      </a>
-    </div>
-  </section>
-
-  <!-- 6 steps of buying a car from us -->
-  <section class="part">
-    <div class="part-top">
-      <h2>How To Buy</h2>
-    </div>
-
-    <div class="steps">
-      <div class="step">
-        <span class="step-num">1</span>
-        <h3>Choose a Car</h3>
-        <p>Look at our cars online and pick the one you like.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">2</span>
-        <h3>Book a Viewing</h3>
-        <p>Pick a showroom, date and time. It is free.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">3</span>
-        <h3>See the Car</h3>
-        <p>Check the car and its inspection report at our showroom.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">4</span>
-        <h3>Deposit and Loan</h3>
-        <p>Pay a deposit to hold the car. We help with the bank loan.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">5</span>
-        <h3>Inspection and Registration</h3>
-        <p>We handle the Puspakom inspection, JPJ registration and number plate.</p>
-      </div>
-      <div class="step">
-        <span class="step-num">6</span>
-        <h3>Collect Your Car</h3>
-        <p>Drive it home. Your 5-year warranty starts on this day.</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- footer (same on every page, styles in style.css) -->
-<!-- footer: logo, about, showrooms, contact -->
+  <!-- footer (same on every page, styles in style.css) -->
   <footer class="main-footer">
     <div class="footer-inner">
       <!-- logo on the left, slogan on the right -->
