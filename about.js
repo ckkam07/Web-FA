@@ -97,9 +97,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // "review" or "reviews"
     if (reviews.length === 1) {
-      countText.textContent = "Based on 1 verified review";
+      countText.textContent = "Based on 1 review";
     } else {
-      countText.textContent = "Based on " + reviews.length + " verified reviews";
+      countText.textContent = "Based on " + reviews.length + " reviews";
     }
   }
 

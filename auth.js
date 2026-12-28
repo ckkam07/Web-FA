@@ -352,6 +352,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const userEmail = document.getElementById("userEmail");
   const loginEmail = localStorage.getItem("scarLoggedIn");
 
+  // not logged in: go to the login page
+  if (userEmail && !loginEmail) {
+    window.location.replace("login.html");
+  }
+
   if (userEmail && loginEmail) {
     userEmail.textContent = loginEmail;
 
@@ -367,6 +372,11 @@ document.addEventListener("DOMContentLoaded", function () {
   const newUser = document.getElementById("newUser");
   const savedName = sessionStorage.getItem("scarRegisterName");
   const savedEmail = sessionStorage.getItem("scarRegisterEmail");
+
+  // did not register: go to the login page
+  if (newUser && !savedName) {
+    window.location.replace("login.html");
+  }
 
   if (newUser && savedName) {
     newUser.textContent = savedName + " (" + savedEmail + ")";
