@@ -15,8 +15,8 @@
 
 /* light mode */
 html[data-theme="light"] .contact-page main {
-  --soft-text: #5e5950;
-  --line: #a49c8e;
+  --soft-text: #4d4942;
+  --line: #8b8375;
 }
 
 

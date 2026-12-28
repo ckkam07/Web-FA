@@ -337,7 +337,7 @@
 
 /* ---------- light mode ---------- */
 [data-theme="light"] .detail-page .page-path {
-  color: #6b655b;
+  color: #4d4942;
 }
 
 [data-theme="light"] .detail-page .box {
@@ -346,7 +346,7 @@
 
 [data-theme="light"] .detail-page .car-facts span,
 [data-theme="light"] .detail-page .specs td:first-child {
-  color: #6b655b;
+  color: #4d4942;
 }
 
 

@@ -194,8 +194,12 @@
 }
 
 /* darker gold so it is easy to read on white */
+[data-theme="light"] .success-page .tick {
+  color: #15703a;
+}
+
 [data-theme="light"] .success-page .gold-car {
-  color: #b87b14;
+  color: #9a6210;
 }
 
 

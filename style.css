@@ -32,22 +32,22 @@
   --scar-font: Arial, Helvetica, sans-serif;
 }
 
-/* light mode: very light grey. theme.js adds data-theme="light" to <html> */
+/* light mode: warm grey, not too bright. theme.js adds data-theme="light" to <html> */
 [data-theme="light"] {
-  --scar-bg: #f4f6f9;
-  --scar-bg-elevated: #ffffff;
-  --scar-surface: #ffffff;
-  --scar-surface-alt: #e9edf3;
-  --scar-border: rgba(29, 28, 26, 0.14);
-  --scar-border-strong: #cbd5e1;
-  --scar-accent-text: #8a5a14;
+  --scar-bg: #d2cfca;
+  --scar-bg-elevated: #eeebe6;
+  --scar-surface: #e4e1dc;
+  --scar-surface-alt: #d8d4ce;
+  --scar-border: rgba(29, 28, 26, 0.18);
+  --scar-border-strong: #aaa499;
+  --scar-accent-text: #6f4509;
   --scar-btn: #1d1c1a;
   --scar-btn-hover: #45413a;
   --scar-btn-text: #ffffff;
   --scar-text: #1d1c1a;
   --scar-text-soft: #45413a;
-  --scar-muted: #5e5950;
-  --scar-error: #b81d24;
+  --scar-muted: #4d4942;
+  --scar-error: #a3161d;
 }
 
 /* the header and footer are black in both modes, so their text is always light */
@@ -93,15 +93,16 @@ body {
   border-bottom: 1px solid var(--scar-border);
 }
 
-/* logo on the left, links in the middle, buttons on the right */
+/* logo on the left, links in the middle, buttons on the right.
+   the left and right columns have the same width, so the links are in the exact centre */
 .header-inner {
   max-width: 1600px;
   min-height: 75px;
   margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 30px;
+  gap: 24px;
 }
 
 /* SCAR logo */
@@ -153,14 +154,14 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 50px;
+  gap: 42px;
 }
 
 .nav-links a {
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   white-space: nowrap;
   text-decoration: none;
@@ -180,6 +181,18 @@ body {
 /* my viewings: a calendar icon with the number on its corner */
 .viewing-link {
   position: relative;
+  margin-right: 6px;
+  text-decoration: none;
+  color: var(--scar-muted);
+  transition: color 0.3s;
+}
+
+.viewing-link.active {
+  color: var(--scar-accent-text);
+}
+
+.viewing-link:hover {
+  color: var(--scar-gold-hover);
 }
 
 /* the calendar drawing is a mask, so the icon has the same colour as the links */
@@ -201,19 +214,19 @@ body {
   background-color: var(--scar-red);
   border-radius: 10px;
   font-size: 12px;
-  font-style: normal;
+  font-weight: bold;
   line-height: 20px;
-  letter-spacing: 0;
   text-align: center;
   color: white;
 }
 
 
-/* light / dark button and login button */
+/* viewings, light / dark button and login button */
 .header-right {
+  justify-self: end; /* right side of its column */
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
   flex-shrink: 0;
 }
 
@@ -489,25 +502,27 @@ button:focus-visible {
 
 
 /* ---------- smaller laptop ---------- */
-@media (max-width: 1530px) {
+@media (max-width: 1450px) {
   .nav-links {
-    gap: 30px;
+    gap: 32px;
   }
 
   .nav-links a {
-    font-size: 18px;
+    font-size: 16px;
   }
 }
 
 
 /* ---------- tablet: links go to a second row under the logo ---------- */
-@media (max-width: 1350px) {
+@media (max-width: 1270px) {
   .logo-text {
     display: none;
   }
 
   .header-inner {
+    display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     gap: 12px;
     padding: 8px 0;
   }
@@ -529,7 +544,7 @@ button:focus-visible {
 }
 
 /* footer in two columns */
-@media (max-width: 1350px) {
+@media (max-width: 1270px) {
   .footer-cols {
     grid-template-columns: 1fr 1fr;
     gap: 32px;
@@ -603,8 +618,26 @@ button:focus-visible {
 
 /* very small phone */
 @media (max-width: 400px) {
+  .header-inner {
+    gap: 8px;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
+
+  /* smaller buttons so everything fits next to the logo */
   .theme-btn {
-    zoom: 0.75; /* smaller switch so it fits next to the login button */
+    zoom: 0.7;
+  }
+
+  .login-btn {
+    width: 102px;
+    font-size: 11px;
+  }
+
+  .login-btn::before {
+    left: 35px;
   }
 
   .nav-links a {
