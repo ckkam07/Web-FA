@@ -275,9 +275,9 @@
 }
 
 .car-price {
-  font-family: "Jost", Arial, sans-serif;
-  font-size: 28px;
-  font-weight: 500;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center; /* in the middle, above the button */
   line-height: 1.2;
   white-space: nowrap;
   color: var(--scar-text);

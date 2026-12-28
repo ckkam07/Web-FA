@@ -370,10 +370,9 @@ body {
 /* ---------- price ---------- */
 /* small grey "RM" in front of the number */
 .rm {
-  margin-right: 2px;
-  font-size: 0.55em;
+  font-size: 0.65em;
   font-weight: 400;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
   color: var(--scar-muted);
 }
 

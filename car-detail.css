@@ -235,9 +235,8 @@
 }
 
 .detail-page .price {
-  font-family: "Jost", Arial, sans-serif;
-  font-size: 42px;
-  font-weight: 500;
+  font-size: 32px;
+  font-weight: bold;
   line-height: 1.3;
   color: var(--scar-text);
   padding-bottom: 15px;
