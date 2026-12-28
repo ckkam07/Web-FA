@@ -3,16 +3,6 @@
    Header and footer styles are in style.css
    ===================================== */
 
-/* this file is only used on the car pages, so body here only changes them */
-body {
-  background-color: #303740;
-  color: var(--scar-text);
-}
-
-[data-theme="light"] body {
-  background-color: #eef2f6;
-}
-
 /* every other rule starts with .detail-page (the class on <main>)
    so it does not clash with style.css */
 
@@ -28,7 +18,7 @@ body {
 .detail-page .page-path {
   margin-bottom: 20px;
   font-size: 14px;
-  color: #b0b7c3;
+  color: #b5afa3;
 }
 
 /* the car name at the end is bold */
@@ -58,7 +48,7 @@ body {
 .detail-page .big-img {
   position: relative; /* so the arrows can sit on top of the picture */
   overflow: hidden;
-  background-color: var(--scar-header-bg);
+  background-color: var(--scar-surface);
   border: 1px solid var(--scar-border);
   border-radius: 10px;
 }
@@ -132,7 +122,7 @@ body {
 /* ---------- boxes ---------- */
 .detail-page .box {
   padding: 20px;
-  background-color: var(--scar-header-bg);
+  background-color: var(--scar-surface);
   border: 1px solid var(--scar-border);
   border-radius: 10px;
 }
@@ -187,7 +177,7 @@ body {
   border: none;
   font-size: 15px;
   font-weight: bold;
-  color: var(--scar-nav-muted);
+  color: var(--scar-muted);
   cursor: pointer;
   transition: color 0.2s;
 }
@@ -238,18 +228,20 @@ body {
 
 .detail-page .label-grey {
   padding: 4px 12px;
-  border: 1px solid var(--scar-nav-muted);
+  border: 1px solid var(--scar-muted);
   border-radius: 5px;
   font-size: 13px;
   color: var(--scar-text);
 }
 
 .detail-page .price {
+  font-family: "Jost", Arial, sans-serif;
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--scar-text);
   padding-bottom: 15px;
   border-bottom: 1px solid var(--scar-border-strong);
-  font-size: 34px;
-  font-weight: 900;
-  color: var(--scar-accent-text);
 }
 
 /* year, mileage, transmission, fuel in 4 columns */
@@ -263,10 +255,18 @@ body {
 .detail-page .car-facts span {
   display: block;
   font-size: 12px;
-  color: #b0b7c3;
+  color: #b5afa3;
 }
 
 /* WhatsApp and Call buttons side by side */
+/* book a viewing: as wide as the two buttons below it */
+.detail-page .book-btn {
+  display: block;
+  margin-bottom: 12px;
+  padding: 15px;
+  text-align: center;
+}
+
 .detail-page .contact-btns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -275,26 +275,42 @@ body {
 
 .detail-page .whatsapp-btn,
 .detail-page .call-btn {
-  padding: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--scar-muted);
   border-radius: 8px;
-  text-align: center;
+  font-weight: bold;
   text-decoration: none;
-  color: white;
+  color: var(--scar-text);
   transition: transform 0.2s;
+}
+
+/* green line, like WhatsApp */
+.detail-page .whatsapp-btn {
+  border-color: #1f9d55;
+}
+
+.detail-page .contact-btns img,
+.detail-page .contact-btns svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* phone icon: only the line, same colour as the text */
+.detail-page .contact-btns svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 /* button moves up a little on hover */
 .detail-page .whatsapp-btn:hover,
 .detail-page .call-btn:hover {
   transform: translateY(-2px);
-}
-
-.detail-page .whatsapp-btn {
-  background-color: #22b14c;
-}
-
-.detail-page .call-btn {
-  background-color: var(--scar-red);
 }
 
 
@@ -315,22 +331,22 @@ body {
 .detail-page .specs td:first-child {
   width: 45%;
   font-weight: bold;
-  color: #b0b7c3;
+  color: #b5afa3;
 }
 
 
 /* ---------- light mode ---------- */
 [data-theme="light"] .detail-page .page-path {
-  color: #64748b;
+  color: #6b655b;
 }
 
 [data-theme="light"] .detail-page .box {
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+  box-shadow: 0 6px 20px rgba(29, 28, 26, 0.05);
 }
 
 [data-theme="light"] .detail-page .car-facts span,
 [data-theme="light"] .detail-page .specs td:first-child {
-  color: #64748b;
+  color: #6b655b;
 }
 
 
