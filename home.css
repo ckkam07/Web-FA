@@ -158,7 +158,7 @@
 .home-page .car img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
 }
 
