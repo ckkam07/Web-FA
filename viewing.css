@@ -211,10 +211,11 @@
     gap: 28px;
   }
 
-  /* photo on top of the form, not cut */
+  /* photo on top of the form, every photo has the same size */
   .viewing-page .car-img {
     height: auto;
     min-height: 0;
+    aspect-ratio: 11 / 6;
   }
 
   /* buttons go under the text */

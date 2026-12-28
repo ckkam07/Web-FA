@@ -354,6 +354,12 @@
   .detail-page .two-cols {
     grid-template-columns: 1fr;
   }
+
+  /* 5 / 3 = wide picture, the whole car can be seen */
+  .detail-page .big-img img {
+    height: auto;
+    aspect-ratio: 5 / 3;
+  }
 }
 
 
@@ -369,11 +375,7 @@
     font-size: 12px;
   }
 
-  /* smaller big picture and arrows */
-  .detail-page .big-img img {
-    height: 220px;
-  }
-
+  /* smaller arrows */
   .detail-page .arrow {
     width: 30px;
     height: 30px;
@@ -391,7 +393,8 @@
     flex: 1;
     width: auto;
     min-width: 0;
-    height: 48px;
+    height: auto;
+    aspect-ratio: 3 / 2;
     border-radius: 5px;
   }
 

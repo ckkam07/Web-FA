@@ -291,13 +291,28 @@
 
 
 /* ---------- tablet ---------- */
+/* smaller country names, so AUSTRALIA does not touch the side */
+@media (max-width: 1150px) {
+  .home-page .country-row h3 {
+    font-size: 38px;
+  }
+}
+
 @media (max-width: 1000px) {
   .home-page .country-row {
     height: 340px;
   }
 
+  .home-page .country-row a {
+    padding-left: 26px;
+  }
+
   .home-page .country-row h3 {
-    font-size: 34px;
+    font-size: 27px;
+  }
+
+  .home-page .country-row p {
+    font-size: 13px;
   }
 
   .home-page .car-row {
@@ -354,6 +369,10 @@
 
   .home-page .country-row h3 {
     font-size: 34px;
+  }
+
+  .home-page .country-row p {
+    font-size: 15px;
   }
 
   .home-page .steps {
