@@ -16,7 +16,7 @@ const cars = [
 ];
 
 // same text on every card
-const dealerText = "SCAR PREMIUM SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER...";
+const dealerText = "SCAR AUTOMOTIVE RECOND SDN BHD - Your Trusted Car Dealer AWARDED PLATINUM BANK DEALER...";
 
 // camera icon for the photo count
 const cameraIcon =
