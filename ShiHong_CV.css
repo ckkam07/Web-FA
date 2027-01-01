@@ -1,0 +1,179 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #ffffff;
+  color: #1f1f1f;
+  line-height: 1.5;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cv-page {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background-color: #ffffff;
+}
+
+/* Warm Beige Header */
+.cv-header {
+  background-color: #f4f0e8;
+  padding: 36px 44px 32px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.profile-col {
+  flex: 0 0 150px;
+  text-align: center;
+}
+
+.profile-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 14px;
+  display: block;
+  background-color: #d6cfc2;
+}
+
+.profile-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #181818;
+  letter-spacing: -0.2px;
+}
+
+.header-info {
+  flex: 1;
+}
+
+.header-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 10px;
+}
+
+.header-bio {
+  font-size: 12.5px;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 12px;
+  color: #262626;
+}
+
+.contact-row a {
+  color: #262626;
+  text-decoration: none;
+}
+
+/* Main White Body */
+.cv-body {
+  padding: 32px 44px 36px;
+}
+
+.cv-section {
+  margin-bottom: 28px;
+}
+
+.cv-section:last-child {
+  margin-bottom: 0;
+}
+
+.cv-section h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 14px;
+}
+
+/* Two-Column Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.skills-col h3 {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 8px;
+}
+
+.plain-list {
+  list-style: disc;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #2d2d2d;
+}
+
+.plain-list li {
+  margin-bottom: 5px;
+}
+
+/* Vertical Timeline (Projects & Education) */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+  border-left: 2px solid #d4cec3;
+  margin-left: 5px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #181818;
+}
+
+.timeline-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 2px;
+}
+
+.timeline-meta {
+  font-size: 11.5px;
+  font-style: italic;
+  color: #5a5a5a;
+  margin-bottom: 7px;
+}
+
+.timeline-item .plain-list {
+  font-size: 12.5px;
+}
