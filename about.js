@@ -11,21 +11,21 @@ document.addEventListener("DOMContentLoaded", function () {
   const startReviews = [
     {
       name: "Daniel Tan",
-      car: "Purchased 2025 Porsche 911 GT3 Coupe",
+      car: "Purchased 2021 Honda Civic Type R",
       rating: 5,
-      comment: "The Japan auction sheet transparency gave me complete confidence. The 2025 Porsche 911 GT3 was delivered exactly as graded with zero hidden costs."
+      comment: "They showed me the Japan auction sheet before I paid. The car came exactly as described and there were no hidden costs."
     },
     {
       name: "Ahmad Faris",
-      car: "Purchased 2022 BMW M4 Competition",
+      car: "Purchased 2020 Toyota Alphard",
       rating: 5,
-      comment: "Seamless service from port customs clearance to doorstep delivery. The sourcing team gave weekly updates throughout shipment. Highly recommended!"
+      comment: "The team updated me every week while the car was being shipped, then delivered it to my house. Highly recommended!"
     },
     {
       name: "Jason Lim",
-      car: "Purchased 2025 Cadillac 2.0 CT5",
+      car: "Purchased 2021 Mercedes-Benz A35 AMG",
       rating: 5,
-      comment: "SCAR handled the entire JPJ registration and PUSPAKOM check with total transparency. The car arrived in pristine condition. Truly premium service!"
+      comment: "SCAR handled the PUSPAKOM check and JPJ registration, so I only had to collect the car. It was very clean."
     }
   ];
 
@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // car model is optional
-    let carText = "Verified SCAR Buyer";
+    let carText = "SCAR Customer";
     if (car !== "") {
       carText = "Purchased " + car;
     }
