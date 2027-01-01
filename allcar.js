@@ -16,7 +16,7 @@ const cars = [
 ];
 
 // same text on every card
-const dealerText = "SCAR AUTOMOTIVE RECON SDN BHD - Your Trusted Car Dealer";
+const dealerText = "SCAR AUTOMOTIVE RECOND SDN BHD - Your Trusted Car Dealer";
 
 // camera icon for the photo count
 const cameraIcon =
