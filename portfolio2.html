@@ -1,119 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KAM CHEE KAI - Portfolio</title>
-  <link rel="stylesheet" href="portfolio2.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kam Chee Kai | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio2.css">
+  <link rel="stylesheet" href="portfolio2-print.css" media="print">
+  <script src="theme.js"></script>
+  <script src="login-status.js" defer></script>
+  <script src="viewing.js" defer></script>
 </head>
-<body>
-  <div class="page-wrapper">
-    <div class="top-actions no-print">
-      <a href="team.html" class="btn-secondary">← Back to Team</a>
-      <button onclick="window.print()" class="btn-primary">Print / Save as PDF</button>
-    </div>
+<body class="my-page">
 
-    <main class="resume-card">
-      <header class="resume-header">
-        <div class="profile-col">
-          <img src="pic2.jpeg" alt="KAM CHEE KAI" class="avatar" />
-          <h1 class="name">KAM CHEE KAI</h1>
-        </div>
+  <div class="noise-overlay"></div>
 
-        <div class="intro-col">
-          <h2 class="role">Computer Science Student | Web Designer</h2>
-          <p class="bio">
-            First-year Computer Science student at Sunway University. In group projects I built the
-            cars listing and car detail pages for a car dealer website, and a Python playlist
-            manager. I work mainly with HTML, CSS and JavaScript, use Git and GitHub with my team,
-            and also know some Python and Java.
-          </p>
-          <div class="contact-row">
-            <span>Seri Kembangan, Selangor</span>
-            <span>+60 12-278-5972</span>
-            <a href="mailto:250548559@imail.sunway.edu.my">250548559@imail.sunway.edu.my</a>
-          </div>
-        </div>
-      </header>
+  <!-- SCAR HEADER (same on every page, styles in style.css) -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="home.html" class="logo">
+        <span class="logo-s">S</span>
+        <span class="logo-car">CAR</span>
+        <span class="logo-text">
+          PREMIUM<br>
+          RECONDITIONED CARS
+        </span>
+      </a>
 
-      <div class="resume-body">
-        <section class="section">
-          <h3 class="section-title">Skills</h3>
-          <div class="skills-grid">
-            <div>
-              <h4>Technical</h4>
-              <ul>
-                <li>HTML5 (semantic tags, layout structure)</li>
-                <li>CSS3 (Flexbox, Grid, media queries)</li>
-                <li>JavaScript (DOM manipulation, filtering, interactive UI)</li>
-                <li>Python, Java</li>
-                <li>Git and GitHub</li>
-              </ul>
-            </div>
-            <div>
-              <h4>Soft Skills</h4>
-              <ul>
-                <li>Teamwork in group projects</li>
-                <li>Problem solving</li>
-                <li>Time management</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+      <nav class="nav-links">
+        <a href="home.html">Home</a>
+        <a href="allcar.html">Cars</a>
+        <a href="about.html">About Us</a>
+        <a href="team.html" class="active">Team</a>
+        <a href="contact.html">Contact</a>
+      </nav>
 
-        <section class="section">
-          <h3 class="section-title">Projects</h3>
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <h4>SCAR: Reconditioned Car Dealer Website</h4>
-                <p class="subtitle">Group project, 2026</p>
-                <ul>
-                  <li>Built the cars listing and car detail website pages, with HTML, CSS and JS in separate files</li>
-                  <li>Designed responsive vehicle cards and navigation layout so the site works on desktop and mobile</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-dot"></div>
-              <div class="timeline-content">
-                <h4>MOODIFY: Music Playlist Manager</h4>
-                <p class="subtitle">Group project, 2026</p>
-                <ul>
-                  <li>Menu-driven Python program for managing music playlists</li>
-                  <li>Users can add and remove songs and edit playlist details</li>
-                  <li>Song and listening records are saved in text files</li>
-                  <li>Tested the program together with my teammates</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="section">
-          <h3 class="section-title">Education</h3>
-
-          <div class="edu-item">
-            <h4>Sunway University, 2026 to present</h4>
-            <ul>
-              <li>Bachelor of Computer Science (Hons)</li>
-              <li>Courses: Web Development, Computer Mathematics, Programming Principles, Computer Organisation</li>
-            </ul>
-          </div>
-
-          <div class="edu-item">
-            <h4>Sunway College, 2025 to 2026</h4>
-            <ul>
-              <li>Foundation / Pre-University Studies</li>
-              <li>Built fundamentals in computing, mathematics, and teamwork projects</li>
-            </ul>
-          </div>
-        </section>
+      <div class="header-right">
+        <a href="viewing.html" class="viewing-link" title="My viewings" aria-label="My viewings">
+          <span class="viewing-icon"></span>
+          <span id="viewingCount" class="viewing-count">0</span>
+        </a>
+        <button type="button" id="themeBtn" class="theme-btn" title="Switch to Light Mode">
+          <span class="theme-icon"></span>
+        </button>
+        <a href="login.html" class="login-btn">Login / Register</a>
       </div>
-    </main>
-  </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow">Hello, I am</p>
+          <h1 class="hero-title">Kam Chee Kai</h1>
+          <h2 class="hero-sub">
+            <span class="rotate-words">
+              <span>Computer Science Student</span>
+              <span>Web Designer</span>
+              <span>Frontend Developer</span>
+            </span>
+          </h2>
+          <p class="hero-desc">
+            First-year Computer Science student at Sunway University. I build clean, responsive
+            cars listing and car detail pages using HTML, CSS, JavaScript, and collaborate with
+            my team on Git and GitHub.
+          </p>
+          <div class="hero-actions">
+            <a href="CK_cv.pdf" download class="btn btn-primary">Download CV <span>&darr;</span></a>
+            <a href="#work" class="btn btn-ghost">View Projects</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>Year 1</strong><span>Sunway Univ.</span></div>
+            <div><strong>2+</strong><span>Group Projects</span></div>
+            <div><strong>2026</strong><span>Started Degree</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="orb"></div>
+          <img src="pic2.jpeg" alt="Kam Chee Kai" class="hero-photo">
+          <div class="floating-card card-1">
+            <span class="dot"></span> Seri Kembangan, Selangor
+          </div>
+          <div class="floating-card card-2">
+            <strong>HTML · CSS · JS</strong>
+            <small>Responsive Web UI</small>
+          </div>
+          <div class="floating-card card-3">
+            <strong>Python · Git</strong>
+            <small>Programming &amp; Collab</small>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint">
+        <span>Scroll down</span>
+        <div class="mouse"><div class="wheel"></div></div>
+      </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about section">
+      <div class="container">
+        <p class="section-tag reveal">About Me</p>
+        <h2 class="section-title reveal">Building clean, responsive<br>websites with purpose.</h2>
+        <div class="about-grid reveal">
+          <p class="about-text">
+            I am a first-year Computer Science student at Sunway University based in Seri Kembangan, Selangor.
+            In group projects I built the cars listing and car detail pages for a reconditioned car dealer website,
+            as well as a Python music playlist manager. I work mainly with HTML, CSS and JavaScript, use Git and
+            GitHub with my team, and also know some Python and Java.
+          </p>
+          <div class="about-facts">
+            <div class="fact">
+              <h3>Sunway University (2026 – Present)</h3>
+              <p>Bachelor of Computer Science (Hons) · Web Development, Computer Mathematics, Programming Principles, Computer Organisation</p>
+            </div>
+            <div class="fact">
+              <h3>Sunway College (2025 – 2026)</h3>
+              <p>Foundation / Pre-University Studies · Fundamentals in computing, mathematics, and teamwork projects</p>
+            </div>
+            <div class="fact">
+              <h3>Soft Skills</h3>
+              <p>Teamwork in group projects · Problem solving · Time management</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills section">
+      <div class="container">
+        <p class="section-tag reveal">Core Capabilities</p>
+        <h2 class="section-title reveal">Technical Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card reveal">
+            <div class="skill-icon">&#9670;</div>
+            <h3>HTML5</h3>
+            <p>Semantic tags &amp; clean layout structure</p>
+            <div class="bar"><span style="width:85%"></span></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">&#9670;</div>
+            <h3>CSS3</h3>
+            <p>Flexbox, Grid &amp; responsive media queries</p>
+            <div class="bar"><span style="width:80%"></span></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">&#9670;</div>
+            <h3>JavaScript</h3>
+            <p>DOM manipulation, filtering &amp; interactive UI</p>
+            <div class="bar"><span style="width:70%"></span></div>
+          </div>
+          <div class="skill-card reveal">
+            <div class="skill-icon">&#9670;</div>
+            <h3>Python, Java &amp; Git</h3>
+            <p>Menu-driven apps, file I/O, Git &amp; GitHub collaboration</p>
+            <div class="bar"><span style="width:65%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK / PROJECTS -->
+    <section id="work" class="work section">
+      <div class="container">
+        <p class="section-tag reveal">Selected Work</p>
+        <h2 class="section-title reveal">Group Projects</h2>
+
+        <div class="work-list">
+          <article class="work-item reveal">
+            <div class="work-info">
+              <span class="work-index">01</span>
+              <h3>SCAR — Reconditioned Car Dealer Website</h3>
+              <p>
+                Group project (2026). Built the cars listing and car detail website pages with HTML, CSS, and JS
+                in separate files. Designed responsive vehicle cards and navigation layout so the site works on
+                both desktop and mobile.
+              </p>
+              <div class="tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>Responsive UI</span>
+              </div>
+              <div class="hero-actions" style="margin-top: 20px;">
+                <a href="home.html" class="btn btn-primary">View Website <span>&rarr;</span></a>
+                <a href="allcar.html" class="btn btn-ghost">Cars Listing</a>
+              </div>
+            </div>
+            <div class="work-thumb thumb-1">
+              <img src="web2.png" alt="SCAR Car Dealer Website" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
+            </div>
+          </article>
+
+          <article class="work-item reverse reveal">
+            <div class="work-info">
+              <span class="work-index">02</span>
+              <h3>MOODIFY — Music Playlist Manager</h3>
+              <p>
+                Group project (2026). A menu-driven Python program for managing music playlists. Users can add
+                and remove songs, edit playlist details, and save song and listening records in text files.
+                Tested the program together with teammates.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>File I/O</span>
+                <span>Team Project</span>
+              </div>
+            </div>
+            <div class="work-thumb thumb-2">
+              <img src="moodify.svg" alt="MOODIFY Playlist Manager" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact section">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <p class="section-tag">Get In Touch</p>
+          <h2 class="section-title">Want to connect?<br>Say hello.</h2>
+          <p class="contact-desc">
+            Whether it is a group project collaboration or a quick question about my work,
+            feel free to reach out anytime.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:250548559@imail.sunway.edu.my">250548559@imail.sunway.edu.my</a>
+            <a href="tel:+60122785972">+60 12-278-5972</a>
+            <a href="CK_cv.pdf" target="_blank">View CV (PDF) &rarr;</a>
+            <a href="team.html">&larr; Back to Team</a>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" onsubmit="event.preventDefault(); this.querySelector('.form-success').classList.add('show');">
+          <div class="form-row">
+            <label>Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-row">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-row">
+            <label>Message</label>
+            <textarea rows="4" placeholder="Write a short message…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full">Send Message <span>&rarr;</span></button>
+          <p class="form-success">Message received, thank you! I will reply soon.</p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCAR FOOTER -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a href="home.html" class="logo">
+          <span class="logo-s">S</span>
+          <span class="logo-car">CAR</span>
+          <span class="logo-text">
+            PREMIUM<br>
+            RECONDITIONED CARS
+          </span>
+        </a>
+        <p class="motto">Living The Dream</p>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h3>About Us</h3>
+          <p>Premier reconditioned luxury automotive portal specializing in verified direct imports of luxury cars from across the world.</p>
+        </div>
+
+        <div>
+          <h3>Showrooms Around Here</h3>
+          <ul class="showroom-list">
+            <li><a href="https://www.google.com/maps/dir//RCZ+SHAH+ALAM+(+Recon+Cars),+9,+Jalan+Perintis+U1%2F52,+Kawasan+Perindustrian+Temasya,+40150+Shah+Alam,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4d04a9cae035:0xb7a62b492e477f7d!2m2!1d101.5785873!2d3.0904462?entry=ttu" target="_blank">Shah Alam, Selangor</a></li>
+            <li><a href="https://www.google.com/maps/dir//Fadzil+Enterprise+Sdn+Bhd+Puchong,+3,+Jalan+Tpk+1%2F3,+Taman+Perindustrian+Kinrara,+47100+Puchong,+Selangor/@3.0507008,101.6407075,14z/data=!4m8!4m7!1m0!1m5!1m1!1s0x31cc4b3b066d9493:0xa799352ef9b1a940!2m2!1d101.6338054!2d3.0478048?entry=ttu" target="_blank">Puchong, Selangor</a></li>
+            <li><a href="https://www.google.com/maps?q=Blok+B,+Lot+4900,+Jalan+SS+13/7,+Subang+Jaya+Industrial+Estate,+47500+Subang+Jaya,+Selangor" target="_blank">Subang Jaya, Selangor</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Direct Import Guarantee</h3>
+          <p>Every unit includes JEVIC / HPI inspection certificate, Puspakom clearance, and 5-year comprehensive warranty.</p>
+        </div>
+
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <p>H/P Number: <a href="tel:+60123456789">+60 12-345 6789</a></p>
+          <p>WhatsApp: <a href="https://wa.me/60122785972" target="_blank">+60 12-278 5972</a></p>
+          <p>Email: <a href="mailto:info@scar.com">info@scar.com</a></p>
+        </div>
+      </div>
+
+      <p class="copyright">&copy; 2026 Scar Automotive Recond Sdn Bhd. All Rights Reserved.</p>
+    </div>
+  </footer>
+
 </body>
 </html>
-
