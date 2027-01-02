@@ -8,7 +8,7 @@ const cars = [
   { year: 2025, brand: "Porsche", name: "Porsche 911 4.0 GT3 Coupe - TRACK SPEC, FULL CARBON", price: 1150000, image: "911f.png", photos: 5, page: "car8.html" },
   { year: 2022, brand: "BMW", name: "BMW M4 3.0 Competition - BMW PREMIUM SELECTION", price: 488800, image: "bmw-front.png", photos: 5, page: "car1.html" },
   { year: 2025, brand: "Cadillac", name: "Cadillac 2.0 CT5 - RARE UNIT, BOSE", price: 275000, image: "CT5F.png", photos: 5, page: "car7.html" },
-  { year: 2022, brand: "Lexus", name: "Lexus IS350 3.5 F Sport - 5 YEARS WARRANTY, LOW MILEAGE", price: 300000, image: "IS-f.png", photos: 6, page: "car4.html" },
+  { year: 2022, brand: "Lexus", name: "Lexus IS350 3.5 F Sport - LOW MILEAGE", price: 300000, image: "IS-f.png", photos: 6, page: "car4.html" },
   { year: 2023, brand: "Toyota", name: "Toyota Land Cruiser 300 ZX SUV - MODELLISTA, 360 CAM", price: 450000, image: "LC-f.png", photos: 6, page: "car2.html" },
   { year: 2025, brand: "Audi", name: "Audi RS Q8 4.0 - CERAMIC BRAKE - B&O SOUND", price: 1000000, image: "Q8F.jpg", photos: 5, page: "car6.html" },
   { year: 2023, brand: "Land Rover", name: "Land Rover Defender 90 2.0 P300 - WHITE STEEL WHEELS", price: 380000, image: "RRD-f.png", photos: 5, page: "car3.html" },
