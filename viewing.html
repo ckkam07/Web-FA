@@ -98,10 +98,17 @@
         <p class="form-error full" id="formError" role="alert"></p>
         <button type="submit" id="saveBtn" class="save-btn full">Book Viewing</button>
       </form>
+
+      <!-- shown by viewing.js when the user is not logged in -->
+      <div id="loginBox" class="login-box" hidden>
+        <h2>Log in to book</h2>
+        <p>Your viewings are saved in your member account, so only you can see, change or cancel them.</p>
+        <a href="login.html" id="loginLink" class="save-btn">Login / Register</a>
+      </div>
     </section>
 
     <!-- the bookings are added by viewing.js -->
-    <section>
+    <section id="myViewings">
       <h2>My Viewings</h2>
       <ul id="bookingList" class="booking-list"></ul>
     </section>

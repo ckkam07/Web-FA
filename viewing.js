@@ -1,6 +1,7 @@
 // viewing.js
 // Book a viewing: the user picks a car, a showroom, a date and a time.
-// The bookings are saved in localStorage, so they are still there on the next page.
+// The user must log in first. Each member has their own list of bookings,
+// saved in localStorage, so it is still there on the next page.
 // This file is on every page because of the number in the navigation bar.
 //
 // One booking looks like this:
@@ -22,12 +23,21 @@ const viewingCars = [
 
 
 // ---------- read and save the bookings ----------
+// email of the member who is logged in, null = not logged in
+const memberEmail = localStorage.getItem("scarLoggedIn");
+
+// the email is part of the key, so members cannot see each other's bookings
+const bookingKey = "scarBookings-" + memberEmail;
+
 function getBookings() {
-  return JSON.parse(localStorage.getItem("scarBookings")) || [];
+  if (memberEmail === null) {
+    return [];
+  }
+  return JSON.parse(localStorage.getItem(bookingKey)) || [];
 }
 
 function saveBookings(bookings) {
-  localStorage.setItem("scarBookings", JSON.stringify(bookings));
+  localStorage.setItem(bookingKey, JSON.stringify(bookings));
   showCount();
 }
 
@@ -95,6 +105,23 @@ document.addEventListener("DOMContentLoaded", function () {
     carInput.value = carFromLink;
   }
   showCarPicture();
+
+
+  // ---------- not logged in: show the login box, not the form ----------
+  if (memberEmail === null) {
+    form.hidden = true;
+    document.getElementById("loginBox").hidden = false;
+    document.getElementById("myViewings").hidden = true;
+
+    // auth.js opens this page again after the login, with the same car
+    document.getElementById("loginLink").addEventListener("click", function () {
+      sessionStorage.setItem("scarNextPage", "viewing.html?car=" + carInput.value);
+    });
+    return;
+  }
+
+  // fill in the member's name
+  nameInput.value = localStorage.getItem("scarMemberName") || "";
 
 
   // ---------- check the form ----------

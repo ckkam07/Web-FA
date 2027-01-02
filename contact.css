@@ -178,6 +178,10 @@ html[data-theme="light"] .contact-page main {
   margin: 18px 0 0;
 }
 
+.contact-page .message.error {
+  color: var(--scar-error);
+}
+
 
 /* ---------- phone and small tablet ---------- */
 @media (max-width: 760px) {

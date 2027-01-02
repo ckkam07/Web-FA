@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // remove the saved email, then the link goes to home.html
   loginBtn.addEventListener("click", function () {
     localStorage.removeItem("scarLoggedIn");
+    localStorage.removeItem("scarMemberName");
     alert("You have logged out.");
   });
 });

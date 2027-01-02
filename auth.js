@@ -55,6 +55,21 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
 
+  // ---------- log in a member ----------
+  function logIn(account) {
+    localStorage.setItem("scarLoggedIn", account.email);
+    localStorage.setItem("scarMemberName", account.name);
+  }
+
+  // go back to Book a Viewing if the user came from there,
+  // if not, open the success page
+  function openNextPage(successPage) {
+    const nextPage = sessionStorage.getItem("scarNextPage") || successPage;
+    sessionStorage.removeItem("scarNextPage");
+    window.location.href = nextPage;
+  }
+
+
   // ---------- red border on a wrong input ----------
   function showError(input) {
     input.classList.add("error");
@@ -279,12 +294,12 @@ document.addEventListener("DOMContentLoaded", function () {
       sessionStorage.setItem("scarRegisterEmail", email);
 
       // log the new member in
-      localStorage.setItem("scarLoggedIn", email);
+      logIn({ name: name, email: email });
 
       nextBtn.disabled = true; // no second click
       showToast("Account created! Redirecting...");
       setTimeout(function () {
-        window.location.href = "register-success.html";
+        openNextPage("register-success.html");
       }, 600);
     });
   }
@@ -315,11 +330,11 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       // save who is logged in
-      localStorage.setItem("scarLoggedIn", account.email);
+      logIn(account);
 
       showToast("Login successful! Redirecting...");
       setTimeout(function () {
-        window.location.href = "login-success.html";
+        openNextPage("login-success.html");
       }, 600);
     });
   }

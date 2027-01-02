@@ -136,6 +136,34 @@
 }
 
 
+/* ---------- login box (when not logged in) ---------- */
+.viewing-page .login-box {
+  align-self: center;
+  padding: 40px 0;
+}
+
+.viewing-page .login-box h2 {
+  margin: 0 0 12px;
+}
+
+.viewing-page .login-box p {
+  margin-bottom: 24px;
+  color: var(--scar-text-soft);
+}
+
+.viewing-page .login-box .save-btn {
+  display: block;
+  line-height: 48px; /* same as the height, so the text is in the middle */
+  text-align: center;
+  text-decoration: none;
+}
+
+/* display: grid and block would show them again */
+.viewing-page [hidden] {
+  display: none;
+}
+
+
 /* ---------- my viewings ---------- */
 .viewing-page .booking-list {
   list-style: none;
